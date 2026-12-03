@@ -4,12 +4,12 @@ linktitle: Prevent Exporting Hidden Worksheet Contents
 type: docs
 weight: 210
 url: /go-cpp/prevent-exporting-hidden-worksheet-contents-on-saving-to/
-description: Learn how to prevent exporting hidden worksheet contents when saving Excel workbooks to HTML using Aspose.Cells for C++.
+description: Learn how to prevent exporting hidden worksheet contents when saving Excel workbooks to HTML using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}
 
-You can save Excel workbooks to HTML. However, if the workbook contains hidden worksheets, Aspose.Cells by default exports the hidden worksheet contents to the HTML output (_files) directory, which contains files such as worksheets, images, tabstrip.htm, stylesheet.css, etc. Sometimes, exporting the content of the hidden worksheets this way isn’t appropriate. For example, if the hidden worksheet contains images that should not be exported to the _files directory.
+You can save Excel workbooks to HTML. However, if the workbook contains hidden worksheets, Aspose.Cells by default exports the hidden worksheet contents to the HTML output (\_files) directory, which contains files such as worksheets, images, tabstrip.htm, stylesheet.css, etc. Sometimes, exporting the content of the hidden worksheets this way isn’t appropriate. For example, if the hidden worksheet contains images that should not be exported to the \_files directory.
 
 {{% /alert %}}
 

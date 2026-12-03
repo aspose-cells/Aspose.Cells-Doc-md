@@ -4,7 +4,7 @@ linktitle: Applying Subtotal and Changing Direction of Outline Summary Rows Belo
 type: docs
 weight: 100
 url: /go-cpp/applying-subtotal-and-changing-direction-of-outline-summary-rows-below-detail/
-description: Learn how to apply subtotal and change the direction of outline summary rows below detail by using the Aspose.Cells for C++ API.
+description: Learn how to apply subtotal and change the direction of outline summary rows below detail by using the Aspose.Cells for Go via C++ API.
 keywords: Apply subtotal, Add subtotal, Change direction of outline summary rows below detail, Change direction of outline summary columns to right of detail, Create subtotal and change direction of outline summary rows below detail
 ---
 

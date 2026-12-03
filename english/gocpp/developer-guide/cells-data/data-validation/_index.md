@@ -4,8 +4,8 @@ linktitle: Data Validation
 type: docs
 weight: 90
 url: /go-cpp/data-validation/
-description: Learn how to add data validation through the Aspose.Cells for C++ API.
-keywords: Add Data Validation, Get Validation Value, Add Whole Number Data Validation, Add List Data Validation, Add Date Data Validation, Add Time Data Validation, Add Text Length Data Validation, Add CellArea to existing Validation, Check if validation in cell is dropdown, Add Custom Validation  
+description: Learn how to add data validation through the Aspose.Cells for Go via C++ API.
+keywords: Add Data Validation, Get Validation Value, Add Whole Number Data Validation, Add List Data Validation, Add Date Data Validation, Add Time Data Validation, Add Text Length Data Validation, Add CellArea to existing Validation, Check if validation in cell is dropdown, Add Custom Validation
 ---
 
 {{% alert color="primary" %}}
@@ -20,47 +20,47 @@ Data validation is the ability to set rules pertaining to data entered on a work
 
 Microsoft Excel supports a number of different types of data validation. Each type is used to control what type of data is entered into a cell, or cell range. Below, code snippets illustrate how to validate that:
 
-- Numbers are whole, i.e., they don’t have a decimal part.  
-- Decimal numbers follow the right structure. The code example defines that a range of cells should have two decimal places.  
-- Values are restricted to a list of values. List validation defines a separate list of values that can be applied to a cell, or cell range.  
-- Dates fall within a specific range.  
-- A time is within a specific range.  
-- Text is within a given character length.  
+- Numbers are whole, i.e., they don’t have a decimal part.
+- Decimal numbers follow the right structure. The code example defines that a range of cells should have two decimal places.
+- Values are restricted to a list of values. List validation defines a separate list of values that can be applied to a cell, or cell range.
+- Dates fall within a specific range.
+- A time is within a specific range.
+- Text is within a given character length.
 
 ### **Data Validation with Microsoft Excel**
 
 To create validations using Microsoft Excel:
 
-1. In a worksheet, select the cells to which you want to apply validation.  
-2. From the **Data** menu, select **Validation**. The validation dialog will be displayed.  
-3. Click the **Settings** tab and enter settings.  
+1. In a worksheet, select the cells to which you want to apply validation.
+2. From the **Data** menu, select **Validation**. The validation dialog will be displayed.
+3. Click the **Settings** tab and enter settings.
 
 ### **Data Validation with Aspose.Cells**
 
 Data validation is a powerful feature for validating the information entered into worksheets. With data validation, developers can provide users with a list of choices, restrict data entries to a specific type or size, etc.  
-In Aspose.Cells, each [**Worksheet**](https://reference.aspose.com/cells/go-cpp/worksheet/) class has a [**GetValidations()**](https://reference.aspose.com/cells/go-cpp/worksheet/getvalidations/) property which represents a collection of [**Validation**](https://reference.aspose.com/cells/cpp/aspose.cells/validation/) objects. To set up validation, set some of the [**Validation**](https://reference.aspose.com/cells/cpp/aspose.cells/validation/) class’s properties as follows:
+In Aspose.Cells, each [**Worksheet**](https://reference.aspose.com/cells/go-cpp/worksheet/) class has a [**GetValidations()**](https://reference.aspose.com/cells/go-cpp/worksheet/getvalidations/) property which represents a collection of [**Validation**](https://reference.aspose.com/cells/go-cpp/aspose.cells/validation/) objects. To set up validation, set some of the [**Validation**](https://reference.aspose.com/cells/go-cpp/aspose.cells/validation/) class’s properties as follows:
 
-- **Type** – represents the validation type, which may be specified by using one of the predefined values in the [**ValidationType**](https://reference.aspose.com/cells/go-cpp/validationtype/) enumeration.  
-- **Operator** – represents the operator to be used in the validation, which may be specified by using one of the predefined values in the [**OperatorType**](https://reference.aspose.com/cells/go-cpp/operatortype/) enumeration.  
-- **Formula1** – represents the value or expression associated with the first part of the data validation.  
-- **Formula2** – represents the value or expression associated with the second part of the data validation.  
+- **Type** – represents the validation type, which may be specified by using one of the predefined values in the [**ValidationType**](https://reference.aspose.com/cells/go-cpp/validationtype/) enumeration.
+- **Operator** – represents the operator to be used in the validation, which may be specified by using one of the predefined values in the [**OperatorType**](https://reference.aspose.com/cells/go-cpp/operatortype/) enumeration.
+- **Formula1** – represents the value or expression associated with the first part of the data validation.
+- **Formula2** – represents the value or expression associated with the second part of the data validation.
 
-When the [**Validation**](https://reference.aspose.com/cells/go-cpp/validation/) object’s properties have been configured, developers can use the [**CellArea**](https://reference.aspose.com/cells/cpp/aspose.cells/cellarea/) structure to store information about the cell range that will be validated using the created validation.
+When the [**Validation**](https://reference.aspose.com/cells/go-cpp/validation/) object’s properties have been configured, developers can use the [**CellArea**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cellarea/) structure to store information about the cell range that will be validated using the created validation.
 
 #### **Types of Data Validation**
 
 The [**ValidationType**](https://reference.aspose.com/cells/go-cpp/validationtype/) enumeration has the following members:
 
-| **Member Name** | **Description** |
-| :- | :- |
-| AnyValue | Denotes a value of any type. |
-| WholeNumber | Denotes validation type for whole numbers. |
-| Decimal | Denotes validation type for decimal numbers. |
-| List | Denotes validation type for drop‑down list. |
-| Date | Denotes validation type for dates. |
-| Time | Denotes validation type for time. |
-| TextLength | Denotes validation type for the length of the text. |
-| Custom | Denotes custom validation type. |
+| **Member Name** | **Description**                                     |
+| :-------------- | :-------------------------------------------------- |
+| AnyValue        | Denotes a value of any type.                        |
+| WholeNumber     | Denotes validation type for whole numbers.          |
+| Decimal         | Denotes validation type for decimal numbers.        |
+| List            | Denotes validation type for drop‑down list.         |
+| Date            | Denotes validation type for dates.                  |
+| Time            | Denotes validation type for time.                   |
+| TextLength      | Denotes validation type for the length of the text. |
+| Custom          | Denotes custom validation type.                     |
 
 ##### **Whole Number Data Validation**
 
@@ -112,12 +112,12 @@ As we have seen, there are many types of validations that can be implemented wit
 
 ## **Add CellArea to Existing Validation**
 
-There might be cases where you want to add [**CellArea**](https://reference.aspose.com/cells/go-cpp/cellarea/) to an existing [**Validation**](https://reference.aspose.com/cells/cpp/aspose.cells/validation/). When you add [**CellArea**](https://reference.aspose.com/cells/go-cpp/cellarea/) using [**Validation.AddArea(CellArea cellArea)**](https://reference.aspose.com/cells/cpp/aspose.cells/validation/addarea/), Aspose.Cells checks all existing areas to see if the new area already exists. If the file has a large number of validations, this incurs a performance hit. To overcome this, the API provides the [**Validation.AddAreaCellArea(cellArea, bool checkIntersection, bool checkEdge)**](https://reference.aspose.com/cells/cpp/aspose.cells/validation/addarea/) method.
+There might be cases where you want to add [**CellArea**](https://reference.aspose.com/cells/go-cpp/cellarea/) to an existing [**Validation**](https://reference.aspose.com/cells/go-cpp/aspose.cells/validation/). When you add [**CellArea**](https://reference.aspose.com/cells/go-cpp/cellarea/) using [**Validation.AddArea(CellArea cellArea)**](https://reference.aspose.com/cells/go-cpp/aspose.cells/validation/addarea/), Aspose.Cells checks all existing areas to see if the new area already exists. If the file has a large number of validations, this incurs a performance hit. To overcome this, the API provides the [**Validation.AddAreaCellArea(cellArea, bool checkIntersection, bool checkEdge)**](https://reference.aspose.com/cells/go-cpp/aspose.cells/validation/addarea/) method.
 
-The *checkIntersection* parameter indicates whether to check the intersection of a given area with existing validation areas. Setting it to **false** will disable the checking of other areas.  
-The *checkEdge* parameter indicates whether to check the applied areas. If the new area becomes the top‑left area, internal settings are rebuilt. If you are sure that the new area is not the top‑left area, you may set this parameter to **false**.
+The _checkIntersection_ parameter indicates whether to check the intersection of a given area with existing validation areas. Setting it to **false** will disable the checking of other areas.  
+The _checkEdge_ parameter indicates whether to check the applied areas. If the new area becomes the top‑left area, internal settings are rebuilt. If you are sure that the new area is not the top‑left area, you may set this parameter to **false**.
 
-The following code snippet demonstrates the use of the [**Validation.AddAreaCellArea(cellArea, bool checkIntersection, bool checkEdge)**](https://reference.aspose.com/cells/go-cpp/validation/addarea_cellarea/) method to add a new [**CellArea**](https://reference.aspose.com/cells/cpp/aspose.cells/cellarea/) to an existing [**Validation**](https://reference.aspose.com/cells/cpp/aspose.cells/validation/).
+The following code snippet demonstrates the use of the [**Validation.AddAreaCellArea(cellArea, bool checkIntersection, bool checkEdge)**](https://reference.aspose.com/cells/go-cpp/validation/addarea_cellarea/) method to add a new [**CellArea**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cellarea/) to an existing [**Validation**](https://reference.aspose.com/cells/go-cpp/aspose.cells/validation/).
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-DataValidation-7.go" >}}
 
@@ -128,6 +128,7 @@ The source and output Excel files are attached for reference.
 [Output File](96928220.xlsx)
 
 ## **Advanced Topics**
-- [Get Cell Validation in ODS Files](/cells/cpp/get-cell-validation-in-ods-files/)
-- [Get Validation Applied on a Cell](/cells/cpp/get-validation-applied-on-a-cell/)
-- [Verify that Cell Value Satisfies Data Validation Rules](/cells/cpp/verify-that-cell-value-satisfies-data-validation-rules/)
+
+- [Get Cell Validation in ODS Files](/cells/go-cpp/get-cell-validation-in-ods-files/)
+- [Get Validation Applied on a Cell](/cells/go-cpp/get-validation-applied-on-a-cell/)
+- [Verify that Cell Value Satisfies Data Validation Rules](/cells/go-cpp/verify-that-cell-value-satisfies-data-validation-rules/)

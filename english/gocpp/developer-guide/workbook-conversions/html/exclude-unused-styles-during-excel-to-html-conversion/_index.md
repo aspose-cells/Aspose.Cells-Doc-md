@@ -4,7 +4,7 @@ linktitle: Exclude Unused Styles
 type: docs
 weight: 30
 url: /go-cpp/exclude-unused-styles-during-excel-to-html-conversion/
-description: Learn how to exclude unused styles during Excel to HTML conversion using Aspose.Cells for C++.
+description: Learn how to exclude unused styles during Excel to HTML conversion using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

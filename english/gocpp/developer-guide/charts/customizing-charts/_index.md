@@ -1,13 +1,12 @@
 ---
 title: Customizing Charts with Golang via C++
 linktitle: Customizing Charts
-description: Learn how to customize charts in Aspose.Cells for C++. Our guide will show you how to modify chart layouts, add and format data series, adjust axes, and apply various formatting options to enhance the appearance and usability of your charts.
-keywords: Aspose.Cells for C++, charting, customization, layouts, data series, axes, formatting, appearance, usability.
+description: Learn how to customize charts in Aspose.Cells for Go via C++. Our guide will show you how to modify chart layouts, add and format data series, adjust axes, and apply various formatting options to enhance the appearance and usability of your charts.
+keywords: Aspose.Cells for Go via C++, charting, customization, layouts, data series, axes, formatting, appearance, usability.
 type: docs
 weight: 40
 url: /go-cpp/customizing-charts/
 ---
-
 
 ## **Creating Custom Charts**
 
@@ -15,7 +14,7 @@ So far, when we've discussed charts, we've looked at standard charts that have t
 
 Developers can create custom charts at run‑time using Aspose.Cells.
 
-A chart is composed of a data series. Each data series in Aspose.Cells is represented by a [**Series**](https://reference.aspose.com/cells/go-cpp/series/) object, whereas the [**SeriesCollection**](https://reference.aspose.com/cells/cpp/aspose.cells.charts/seriescollection/) object serves as a collection of [**Series**](https://reference.aspose.com/cells/go-cpp/series/) objects. When creating a custom chart, developers have the freedom to use different types of charts for different data series (collected in the [**SeriesCollection**](https://reference.aspose.com/cells/cpp/aspose.cells.charts/seriescollection/) object).
+A chart is composed of a data series. Each data series in Aspose.Cells is represented by a [**Series**](https://reference.aspose.com/cells/go-cpp/series/) object, whereas the [**SeriesCollection**](https://reference.aspose.com/cells/go-cpp/aspose.cells.charts/seriescollection/) object serves as a collection of [**Series**](https://reference.aspose.com/cells/go-cpp/series/) objects. When creating a custom chart, developers have the freedom to use different types of charts for different data series (collected in the [**SeriesCollection**](https://reference.aspose.com/cells/go-cpp/aspose.cells.charts/seriescollection/) object).
 
 The example code below demonstrates how to create custom charts. In this example, we are going to use a column chart for the first data series and a line chart for the second series. The result is that we add a column chart, combined with a line chart, to the worksheet.
 

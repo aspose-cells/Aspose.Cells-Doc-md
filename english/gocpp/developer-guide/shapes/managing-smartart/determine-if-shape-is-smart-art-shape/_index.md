@@ -4,7 +4,7 @@ linktitle: Determine if Shape is Smart Art Shape
 type: docs
 weight: 400
 url: /go-cpp/determine-if-shape-is-smart-art-shape/
-description: Learn how to determine if a shape is a Smart Art Shape using Aspose.Cells for C++.
+description: Learn how to determine if a shape is a Smart Art Shape using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

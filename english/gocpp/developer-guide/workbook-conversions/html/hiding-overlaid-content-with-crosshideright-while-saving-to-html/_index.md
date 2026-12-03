@@ -13,7 +13,7 @@ When you save your Excel file to HTML, you can specify different cross types for
 
 ## **Hiding Overlaid Content with CrossHideRight while saving to HTML**
 
-The following sample code loads the [sample Excel file](64716894.xlsx) and saves it to [output HTML](64716893.zip) after setting the [**HtmlSaveOptions.GetHtmlCrossStringType()**](https://reference.aspose.com/cells/go-cpp/htmlsaveoptions/gethtmlcrossstringtype/) to [**CrossHideRight**](https://reference.aspose.com/cells/cpp/aspose.cells/htmlcrosstype). The screenshot explains how [**CrossHideRight**](https://reference.aspose.com/cells/cpp/aspose.cells/htmlcrosstype) affects the output HTML compared with the default output.
+The following sample code loads the [sample Excel file](64716894.xlsx) and saves it to [output HTML](64716893.zip) after setting the [**HtmlSaveOptions.GetHtmlCrossStringType()**](https://reference.aspose.com/cells/go-cpp/htmlsaveoptions/gethtmlcrossstringtype/) to [**CrossHideRight**](https://reference.aspose.com/cells/go-cpp/aspose.cells/htmlcrosstype). The screenshot explains how [**CrossHideRight**](https://reference.aspose.com/cells/go-cpp/aspose.cells/htmlcrosstype) affects the output HTML compared with the default output.
 
 ![Hiding overlaid content with CrossHideRight while saving to HTML](hiding-overlaid-content-with-crosshideright-while-saving-to-html_1.png)
 

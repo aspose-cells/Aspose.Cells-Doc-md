@@ -4,7 +4,7 @@ linktitle: Specify Custom Number Decimal and Group Separators
 type: docs
 weight: 110
 url: /go-cpp/specify-custom-number-decimal-and-group-separators-for-workbook/
-description: Change the number decimal and group separators in MS Excel using Golang via C++ code by using the Aspose.Cells for C++ API.
+description: Change the number decimal and group separators in MS Excel using Golang via C++ code by using the Aspose.Cells for Go via C++ API.
 keywords: specify custom decimal separator excel, specify custom decimal separator excel c++, specify custom group separator excel, specify custom group separator excel c++, specify custom decimal and group separator excel, specify custom decimal and group separator excel c++, change decimal and group separator excel c++, change decimal and group separator excel, change decimal separator excel, change decimal separator excel c++, change group separator excel, change group separator excel c++
 ---
 
@@ -12,7 +12,7 @@ keywords: specify custom decimal separator excel, specify custom decimal separat
 
 In Microsoft Excel, you can specify custom decimal and thousands separators instead of using the system separators from the **Advanced Excel Options**, as shown in the screenshot below.
 
-Aspose.Cells provides the [**WorkbookSettings.GetNumberDecimalSeparator()**](https://reference.aspose.com/cells/go-cpp/workbooksettings/getnumberdecimalseparator/) and [**WorkbookSettings.GetNumberGroupSeparator()**](https://reference.aspose.com/cells/cpp/aspose.cells/workbooksettings/getnumbergroupseparator/) properties to set the custom separators for formatting/parsing numbers.
+Aspose.Cells provides the [**WorkbookSettings.GetNumberDecimalSeparator()**](https://reference.aspose.com/cells/go-cpp/workbooksettings/getnumberdecimalseparator/) and [**WorkbookSettings.GetNumberGroupSeparator()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/workbooksettings/getnumbergroupseparator/) properties to set the custom separators for formatting/parsing numbers.
 
 {{% /alert %}}
 

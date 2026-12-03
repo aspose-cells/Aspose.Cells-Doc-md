@@ -4,12 +4,12 @@ linktitle: Add ActiveX Controls
 type: docs
 weight: 260
 url: /go-cpp/add-activex-controls-using-aspose-cells/
-description: Learn how to add ActiveX controls to Excel worksheets programmatically using Aspose.Cells for C++.
+description: Learn how to add ActiveX controls to Excel worksheets programmatically using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}
 
-You can add ActiveX controls with Aspose.Cells using the [**ShapeCollection::AddActiveXControl()**](https://reference.aspose.com/cells/go-cpp/shapecollection/addactivexcontrol/) method. This method takes a parameter [**ControlType**](https://reference.aspose.com/cells/cpp/aspose.cells.drawing.activexcontrols/controltype/) which specifies the type of ActiveX control to be added inside a worksheet. It has the following values:
+You can add ActiveX controls with Aspose.Cells using the [**ShapeCollection::AddActiveXControl()**](https://reference.aspose.com/cells/go-cpp/shapecollection/addactivexcontrol/) method. This method takes a parameter [**ControlType**](https://reference.aspose.com/cells/go-cpp/aspose.cells.drawing.activexcontrols/controltype/) which specifies the type of ActiveX control to be added inside a worksheet. It has the following values:
 
 - ControlType::CheckBox
 - ControlType::ComboBox
@@ -28,6 +28,6 @@ Once you have added the ActiveX control inside the shape collection, you can acc
 
 {{% /alert %}}
 
-The following sample code adds a Toggle Button ActiveX Control using Aspose.Cells for C++.
+The following sample code adds a Toggle Button ActiveX Control using Aspose.Cells for Go via C++.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-AddActivexControlsUsingAsposeCells.go" >}}

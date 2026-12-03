@@ -4,7 +4,7 @@ linktitle: Replace text in SmartArt
 type: docs
 weight: 1200
 url: /go-cpp/replace-text-in-smart-art/
-description: Learn how to update text in SmartArt using Aspose.Cells for C++ by setting the Shape.Text property.
+description: Learn how to update text in SmartArt using Aspose.Cells for Go via C++ by setting the Shape.Text property.
 ---
 
 ## **Possible Usage Scenarios**

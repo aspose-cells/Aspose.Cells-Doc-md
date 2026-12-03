@@ -1,8 +1,8 @@
 ---
 title: Change Tick Label Direction with Golang via C++
 linktitle: Change Tick Label Direction
-description: Learn how to change the direction of tick labels in Aspose.Cells for C++. Our guide will help you understand how to adjust the orientation of tick labels on axes, including horizontal, vertical, and angled orientations.
-keywords: Aspose.Cells for C++, tick labels, direction, orientation, axes, horizontal, vertical, angled.
+description: Learn how to change the direction of tick labels in Aspose.Cells for Go via C++. Our guide will help you understand how to adjust the orientation of tick labels on axes, including horizontal, vertical, and angled orientations.
+keywords: Aspose.Cells for Go via C++, tick labels, direction, orientation, axes, horizontal, vertical, angled.
 type: docs
 weight: 170
 url: /go-cpp/change-tick-label-direction/
@@ -10,7 +10,7 @@ url: /go-cpp/change-tick-label-direction/
 
 ## **Change Tick Label Direction**
 
-Aspose.Cells provides the ability to change the chart tick label direction by using the [**TickLabels.GetDirectionType()**](https://reference.aspose.com/cells/go-cpp/ticklabels/getdirectiontype/) property. The [**TickLabels.GetDirectionType()**](https://reference.aspose.com/cells/go-cpp/ticklabels/getdirectiontype/) property accepts the [**ChartTextDirectionType**](https://reference.aspose.com/cells/cpp/aspose.cells.charts/charttextdirectiontype) enumeration value. The [**ChartTextDirectionType**](https://reference.aspose.com/cells/cpp/aspose.cells.charts/charttextdirectiontype) enumeration provides the following members:
+Aspose.Cells provides the ability to change the chart tick label direction by using the [**TickLabels.GetDirectionType()**](https://reference.aspose.com/cells/go-cpp/ticklabels/getdirectiontype/) property. The [**TickLabels.GetDirectionType()**](https://reference.aspose.com/cells/go-cpp/ticklabels/getdirectiontype/) property accepts the [**ChartTextDirectionType**](https://reference.aspose.com/cells/go-cpp/aspose.cells.charts/charttextdirectiontype) enumeration value. The [**ChartTextDirectionType**](https://reference.aspose.com/cells/go-cpp/aspose.cells.charts/charttextdirectiontype) enumeration provides the following members:
 
 - Horizontal
 - Vertical

@@ -4,7 +4,7 @@ linktitle: AutoFit Columns and Rows while loading HTML in Workbook
 type: docs
 weight: 120
 url: /go-cpp/autofit-columns-and-rows-while-loading-html-in-workbook/
-description: Learn how to autofit columns and rows while loading HTML into a Workbook using Aspose.Cells for C++.
+description: Learn how to autofit columns and rows while loading HTML into a Workbook using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

@@ -4,7 +4,7 @@ linktitle: Copy and Move Worksheets
 type: docs
 weight: 80
 url: /go-cpp/copy-and-move-worksheets-within-and-between-workbooks/
-description: Learn how to copy and move worksheets within and between Excel workbooks using Aspose.Cells for C++.
+description: Learn how to copy and move worksheets within and between Excel workbooks using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}
@@ -26,14 +26,14 @@ The initial steps are the same for all examples:
    - SecondWorkbook.xlsx (1 worksheet)
 
 2. Download and install Aspose.Cells:
-   1. [Download Aspose.Cells for C++](https://downloads.aspose.com/cells/go-cpp/)
+   1. [Download Aspose.Cells for Go via C++](https://downloads.aspose.com/cells/go-cpp/)
    1. Install it on your development computer
 
 3. Create a project:
    1. Create a new C++ project in your preferred IDE
 
 4. Add references:
-   1. Add Aspose.Cells for C++ library to your project
+   1. Add Aspose.Cells for Go via C++ library to your project
 
 5. Copy the worksheet within a workbook. The first example copies the first worksheet (Copy) within FirstWorkbook.xlsx.
 

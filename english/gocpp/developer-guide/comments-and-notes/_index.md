@@ -4,7 +4,7 @@ linktitle: Comments and Notes
 type: docs
 weight: 128
 url: /go-cpp/comments-and-notes/
-description: Insert and manage comments or notes with Aspose.Cells for C++.
+description: Insert and manage comments or notes with Aspose.Cells for Go via C++.
 keywords: insert comments, insert notes
 ---
 
@@ -14,14 +14,16 @@ Comments are used to add additional information to cells. Aspose.Cells provides 
 
 ## **Adding a Comment**
 
-Add a comment to a cell by calling the [**Comments**](https://reference.aspose.com/cells/go-cpp/commentcollection/) collection's [**Add**](https://reference.aspose.com/cells/go-cpp/commentcollection/add/) method (encapsulated in the [**Worksheet**](https://reference.aspose.com/cells/go-cpp/worksheet/) object). The new [**Comment**](https://reference.aspose.com/cells/cpp/aspose.cells/comment/) object can be accessed from the [**Comments**](https://reference.aspose.com/cells/go-cpp/commentcollection/) collection by passing the comment index. After accessing the [**Comment**](https://reference.aspose.com/cells/cpp/aspose.cells/comment/) object, customize the comment note by using the [**Comment**](https://reference.aspose.com/cells/cpp/aspose.cells/comment/) object's [**GetNote()**](https://reference.aspose.com/cells/cpp/aspose.cells/comment/getnote/) property.
+Add a comment to a cell by calling the [**Comments**](https://reference.aspose.com/cells/go-cpp/commentcollection/) collection's [**Add**](https://reference.aspose.com/cells/go-cpp/commentcollection/add/) method (encapsulated in the [**Worksheet**](https://reference.aspose.com/cells/go-cpp/worksheet/) object). The new [**Comment**](https://reference.aspose.com/cells/go-cpp/aspose.cells/comment/) object can be accessed from the [**Comments**](https://reference.aspose.com/cells/go-cpp/commentcollection/) collection by passing the comment index. After accessing the [**Comment**](https://reference.aspose.com/cells/go-cpp/aspose.cells/comment/) object, customize the comment note by using the [**Comment**](https://reference.aspose.com/cells/go-cpp/aspose.cells/comment/) object's [**GetNote()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/comment/getnote/) property.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-CommentsAndNotes.go" >}}
+
 ## **Comment Formatting**
 
 It is also possible to format comments' appearance by configuring their height, width and font settings.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-CommentsAndNotes-1.go" >}}
+
 ## **Add an Image to Comment**
 
 With Microsoft Excel 2007, it is also possible to have an image as the background to a cell comment. In Excel 2007 this is accomplished by doing the following steps. (It is assumed that you have already added a cell comment.)
@@ -39,8 +41,10 @@ With Microsoft Excel 2007, it is also possible to have an image as the backgroun
 Aspose.Cells also provides this feature. Below is a code sample that creates an XLSX file from scratch, adding a comment to cell "A1" with a picture set as its background.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-CommentsAndNotes-2.go" >}}
+
 ## **Advanced topics**
-- [Change Text Direction of the Comment](/cells/cpp/change-text-direction-of-the-comment/)
-- [How to change the Comment Font Color](/cells/cpp/how-to-change-the-comment-font-color/)
-- [How to set comment background](/cells/cpp/how-to-set-comment-background/)
-- [Threaded Comments](/cells/cpp/threaded-comments/)
+
+- [Change Text Direction of the Comment](/cells/go-cpp/change-text-direction-of-the-comment/)
+- [How to change the Comment Font Color](/cells/go-cpp/how-to-change-the-comment-font-color/)
+- [How to set comment background](/cells/go-cpp/how-to-set-comment-background/)
+- [Threaded Comments](/cells/go-cpp/threaded-comments/)

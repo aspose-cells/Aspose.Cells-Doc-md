@@ -4,7 +4,7 @@ linktitle: Insert a Linked Picture from Web Address
 type: docs
 weight: 450
 url: /go-cpp/insert-a-linked-picture-from-web-address/
-description: Learn how to insert a linked picture from a web address into a worksheet using Aspose.Cells for C++.
+description: Learn how to insert a linked picture from a web address into a worksheet using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}
@@ -20,9 +20,9 @@ In Microsoft Excel (for example, 2007):
 1. Click the **Insert** menu and select **Picture**.
 2. Specify the web address for the picture in the Insert Picture dialog.
 
-## **Using Aspose.Cells for C++**
+## **Using Aspose.Cells for Go via C++**
 
-Aspose.Cells for C++ supports adding a linked image using the [**ShapeCollection::AddLinkedPicture(int upperLeftRow, int upperLeftColumn, int heightPixels, int widthPixels, System::String sourceFullName)**](https://reference.aspose.com/cells/go-cpp/shapecollection/addlinkedpicture/) method. The method returns a [**Picture**](https://reference.aspose.com/cells/cpp/aspose.cells.drawing/picture/) object.
+Aspose.Cells for Go via C++ supports adding a linked image using the [**ShapeCollection::AddLinkedPicture(int upperLeftRow, int upperLeftColumn, int heightPixels, int widthPixels, System::String sourceFullName)**](https://reference.aspose.com/cells/go-cpp/shapecollection/addlinkedpicture/) method. The method returns a [**Picture**](https://reference.aspose.com/cells/go-cpp/aspose.cells.drawing/picture/) object.
 
 The following example shows how to add a linked picture from a web address to a worksheet.
 

@@ -4,14 +4,14 @@ linktitle: Expanding text from right to left while exporting Excel files to HTML
 type: docs
 weight: 60
 url: /go-cpp/expanding-text-from-right-to-left-while-exporting-excel-file-to/
-description: Learn how to expand text from right to left while exporting Excel files to HTML using Aspose.Cells for C++.
+description: Learn how to expand text from right to left while exporting Excel files to HTML using Aspose.Cells for Go via C++.
 ---
 
-{{% alert color="primary" %}} 
+{{% alert color="primary" %}}
 
-Aspose.Cells for C++ now supports expanding text from right to left while exporting Excel files to HTML. This feature has been implemented since v8.9.0.0. If your source Excel file contains any text that expands from right to left, Aspose.Cells will export it to HTML correctly.
+Aspose.Cells for Go via C++ now supports expanding text from right to left while exporting Excel files to HTML. This feature has been implemented since v8.9.0.0. If your source Excel file contains any text that expands from right to left, Aspose.Cells will export it to HTML correctly.
 
-{{% /alert %}} 
+{{% /alert %}}
 
 ## **Expanding text from right to left while exporting Excel files to HTML**
 

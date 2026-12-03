@@ -1,8 +1,8 @@
 ---
 title: Easy Way to Set Up a Chart Using Chart.SetChartDataRange Method with Golang via C++
 linktitle: Easy Way to Set Up a Chart Using Chart.SetChartDataRange Method
-description: Learn how to easily set up charts using the Chart.SetChartDataRange method in Aspose.Cells for C++. Our guide will show you how to specify the data range for your chart, allowing you to create professional and accurate charts with minimal effort.
-keywords: Aspose.Cells for C++, charting, SetChartDataRange method, data range, professional, accurate, charts.
+description: Learn how to easily set up charts using the Chart.SetChartDataRange method in Aspose.Cells for Go via C++. Our guide will show you how to specify the data range for your chart, allowing you to create professional and accurate charts with minimal effort.
+keywords: Aspose.Cells for Go via C++, charting, SetChartDataRange method, data range, professional, accurate, charts.
 type: docs
 weight: 190
 url: /go-cpp/easy-way-for-chart-setup-using-chart-setchartdatarange-method/

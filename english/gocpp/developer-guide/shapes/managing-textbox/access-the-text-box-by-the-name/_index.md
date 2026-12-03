@@ -4,7 +4,7 @@ linktitle: Access the Text Box by Name
 type: docs
 weight: 230
 url: /go-cpp/access-the-text-box-by-the-name/
-description: Learn how to access a text box by its name using Aspose.Cells for C++.
+description: Learn how to access a text box by its name using Aspose.Cells for Go via C++.
 ---
 
 ## Access the Text Box by Name

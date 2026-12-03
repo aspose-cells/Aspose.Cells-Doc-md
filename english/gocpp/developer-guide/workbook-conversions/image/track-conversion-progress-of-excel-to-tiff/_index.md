@@ -4,7 +4,7 @@ linktitle: Track Conversion Progress of Excel to TIFF
 type: docs
 weight: 190
 url: /go-cpp/track-conversion-progress-of-excel-to-tiff/
-description: Learn how to track the conversion progress of Excel files to TIFF format using Aspose.Cells for C++.
+description: Learn how to track the conversion progress of Excel files to TIFF format using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**
@@ -13,7 +13,7 @@ Sometimes converting large Excel files can take some time. During this time, you
 
 ## **Track Conversion Progress of Excel to TIFF**
 
-The following code sample loads the [source Excel file](95584311.xlsx) and prints its conversion progress in the console using the *TestPageSavingCallback* custom class that implements the [**IPageSavingCallback**](https://reference.aspose.com/cells/go-cpp/ipagesavingcallback/) interface. The output file generated is attached for your reference.
+The following code sample loads the [source Excel file](95584311.xlsx) and prints its conversion progress in the console using the _TestPageSavingCallback_ custom class that implements the [**IPageSavingCallback**](https://reference.aspose.com/cells/go-cpp/ipagesavingcallback/) interface. The output file generated is attached for your reference.
 
 [Output File](95584312.tiff)
 
@@ -23,6 +23,7 @@ The following code sample loads the [source Excel file](95584311.xlsx) and print
 The following is the code for the *TestTiffPageSavingCallback* custom class.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-TrackConversionProgressOfExcelToTiff-1.go" >}}
+
 ## **Console Output**
 
 {{< highlight java >}}

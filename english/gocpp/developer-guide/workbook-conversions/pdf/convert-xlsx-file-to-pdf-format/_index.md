@@ -4,7 +4,7 @@ linktitle: Convert XLSX File to PDF Format
 type: docs
 weight: 30
 url: /go-cpp/convert-xlsx-file-to-pdf-format/
-description: Learn how to convert Excel files to PDF format using Aspose.Cells for C++ with high precision and accuracy.
+description: Learn how to convert Excel files to PDF format using Aspose.Cells for Go via C++ with high precision and accuracy.
 ---
 
 {{% alert color="primary" %}}
@@ -25,11 +25,11 @@ This example uses an Excel file (SampleInput.xlsx) as a template. The workbook c
 
 The template file has three worksheets, including charts and images as media. The first worksheet has charts, and the last worksheet has an image, as shown below in the screenshots.
 
-|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet1.png)|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet2.png)|
-| :- | :- |
-|The first worksheet **(Sales Forecast)**|The second worksheet **(Sales Report)**|
-|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet3.png)|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet4.png)|
-|The third worksheet **(Data Entry)**|The last worksheet **(Image)**|
+| ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet1.png) | ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet2.png) |
+| :------------------------------------------------------------ | :------------------------------------------------------------ |
+| The first worksheet **(Sales Forecast)**                      | The second worksheet **(Sales Report)**                       |
+| ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet3.png) | ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Sheet4.png) |
+| The third worksheet **(Data Entry)**                          | The last worksheet **(Image)**                                |
 
 ### **Conversion Process**
 
@@ -45,8 +45,8 @@ If the spreadsheet contains formulas, it is best to call the [Workbook.Calculate
 When the above code has been run, a PDF file is created in the Files folder in your application directory.  
 The following screenshots show the PDF pages. Note that headers and footers are also retained in the output PDF file.
 
-|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted1.png)|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted2.png)|
-| :- | :- |
-|The first worksheet **(Sales Forecast)**|The second worksheet **(Sales Report)**|
-|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted3.png)|![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted4.png)|
-|The third worksheet **(Data Entry)**|The last worksheet **(Image)**|
+| ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted1.png) | ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted2.png) |
+| :---------------------------------------------------------------- | :---------------------------------------------------------------- |
+| The first worksheet **(Sales Forecast)**                          | The second worksheet **(Sales Report)**                           |
+| ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted3.png) | ![todo:image_alt_text](Convert_an_XLS_File_to_PDF_Converted4.png) |
+| The third worksheet **(Data Entry)**                              | The last worksheet **(Image)**                                    |

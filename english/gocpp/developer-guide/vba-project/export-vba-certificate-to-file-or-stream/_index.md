@@ -4,7 +4,7 @@ linktitle: Export VBA Certificate to File or Stream
 type: docs
 weight: 90
 url: /go-cpp/export-vba-certificate-to-file-or-stream/
-description: Learn how to export a VBA digital certificate to a file or memory stream using Aspose.Cells for C++.
+description: Learn how to export a VBA digital certificate to a file or memory stream using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

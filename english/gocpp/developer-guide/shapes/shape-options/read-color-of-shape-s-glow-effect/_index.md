@@ -4,7 +4,7 @@ linktitle: Read Color of Shape's Glow Effect
 type: docs
 weight: 330
 url: /go-cpp/read-color-of-shape-s-glow-effect/
-description: Learn how to read the color of the glow effect of any shape using Aspose.Cells for C++.
+description: Learn how to read the color of the glow effect of any shape using Aspose.Cells for Go via C++.
 ---
 
 ## Possible Usage Scenarios

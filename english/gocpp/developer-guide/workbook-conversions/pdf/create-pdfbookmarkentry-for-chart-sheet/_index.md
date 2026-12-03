@@ -4,7 +4,7 @@ linktitle: Create PdfBookmarkEntry for Chart Sheet
 type: docs
 weight: 50
 url: /go-cpp/create-pdfbookmarkentry-for-chart-sheet/
-description: Learn how to create PdfBookmarkEntry for chart sheets using Aspose.Cells for C++.
+description: Learn how to create PdfBookmarkEntry for chart sheets using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

@@ -4,7 +4,7 @@ linktitle: How to create a Gantt chart
 type: docs
 weight: 72
 url: /go-cpp/how-to-create-gantt-chart/
-description: Learn how to create a Gantt chart with Aspose.Cells for C++ API.
+description: Learn how to create a Gantt chart with Aspose.Cells for Go via C++ API.
 keywords: C++ create a Gantt chart, add a Gantt chart, insert a Gantt chart
 ---
 
@@ -15,6 +15,7 @@ A Gantt chart is a type of bar chart that illustrates a project schedule. It sho
 ## **How to Create a Gantt Chart in Excel**
 
 You can create a Gantt chart in Excel by following these steps:
+
 1. Add some data for the Gantt chart.  
    <br>
    <img src="00.png" width=50% />
@@ -37,6 +38,7 @@ You can create a Gantt chart in Excel by following these steps:
    <img src="0.png" width=50% />
 
 ## **How to Add a Gantt Chart in Aspose.Cells**
+
 Please see the following sample code. It loads the [sample Excel file](sample.xlsx) that contains some sample data. It then creates the stacked bar chart based on the initial data and sets relevant properties. Finally, it saves the workbook to [output XLSX format](result.xlsx). The following screenshot shows the Gantt chart created by Aspose.Cells in the output Excel file.  
 <br>
 <img src="5.png" width=60% />

@@ -1,8 +1,8 @@
 ---
 title: Get Equation Text of Chart Trendline with Golang via C++
 linktitle: Trendlines
-description: Learn how to use Aspose.Cells for C++ to retrieve the equation text of a trendline in a chart created in Microsoft Excel. Our guide will demonstrate how to access and extract the equation of a trendline for further analysis or display.
-keywords: Aspose.Cells for C++, Chart Trendline, Equation Text, Microsoft Excel, Data Analysis, Display.
+description: Learn how to use Aspose.Cells for Go via C++ to retrieve the equation text of a trendline in a chart created in Microsoft Excel. Our guide will demonstrate how to access and extract the equation of a trendline for further analysis or display.
+keywords: Aspose.Cells for Go via C++, Chart Trendline, Equation Text, Microsoft Excel, Data Analysis, Display.
 type: docs
 weight: 110
 url: /go-cpp/get-equation-text-of-chart-trendline/
@@ -10,7 +10,7 @@ url: /go-cpp/get-equation-text-of-chart-trendline/
 
 {{% alert color="primary" %}}
 
-You can retrieve the Equation Text of a chart trendline using Aspose.Cells. Aspose.Cells provides the [**Trendline.GetText()**](https://reference.aspose.com/cells/go-cpp/datalabels/gettext/) property, which returns the Equation Text of the chart trendline. To make use of this property, you first need to call the [**Chart.Calculate()**](https://reference.aspose.com/cells/cpp/aspose.cells.charts/chart/calculate/) method.
+You can retrieve the Equation Text of a chart trendline using Aspose.Cells. Aspose.Cells provides the [**Trendline.GetText()**](https://reference.aspose.com/cells/go-cpp/datalabels/gettext/) property, which returns the Equation Text of the chart trendline. To make use of this property, you first need to call the [**Chart.Calculate()**](https://reference.aspose.com/cells/go-cpp/aspose.cells.charts/chart/calculate/) method.
 
 {{% /alert %}}
 

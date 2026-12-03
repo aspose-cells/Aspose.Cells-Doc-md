@@ -29,5 +29,5 @@ Calculated Value: Welcome to Aspose.Cells.
 ### **Related Article**
 
 {{% alert color="primary" %}}
-[Implement Custom Calculation Engine to extend the Default Calculation Engine of Aspose.Cells](/cells/cpp/implement-custom-calculation-engine-to-extend-the-default-calculation-engine-of-aspose-cells/)
+[Implement Custom Calculation Engine to extend the Default Calculation Engine of Aspose.Cells](/cells/go-cpp/implement-custom-calculation-engine-to-extend-the-default-calculation-engine-of-aspose-cells/)
 {{% /alert %}}

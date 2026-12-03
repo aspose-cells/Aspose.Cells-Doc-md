@@ -25,4 +25,4 @@ The following sample code uses the [**Workbook.ContentTypeProperties.Add()**](ht
 
 ## Related Article
 
-- [Adding Custom Properties Visible Inside Document Information Panel](/cells/cpp/adding-custom-properties-visible-inside-document-information-panel/)
+- [Adding Custom Properties Visible Inside Document Information Panel](/cells/go-cpp/adding-custom-properties-visible-inside-document-information-panel/)

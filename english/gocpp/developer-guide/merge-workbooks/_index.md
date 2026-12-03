@@ -36,23 +36,25 @@ You can use any source workbooks. These images are just for illustration purpose
 
 {{% /alert %}}
 
-**The first worksheet of the charts workbook - stacked** 
+**The first worksheet of the charts workbook - stacked**
 
 ![todo:image_alt_text](combine-multiple-workbooks-into-a-single-workbook_1.jpg)
 
-**Second worksheet of charts workbook - line** 
+**Second worksheet of charts workbook - line**
 
 ![todo:image_alt_text](combine-multiple-workbooks-into-a-single-workbook_2.jpg)
 
-**First worksheet of the picture workbook - picture** 
+**First worksheet of the picture workbook - picture**
 
 ![todo:image_alt_text](combine-multiple-workbooks-into-a-single-workbook_3.jpg)
 
-**All three worksheets in the combined workbook - stacked, line, picture** 
+**All three worksheets in the combined workbook - stacked, line, picture**
 
 ![todo:image_alt_text](combine-multiple-workbooks-into-a-single-workbook_4.jpg)
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-MergeWorkbooks.go" >}}
+
 ## **Advanced topics**
-- [Combine Multiple Worksheets into a Single Worksheet](/cells/cpp/combine-multiple-worksheets-into-a-single-worksheet/)
-- [Merge Files](/cells/cpp/merge-files/)
+
+- [Combine Multiple Worksheets into a Single Worksheet](/cells/go-cpp/combine-multiple-worksheets-into-a-single-worksheet/)
+- [Merge Files](/cells/go-cpp/merge-files/)

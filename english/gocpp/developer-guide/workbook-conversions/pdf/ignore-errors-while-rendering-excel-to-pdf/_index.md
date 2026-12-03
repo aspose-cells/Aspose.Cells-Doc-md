@@ -4,16 +4,16 @@ linktitle: Ignore Errors while Rendering Excel to PDF
 type: docs
 weight: 80
 url: /go-cpp/ignore-errors-while-rendering-excel-to-pdf/
-description: Learn how to ignore errors during Excel to PDF conversion using Aspose.Cells for C++.
+description: Learn how to ignore errors during Excel to PDF conversion using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**
 
-Sometimes when you convert your Excel file to PDF, errors or exceptions occur and the conversion process terminates. You can ignore all such errors during the conversion process by using the [**PdfSaveOptions.PaginatedSaveOptions(PaginatedSaveOptions_Impl* impl)**](https://reference.aspose.com/cells/go-cpp/paginatedsaveoptions/~paginatedsaveoptions/) property. This way, the conversion process will complete smoothly without throwing any errors or exceptions, but data loss may occur. Therefore, please use this property only if the loss of data is not critical for you.
+Sometimes when you convert your Excel file to PDF, errors or exceptions occur and the conversion process terminates. You can ignore all such errors during the conversion process by using the [**PdfSaveOptions.PaginatedSaveOptions(PaginatedSaveOptions_Impl\* impl)**](https://reference.aspose.com/cells/go-cpp/paginatedsaveoptions/~paginatedsaveoptions/) property. This way, the conversion process will complete smoothly without throwing any errors or exceptions, but data loss may occur. Therefore, please use this property only if the loss of data is not critical for you.
 
 ## **Ignore Errors while Rendering Excel to PDF**
 
-The following code loads the [sample Excel file](55541778.xlsx), which is erroneous and throws an error during [conversion to PDF](55541779.pdf) in 17.11, but since we are using [**PdfSaveOptions.PaginatedSaveOptions(PaginatedSaveOptions_Impl* impl)**](https://reference.aspose.com/cells/go-cpp/paginatedsaveoptions/~paginatedsaveoptions/) property, it does not throw an error. However, one *rounded red arrow‑like shape* as shown in this screenshot is lost.
+The following code loads the [sample Excel file](55541778.xlsx), which is erroneous and throws an error during [conversion to PDF](55541779.pdf) in 17.11, but since we are using [**PdfSaveOptions.PaginatedSaveOptions(PaginatedSaveOptions_Impl\* impl)**](https://reference.aspose.com/cells/go-cpp/paginatedsaveoptions/~paginatedsaveoptions/) property, it does not throw an error. However, one _rounded red arrow‑like shape_ as shown in this screenshot is lost.
 
 ![todo:image_alt_text](ignore-errors-while-rendering-excel-to-pdf_1.png)
 

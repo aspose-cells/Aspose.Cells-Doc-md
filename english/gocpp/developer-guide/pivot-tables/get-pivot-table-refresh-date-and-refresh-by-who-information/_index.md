@@ -13,7 +13,7 @@ Aspose.Cells now supports fetching the refresh date and refresh‑by‑who infor
 
 {{% /alert %}}
 
-[**PivotTable.GetRefreshDate()**](https://reference.aspose.com/cells/go-cpp/pivottable/getrefreshdate/) returns the date on which the PivotTable report was last refreshed. Similarly, [**PivotTable.GetRefreshedByWho()**](https://reference.aspose.com/cells/cpp/aspose.cells.pivot/pivottable/getrefreshedbywho/) property returns the name of the user who last refreshed the report. The following example demonstrates this feature, and the sample file can be downloaded from the link below.
+[**PivotTable.GetRefreshDate()**](https://reference.aspose.com/cells/go-cpp/pivottable/getrefreshdate/) returns the date on which the PivotTable report was last refreshed. Similarly, [**PivotTable.GetRefreshedByWho()**](https://reference.aspose.com/cells/go-cpp/aspose.cells.pivot/pivottable/getrefreshedbywho/) property returns the name of the user who last refreshed the report. The following example demonstrates this feature, and the sample file can be downloaded from the link below.
 
 [SourcePivotTable.xlsx](77496335.xlsx)
 

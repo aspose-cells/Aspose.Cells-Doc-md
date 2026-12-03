@@ -4,7 +4,7 @@ linktitle: Assign Macro to Form Control
 type: docs
 weight: 60
 url: /go-cpp/assign-macro-to-form-control/
-description: Learn how to assign a macro code to a form control like a button using Aspose.Cells for C++.
+description: Learn how to assign a macro code to a form control like a button using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}
@@ -17,7 +17,7 @@ The following sample code creates a new workbook, assigns a macro code to a form
 
 {{< highlight java >}}
 
- Sub ShowMessage()
+Sub ShowMessage()
 
     MsgBox "Welcome to Aspose!"
 

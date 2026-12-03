@@ -15,7 +15,7 @@ It is possible to show formulas instead of calculated values in Microsoft Excel 
 
 {{% /alert %}}
 
-Aspose.Cells provides a [**Worksheet.GetShowFormulas()**](https://reference.aspose.com/cells/cpp/aspose.cells/worksheet/getshowformulas/) property. Set this to **true** to make Microsoft Excel display formulas.
+Aspose.Cells provides a [**Worksheet.GetShowFormulas()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/worksheet/getshowformulas/) property. Set this to **true** to make Microsoft Excel display formulas.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-ShowFormulasInsteadOfValuesInAWorksheet.go" >}}
 

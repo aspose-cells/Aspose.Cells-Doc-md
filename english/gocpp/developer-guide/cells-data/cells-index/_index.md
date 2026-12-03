@@ -25,16 +25,16 @@ Aspose.Cells provides the following properties and methods to help you achieve y
 - [**CellsHelper::RowIndexToName**](https://reference.aspose.com/cells/go-cpp/cellshelper/rowindextoname/)
 - [**CellsHelper::RowNameToIndex**](https://reference.aspose.com/cells/go-cpp/cellshelper/rownametoindex/)
 
-**Note:** The indexing is zero‑based in Aspose.Cells for C++, but the row index is one‑based in MS Excel.
+**Note:** The indexing is zero‑based in Aspose.Cells for Go via C++, but the row index is one‑based in MS Excel.
 
 ## **Get Cell Indices using Aspose.Cells**
 
 This example shows how to:
 
-1. Create a workbook and add some data.  
-1. Find the specific cell in the first worksheet.  
-1. Get row index and column index by the name of the cell.  
-1. Get column index by the name of the column.  
+1. Create a workbook and add some data.
+1. Find the specific cell in the first worksheet.
+1. Get row index and column index by the name of the cell.
+1. Get column index by the name of the column.
 1. Get row index by the name of the row.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-CellsIndex.go" >}}

@@ -4,7 +4,7 @@ linktitle: Render Unicode Supplementary Characters
 type: docs
 weight: 350
 url: /go-cpp/render-unicode-supplementary-characters-in-output-pdf-by-aspose-cells/
-description: Learn how to render Unicode Supplementary characters in output PDF using Aspose.Cells for C++.
+description: Learn how to render Unicode Supplementary characters in output PDF using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

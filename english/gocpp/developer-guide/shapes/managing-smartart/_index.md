@@ -4,7 +4,7 @@ linktitle: Manage Smart Art
 type: docs
 weight: 200
 url: /go-cpp/managing-smartart/
-description: Manage and manipulate Smart Art shapes in Excel files using Aspose.Cells for C++.
+description: Manage and manipulate Smart Art shapes in Excel files using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

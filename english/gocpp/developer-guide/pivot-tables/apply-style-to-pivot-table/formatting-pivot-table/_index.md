@@ -4,7 +4,7 @@ linktitle: Formatting Pivot Table
 type: docs
 weight: 10
 url: /go-cpp/formatting-pivot-table/
-description: Learn how to customize the appearance of pivot tables using Aspose.Cells for C++.
+description: Learn how to customize the appearance of pivot tables using Aspose.Cells for Go via C++.
 ---
 
 ## **Pivot Table Appearance**
@@ -23,7 +23,7 @@ The [**PivotTable**](https://reference.aspose.com/cells/go-cpp/pivottable/) clas
 
 Microsoft Excel offers a number of different pre‑set report formats. Aspose.Cells supports these formatting options too. To access them:
 
-1. Set [**PivotTable.IsAutoFormat**](https://reference.aspose.com/cells/go-cpp/pivottable/isautoformat/) to **true**.  
+1. Set [**PivotTable.IsAutoFormat**](https://reference.aspose.com/cells/go-cpp/pivottable/isautoformat/) to **true**.
 2. Assign a formatting option from the [**PivotTableAutoFormatType**](https://reference.aspose.com/cells/go-cpp/pivottableautoformattype/) enumeration.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-FormattingPivotTable.go" >}}
@@ -36,7 +36,7 @@ The code sample below shows how to format the pivot table to show grand totals f
 
 #### **Formatting Look and Feel Manually**
 
-To format how the pivot table report looks manually, instead of using pre‑set report formats, use the [**PivotTable.Format()**](https://reference.aspose.com/cells/go-cpp/pivottable/format_pivotarea_style/) and [**PivotTable.FormatAll()**](https://reference.aspose.com/cells/cpp/aspose.cells.pivot/pivottable/formatall/) methods. Create a style object for your desired formatting, for example:
+To format how the pivot table report looks manually, instead of using pre‑set report formats, use the [**PivotTable.Format()**](https://reference.aspose.com/cells/go-cpp/pivottable/format_pivotarea_style/) and [**PivotTable.FormatAll()**](https://reference.aspose.com/cells/go-cpp/aspose.cells.pivot/pivottable/formatall/) methods. Create a style object for your desired formatting, for example:
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-FormattingPivotTable-2.go" >}}
 
@@ -44,9 +44,9 @@ To format how the pivot table report looks manually, instead of using pre‑set 
 
 The [**PivotField**](https://reference.aspose.com/cells/go-cpp/pivotfield/) class represents a field in a pivot table and can be formatted in a number of ways. The code sample below shows how to:
 
-- Access row fields.  
-- Set subtotals.  
-- Set autosort.  
+- Access row fields.
+- Set subtotals.
+- Set autosort.
 - Set autoshow.
 
 #### **Setting Row/Column/Page Fields Format**

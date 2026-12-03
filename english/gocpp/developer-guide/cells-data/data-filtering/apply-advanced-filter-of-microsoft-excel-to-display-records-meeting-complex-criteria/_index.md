@@ -4,13 +4,13 @@ linktitle: Apply Advanced Filter of Microsoft Excel to Display Records Meeting C
 type: docs
 weight: 280
 url: /go-cpp/apply-advanced-filter-of-microsoft-excel-to-display-records-meeting-complex-criteria/
-description: Learn how to apply the advanced filter of Microsoft Excel to display records meeting complex criteria by using the Aspose.Cells for C++ API.
+description: Learn how to apply the advanced filter of Microsoft Excel to display records meeting complex criteria by using the Aspose.Cells for Go via C++ API.
 keywords: Apply Advanced Filter, Set Advanced Filter, Add Advanced Filter, Create Advanced Filter, How to add Advanced Filter to a range
 ---
 
 ## **Possible Usage Scenarios**
 
-Microsoft Excel allows you to apply *Advanced Filter* on worksheet data to display records that meet complex criteria. You can apply Advanced Filter with Microsoft Excel via its *Data > Advanced* command as shown in this screenshot.
+Microsoft Excel allows you to apply _Advanced Filter_ on worksheet data to display records that meet complex criteria. You can apply Advanced Filter with Microsoft Excel via its _Data > Advanced_ command as shown in this screenshot.
 
 ![todo:image_alt_text](apply-advanced-filter-of-microsoft-excel-to-display-records-meeting-complex-criteria_1.png)
 

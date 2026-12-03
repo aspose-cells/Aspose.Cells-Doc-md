@@ -5,7 +5,7 @@ type: docs
 weight: 60
 url: /go-cpp/conditional-formatting/
 description: How to apply conditional formats to Excel and ODS files in C++.
-keywords: apply conditional formats 
+keywords: apply conditional formats
 ---
 
 ## **Introduction**
@@ -36,10 +36,10 @@ Aspose.Cells allows developers to copy conditional format settings from one cell
 
 Aspose.Cells lets you both add and remove conditional formatting at runtime. The code samples below show how to set conditional formatting:
 
-1. Instantiate a workbook.  
-2. Add an empty conditional format.  
-3. Set the range that the formatting should apply to.  
-4. Define the formatting conditions.  
+1. Instantiate a workbook.
+2. Add an empty conditional format.
+3. Set the range that the formatting should apply to.
+4. Define the formatting conditions.
 5. Save the file.
 
 After this example comes a number of other smaller examples that show how to apply font settings, **border settings**, and patterns.
@@ -71,9 +71,10 @@ You can only use thin line styles to the outline border. Diagonal lines are not 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-ConditionalFormatting-4.go" >}}
 
 ## **Advanced topics**
-- [Adding 2-Color Scale and 3-Color Scale Conditional Formattings](/cells/cpp/adding-2-color-scale-and-3-color-scale-conditional-formattings/)
-- [Apply Advanced Conditional Formatting](/cells/cpp/apply-advanced-conditional-formatting/)
-- [Apply Conditional Formatting in Worksheets](/cells/cpp/apply-conditional-formatting-in-worksheets/)
-- [Apply Shading to Alternate Rows and Columns with Conditional Formatting](/cells/cpp/apply-shading-to-alternate-rows-and-columns-with-conditional-formatting/)
-- [Generate Conditional Formatting DataBars Images](/cells/cpp/generate-conditional-formatting-databars-images/)
-- [Get Icon Sets, Data Bars or Color Scales Objects used in Conditional Formatting](/cells/cpp/get-icon-sets-data-bars-or-color-scales-objects-used-in-conditional-formatting/)
+
+- [Adding 2-Color Scale and 3-Color Scale Conditional Formattings](/cells/go-cpp/adding-2-color-scale-and-3-color-scale-conditional-formattings/)
+- [Apply Advanced Conditional Formatting](/cells/go-cpp/apply-advanced-conditional-formatting/)
+- [Apply Conditional Formatting in Worksheets](/cells/go-cpp/apply-conditional-formatting-in-worksheets/)
+- [Apply Shading to Alternate Rows and Columns with Conditional Formatting](/cells/go-cpp/apply-shading-to-alternate-rows-and-columns-with-conditional-formatting/)
+- [Generate Conditional Formatting DataBars Images](/cells/go-cpp/generate-conditional-formatting-databars-images/)
+- [Get Icon Sets, Data Bars or Color Scales Objects used in Conditional Formatting](/cells/go-cpp/get-icon-sets-data-bars-or-color-scales-objects-used-in-conditional-formatting/)

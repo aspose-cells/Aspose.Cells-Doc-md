@@ -4,7 +4,7 @@ linktitle: Tile Picture as a Texture inside the Shape
 type: docs
 weight: 1700
 url: /go-cpp/tile-picture-as-a-texture-inside-the-shape/
-description: Learn how to tile a picture as a texture inside a shape using Aspose.Cells for C++.
+description: Learn how to tile a picture as a texture inside a shape using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

@@ -1,7 +1,7 @@
 ---
 title: Adding Custom Labels to Data Points in the Series of the Chart with Golang via C++
 linktitle: Adding Custom Labels to Data Points in the Series of the Chart
-description: Learn how to add custom labels to data points in the series of a chart using Aspose.Cells for C++. Our guide will show you how to modify the labels' appearance, position, and formatting, as well as how to link them to your data source for accurate data representation.
+description: Learn how to add custom labels to data points in the series of a chart using Aspose.Cells for Go via C++. Our guide will show you how to modify the labels' appearance, position, and formatting, as well as how to link them to your data source for accurate data representation.
 type: docs
 weight: 100
 url: /go-cpp/adding-custom-labels-to-data-points-in-the-series-of-the-chart/

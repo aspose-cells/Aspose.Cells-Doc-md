@@ -4,7 +4,7 @@ linktitle: Parsing Pivot Cached Records
 type: docs
 weight: 70
 url: /go-cpp/parsing-pivot-cached-records-while-loading-excel-file/
-description: Learn how to parse pivot cached records while loading Excel files using Aspose.Cells for C++.
+description: Learn how to parse pivot cached records while loading Excel files using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

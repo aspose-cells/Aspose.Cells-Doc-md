@@ -4,11 +4,12 @@ linktitle: How to Format Numbers to Time
 type: docs
 weight: 10
 url: /go-cpp/how-to-format-number-to-time/
-description: This article will introduce how to format numbers to time using Aspose.Cells for C++ API.
+description: This article will introduce how to format numbers to time using Aspose.Cells for Go via C++ API.
 keywords: Convert numerical values into time format, Transform digits into a time representation, Change numbers to a readable time format, Format numeric data into time notation, Adapt numerical input to a time structure, Format Number to Time
 ---
 
 ## **Possible Usage Scenarios**
+
 Formatting numbers to time in Excel is a common practice for several reasons, primarily because it allows users to represent data in a way that is easy to understand and analyze. Here are some of the key reasons why you might want to format numbers to time in Excel:
 
 1. **Data Representation**: Time formatting helps in representing numbers in a familiar time format (hours, minutes, seconds), making it easier for users to interpret the data. For example, representing "6.5" as "6:30" makes it clear that it refers to 6 hours and 30 minutes.
@@ -28,6 +29,7 @@ Formatting numbers to time in Excel is a common practice for several reasons, pr
 In summary, formatting numbers to time in Excel enhances data representation, analysis, and consistency, making it easier for users to work with time‑based data. It leverages Excel's built‑in functionalities for time calculations and improves the overall user experience by making data more accessible and understandable.
 
 ## **How to Format Number to Time in Excel**
+
 Formatting numbers to time in Excel can be done in several ways, depending on the format of your initial data and the desired output. Here are some common scenarios and how to handle them:
 
 ### Scenario 1: Convert Hours in Decimal to Time Format
@@ -68,12 +70,13 @@ If you have a number representing seconds and want to convert it to a time forma
 
 By following these steps and adjusting based on your specific data and needs, you can effectively format numbers as time in Excel.
 
-## **How to Format Number to Time in Aspose.Cells for C++**
-Formatting numbers to time in Aspose.Cells for C++ is a straightforward process that involves applying a custom number format to a cell or range of cells. Aspose.Cells is a powerful library that allows you to work with Excel files in C++ applications without needing Microsoft Excel installed. Here's how you can format numbers to time:
+## **How to Format Number to Time in Aspose.Cells for Go via C++**
+
+Formatting numbers to time in Aspose.Cells for Go via C++ is a straightforward process that involves applying a custom number format to a cell or range of cells. Aspose.Cells is a powerful library that allows you to work with Excel files in C++ applications without needing Microsoft Excel installed. Here's how you can format numbers to time:
 
 ### Step 1: Install Aspose.Cells
 
-First, ensure you have Aspose.Cells for C++ installed in your project. You can download the library from the [Aspose.Cells for C++](https://products.aspose.com/cells/go-cpp/) website.
+First, ensure you have Aspose.Cells for Go via C++ installed in your project. You can download the library from the [Aspose.Cells for Go via C++](https://products.aspose.com/cells/go-cpp/) website.
 
 ### Step 2: Create a New Workbook or Open an Existing One
 
@@ -95,9 +98,9 @@ After applying the desired formats, don't forget to save your workbook.
 
 You can use different custom formats depending on your needs. Here are a few examples:
 
-- `"HH:MM"`: Hours and minutes  
-- `"HH:MM:SS"`: Hours, minutes, and seconds  
-- `"HH:MM AM/PM"`: Hours and minutes with AM or PM  
+- `"HH:MM"`: Hours and minutes
+- `"HH:MM:SS"`: Hours, minutes, and seconds
+- `"HH:MM AM/PM"`: Hours and minutes with AM or PM
 
 ### Sample Code
 
@@ -106,4 +109,4 @@ Here's a code snippet demonstrating these steps:
 
 ### Conclusion
 
-Formatting numbers to time in Aspose.Cells for C++ involves setting a custom number format for the cells where you want to display time. By following the steps outlined above, you can easily apply time formats to cells in your Excel files using Aspose.Cells. Remember, the key is to use the correct custom format string that matches your desired time format.
+Formatting numbers to time in Aspose.Cells for Go via C++ involves setting a custom number format for the cells where you want to display time. By following the steps outlined above, you can easily apply time formats to cells in your Excel files using Aspose.Cells. Remember, the key is to use the correct custom format string that matches your desired time format.

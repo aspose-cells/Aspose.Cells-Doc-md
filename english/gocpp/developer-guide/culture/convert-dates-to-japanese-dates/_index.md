@@ -4,7 +4,7 @@ linktitle: Convert Dates to Japanese Dates
 type: docs
 weight: 350
 url: /go-cpp/convert-dates-to-japanese-dates/
-description: Learn how to convert Gregorian dates to Japanese dates using Aspose.Cells for C++.
+description: Learn how to convert Gregorian dates to Japanese dates using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

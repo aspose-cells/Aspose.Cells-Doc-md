@@ -24,4 +24,4 @@ The code sample below shows how to get validation applied to a cell.
 
 ## Related Articles
 
-- [Data Validation](/cells/cpp/data-validation/)
+- [Data Validation](/cells/go-cpp/data-validation/)

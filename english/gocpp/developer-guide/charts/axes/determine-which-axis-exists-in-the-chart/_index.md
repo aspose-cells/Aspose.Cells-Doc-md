@@ -1,7 +1,7 @@
 ---
 title: Determine which Axis exists in the Chart with Golang via C++
-description: Learn how to determine which axis exists in a chart created using Aspose.Cells for C++. Our guide will help you understand how to identify and access the different axes in a chart, including category, value, and secondary axes.
-keywords: Aspose.Cells for C++, chart, axis, existence, category, value, secondary.
+description: Learn how to determine which axis exists in a chart created using Aspose.Cells for Go via C++. Our guide will help you understand how to identify and access the different axes in a chart, including category, value, and secondary axes.
+keywords: Aspose.Cells for Go via C++, chart, axis, existence, category, value, secondary.
 type: docs
 weight: 140
 url: /go-cpp/determine-which-axis-exists-in-the-chart/

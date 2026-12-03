@@ -4,7 +4,7 @@ linktitle: Get HTML5 String from Cell
 type: docs
 weight: 90
 url: /go-cpp/get-html5-string-from-cell/
-description: Learn how to get an HTML5 string from a cell using Aspose.Cells for C++ API.
+description: Learn how to get an HTML5 string from a cell using Aspose.Cells for Go via C++ API.
 keywords: Get HTML5 string from Cell, Obtain HTML5 string from Cell, Manage HTML5 string of Cell
 ---
 

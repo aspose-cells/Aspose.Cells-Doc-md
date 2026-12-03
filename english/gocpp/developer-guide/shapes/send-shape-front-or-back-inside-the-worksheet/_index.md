@@ -4,7 +4,7 @@ linktitle: Send Shape Front or Back inside the Worksheet
 type: docs
 weight: 3400
 url: /go-cpp/send-shape-front-or-back-inside-the-worksheet/
-description: Learn how to change the Z‑order position of shapes in a worksheet using Aspose.Cells for C++.
+description: Learn how to change the Z‑order position of shapes in a worksheet using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

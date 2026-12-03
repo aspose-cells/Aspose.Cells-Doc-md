@@ -30,13 +30,15 @@ If Theme Font is selected, the font name will display differently in different r
 If you do not want the font to be automatically changed in different regions, don't select the two Theme Fonts.
 
 ## **Changing Headings And Body Font Programmatically**
-With Aspose.Cells for C++, we can check whether the default font is a theme font or set the theme font with the [**Font.GetSchemeType()**](https://reference.aspose.com/cells/go-cpp/font/getschemetype/) property.
+
+With Aspose.Cells for Go via C++, we can check whether the default font is a theme font or set the theme font with the [**Font.GetSchemeType()**](https://reference.aspose.com/cells/go-cpp/font/getschemetype/) property.
 
 The following sample code shows how to manipulate theme font.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-MajorMinorFont.go" >}}
 
 ## **Dynamically Gets Local Theme Font Programmatically**
+
 Sometimes, our servers and users' machines are not in the same region. How can we obtain the same font that users want for file processing?
 
 We have to set the system regional settings before loading the file with the [**LoadOptions.GetRegion()**](https://reference.aspose.com/cells/go-cpp/loadoptions/getregion/) property.

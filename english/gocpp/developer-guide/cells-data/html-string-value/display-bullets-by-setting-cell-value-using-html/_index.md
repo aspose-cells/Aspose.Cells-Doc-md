@@ -4,7 +4,7 @@ linktitle: Display Bullets by setting Cell Value using HTML
 type: docs
 weight: 130
 url: /go-cpp/display-bullets-by-setting-cell-value-using/
-description: Add bullets to Excel cells using HTML and the easy‑to‑use Aspose.Cells for C++ API.
+description: Add bullets to Excel cells using HTML and the easy‑to‑use Aspose.Cells for Go via C++ API.
 keywords: add bullets in excel, add bullets in excel c++, display bullets in excel, display bullets in excel c++, add bullets in excel with html, add bullets in excel with html c++, display bullets in excel with html, display bullets in excel with html c++, display bullets in excel using html, add bullets in excel using html
 ---
 

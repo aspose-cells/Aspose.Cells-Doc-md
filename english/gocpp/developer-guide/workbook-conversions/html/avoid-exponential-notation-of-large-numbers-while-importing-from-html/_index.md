@@ -4,7 +4,7 @@ linktitle: Avoid exponential notation of large numbers while importing from HTML
 type: docs
 weight: 10
 url: /go-cpp/avoid-exponential-notation-of-large-numbers-while-importing-from/
-description: Learn how to avoid exponential notation of large numbers while importing from HTML using Aspose.Cells for C++.
+description: Learn how to avoid exponential notation of large numbers while importing from HTML using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

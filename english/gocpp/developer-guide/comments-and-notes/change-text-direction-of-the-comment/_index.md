@@ -4,7 +4,7 @@ linktitle: Change Text Direction of the Comment
 type: docs
 weight: 10
 url: /go-cpp/change-text-direction-of-the-comment/
-description: Learn how to change the text direction of comments in Excel using Aspose.Cells for C++.
+description: Learn how to change the text direction of comments in Excel using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

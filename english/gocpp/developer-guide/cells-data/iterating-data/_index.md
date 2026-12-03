@@ -4,7 +4,7 @@ linktitle: Iterate Data
 type: docs
 weight: 55
 url: /go-cpp/how-and-where-to-use-enumerators/
-description: Learn how to use Enumerators through the Aspose.Cells for C++ API.
+description: Learn how to use Enumerators through the Aspose.Cells for Go via C++ API.
 keywords: How to use Enumerators, Cells Enumerator, Rows Enumerator, Columns Enumerator
 ---
 
@@ -44,13 +44,13 @@ The following code example demonstrates the implementation of the `IEnumerator` 
 
 ### **Rows Enumerator**
 
-The Rows Enumerator can be accessed while using the [**RowCollection.GetEnumerator**](https://reference.aspose.com/cells/go-cpp/rowcollection/getenumerator/) method. The following code example demonstrates the implementation of the `IEnumerator` interface for [**RowCollection**](https://reference.aspose.com/cells/cpp/aspose.cells/rowcollection/).
+The Rows Enumerator can be accessed while using the [**RowCollection.GetEnumerator**](https://reference.aspose.com/cells/go-cpp/rowcollection/getenumerator/) method. The following code example demonstrates the implementation of the `IEnumerator` interface for [**RowCollection**](https://reference.aspose.com/cells/go-cpp/aspose.cells/rowcollection/).
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-IteratingData-1.go" >}}
 
 ### **Columns Enumerator**
 
-Columns can be accessed while using the [**ColumnCollection.Get**](https://reference.aspose.com/cells/go-cpp/columncollection/get/) method. The following code example demonstrates the implementation of the `Get` method for [**ColumnCollection**](https://reference.aspose.com/cells/cpp/aspose.cells/columncollection/).
+Columns can be accessed while using the [**ColumnCollection.Get**](https://reference.aspose.com/cells/go-cpp/columncollection/get/) method. The following code example demonstrates the implementation of the `Get` method for [**ColumnCollection**](https://reference.aspose.com/cells/go-cpp/aspose.cells/columncollection/).
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-IteratingData-2.go" >}}
 
@@ -72,14 +72,14 @@ An application requirement is to traverse all cells in a given [**Worksheet**](h
 
 As you can observe, both of the above‑mentioned approaches use more or less similar logic, that is: loop over all cells in the collection to read the cell values. This could be problematic for a number of reasons as discussed below.
 
-1. APIs such as [**GetMaxRow()**](https://reference.aspose.com/cells/go-cpp/cells/getmaxrow/), [**GetMaxDataRow()**](https://reference.aspose.com/cells/cpp/aspose.cells/cells/getmaxdatarow/), [**GetMaxColumn()**](https://reference.aspose.com/cells/cpp/aspose.cells/cells/getmaxcolumn/), [**GetMaxDataColumn()**](https://reference.aspose.com/cells/cpp/aspose.cells/cells/getmaxdatacolumn/) & [**GetMaxDisplayRange()**](https://reference.aspose.com/cells/cpp/aspose.cells/cells/getmaxdisplayrange/) require extra time to gather the corresponding statistics. In case the data matrix (rows × columns) is large, using these APIs could impose a performance penalty.  
-2. In most cases, not all cells in a given range are instantiated. In such situations, checking every cell in the matrix is not as efficient as checking only the initialized cells.  
+1. APIs such as [**GetMaxRow()**](https://reference.aspose.com/cells/go-cpp/cells/getmaxrow/), [**GetMaxDataRow()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cells/getmaxdatarow/), [**GetMaxColumn()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cells/getmaxcolumn/), [**GetMaxDataColumn()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cells/getmaxdatacolumn/) & [**GetMaxDisplayRange()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cells/getmaxdisplayrange/) require extra time to gather the corresponding statistics. In case the data matrix (rows × columns) is large, using these APIs could impose a performance penalty.
+2. In most cases, not all cells in a given range are instantiated. In such situations, checking every cell in the matrix is not as efficient as checking only the initialized cells.
 3. Accessing a cell in a loop as `Cells row, column` will cause all cell objects in a range to be instantiated, which may eventually cause an `OutOfMemoryException`.
 
 ## **Conclusion**
 
 Based on the above‑mentioned facts, the following are the possible scenarios where enumerators should be used.
 
-1. Read‑only access of the cell collection is required, that is: the requirement is to only inspect the cells.  
-2. A large number of cells are to be traversed.  
+1. Read‑only access of the cell collection is required, that is: the requirement is to only inspect the cells.
+2. A large number of cells are to be traversed.
 3. Only initialized cells/rows/columns are to be traversed.

@@ -8,7 +8,7 @@ description: Disable exporting frame scripts and document properties using Aspos
 
 {{% alert color="primary" %}}
 
-Aspose.Cells exports frame scripts and document properties when converting a workbook into HTML. The 8.6.0 version of Aspose.Cells for C++ introduces an option that allows you to optionally disable exporting frame scripts and document properties. Please use the `HtmlSaveOptions.ExportFrameScriptsAndProperties` property to disable the export.
+Aspose.Cells exports frame scripts and document properties when converting a workbook into HTML. The 8.6.0 version of Aspose.Cells for Go via C++ introduces an option that allows you to optionally disable exporting frame scripts and document properties. Please use the `HtmlSaveOptions.ExportFrameScriptsAndProperties` property to disable the export.
 
 {{% /alert %}}
 

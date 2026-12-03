@@ -4,8 +4,8 @@ linktitle: Disable Compatibility Checker
 type: docs
 weight: 170
 url: /go-cpp/disable-compatibility-checker-in-excel/
-description: This article shows how to disable compatibility checker through the Aspose.Cells for C++ API.
-keywords: C++ Disable Compatibility Checker, Excel Disable Compatibility Checker in C++, Disable Compatibility Checker in Workbook. 
+description: This article shows how to disable compatibility checker through the Aspose.Cells for Go via C++ API.
+keywords: C++ Disable Compatibility Checker, Excel Disable Compatibility Checker in C++, Disable Compatibility Checker in Workbook.
 ---
 
 ## Disable Compatibility Checker in Excel Worksheets in C++
@@ -33,6 +33,6 @@ Set the [**Workbook.GetCheckCompatibility()**](https://reference.aspose.com/cell
 
 ### **Code Examples**
 
-The code examples that follow show how to disable the Compatibility Checker with Aspose.Cells for C++.
+The code examples that follow show how to disable the Compatibility Checker with Aspose.Cells for Go via C++.
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-DisableCompatibilityCheckerInExcel.go" >}}

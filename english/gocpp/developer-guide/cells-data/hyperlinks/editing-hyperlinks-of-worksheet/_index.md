@@ -4,7 +4,7 @@ linktitle: Editing Hyperlinks of Worksheet
 type: docs
 weight: 330
 url: /go-cpp/editing-hyperlinks-of-worksheet/
-description: Learn how to edit hyperlinks of a worksheet through the Aspose.Cells for C++ API.
+description: Learn how to edit hyperlinks of a worksheet through the Aspose.Cells for Go via C++ API.
 keywords: Edit Hyperlinks, Edit Hyperlinks of Worksheet, Edit hyperlink of Cell, Access all the hyperlinks of the worksheet
 ---
 

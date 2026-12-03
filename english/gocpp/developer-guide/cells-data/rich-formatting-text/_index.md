@@ -4,19 +4,19 @@ linktitle: Rich Formatting Text
 type: docs
 weight: 40
 url: /go-cpp/access-and-update-the-portions-of-rich-text-of-cell/
-description: Learn how to access and update the portions of rich text in a cell using the Aspose.Cells for C++ API.
+description: Learn how to access and update the portions of rich text in a cell using the Aspose.Cells for Go via C++ API.
 keywords: Access and Update Rich Text of Cell, Get Rich Text of Cell, Edit Rich Text of Cell, Access Rich Text of Cell, Update Rich Text of Cell, Change Rich Text of Cell
 ---
 
 {{% alert color="primary" %}}
 
-Aspose.Cells allows you to access and update the portions of the rich text of a cell. For this purpose, you can use [**Cell->GetCharacters()**](https://reference.aspose.com/cells/go-cpp/cell/getcharacters/) and [**Cell->SetCharacters()**](https://reference.aspose.com/cells/cpp/aspose.cells/cell/setcharacters/) methods. These methods return and accept an array of [**FontSetting**](https://reference.aspose.com/cells/cpp/aspose.cells/fontsetting/) objects, which you can use to access and update various font properties such as font name, font color, boldness, etc.
+Aspose.Cells allows you to access and update the portions of the rich text of a cell. For this purpose, you can use [**Cell->GetCharacters()**](https://reference.aspose.com/cells/go-cpp/cell/getcharacters/) and [**Cell->SetCharacters()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cell/setcharacters/) methods. These methods return and accept an array of [**FontSetting**](https://reference.aspose.com/cells/go-cpp/aspose.cells/fontsetting/) objects, which you can use to access and update various font properties such as font name, font color, boldness, etc.
 
 {{% /alert %}}
 
 ## **Access and Update the Portions of Rich Text of a Cell**
 
-The following code demonstrates the usage of the [**Cell->GetCharacters()**](https://reference.aspose.com/cells/go-cpp/cell/getcharacters/) and [**Cell->SetCharacters()**](https://reference.aspose.com/cells/cpp/aspose.cells/cell/setcharacters/) methods using the source Excel file (5112369.xlsx). The source Excel file contains rich text in cell A1 with three portions, each having a different font. The code accesses these portions and updates the first portion's font to **Arial**. The modified workbook is saved as the output Excel file (5112366.xlsx).
+The following code demonstrates the usage of the [**Cell->GetCharacters()**](https://reference.aspose.com/cells/go-cpp/cell/getcharacters/) and [**Cell->SetCharacters()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cell/setcharacters/) methods using the source Excel file (5112369.xlsx). The source Excel file contains rich text in cell A1 with three portions, each having a different font. The code accesses these portions and updates the first portion's font to **Arial**. The modified workbook is saved as the output Excel file (5112366.xlsx).
 
 ### C++ code to access and update rich text portions
 

@@ -4,7 +4,7 @@ linktitle: Disable CSS while saving to HTML
 type: docs
 weight: 320
 url: /go-cpp/disable-css-while-saving-to-html/
-description: Learn how to disable CSS while saving Excel files to HTML using Aspose.Cells for C++.
+description: Learn how to disable CSS while saving Excel files to HTML using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

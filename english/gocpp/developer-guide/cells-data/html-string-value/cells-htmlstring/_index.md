@@ -4,16 +4,19 @@ linktitle: Manage Cells HTML String
 type: docs
 weight: 600
 url: /go-cpp/manage-cells-html-string/
-description: Learn how to manage Cells HTML string through the Aspose.Cells for C++ API.
+description: Learn how to manage Cells HTML string through the Aspose.Cells for Go via C++ API.
 keywords: Add HTML String inside the Cell, Set HTML String inside the Cell, Add HTML String, Get HTML String of Cell, Manage Cells HTML String
 ---
 
 ## **Possible Usage Scenarios**
+
 When you need to set styled data for a specific cell, you can assign an HTML string to the cell. Of course, you can also obtain the HTML string of the cell. Aspose.Cells offers this feature. Aspose.Cells provides the following properties and methods to help you achieve your goals.
+
 - [**Cell::GetHtmlString**](https://reference.aspose.com/cells/go-cpp/cell/gethtmlstring/)
 - [**Cell::SetHtmlString**](https://reference.aspose.com/cells/go-cpp/cell/sethtmlstring/)
 
 ## **Get and set HTML string using Aspose.Cells**
+
 This example shows how to:
 
 1. Create a workbook and add some data.

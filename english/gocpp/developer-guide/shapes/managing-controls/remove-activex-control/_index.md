@@ -4,7 +4,7 @@ linktitle: Remove ActiveX Control
 type: docs
 weight: 1000
 url: /go-cpp/remove-activex-control/
-description: Learn how to remove ActiveX Control from workbooks using Aspose.Cells for C++.
+description: Learn how to remove ActiveX Control from workbooks using Aspose.Cells for Go via C++.
 ---
 
 ## **Remove ActiveX Control**

@@ -9,7 +9,7 @@ description: Learn how to implement errors and boolean values in Russian or any 
 
 ## **Possible Usage Scenarios**
 
-If you are using Microsoft Excel in the Russian locale or language, or any other locale or language, it will display errors and Boolean values according to that locale or language. You can achieve similar behavior using Aspose.Cells by using the [**Workbook.GetGlobalizationSettings()**](https://reference.aspose.com/cells/go-cpp/workbooksettings/getglobalizationsettings/) property. You will have to override the following methods of the [**GlobalizationSettings**](https://reference.aspose.com/cells/cpp/aspose.cells/globalizationsettings/) class.
+If you are using Microsoft Excel in the Russian locale or language, or any other locale or language, it will display errors and Boolean values according to that locale or language. You can achieve similar behavior using Aspose.Cells by using the [**Workbook.GetGlobalizationSettings()**](https://reference.aspose.com/cells/go-cpp/workbooksettings/getglobalizationsettings/) property. You will have to override the following methods of the [**GlobalizationSettings**](https://reference.aspose.com/cells/go-cpp/aspose.cells/globalizationsettings/) class.
 
 - [**GlobalizationSettings.GetErrorValueString()**](https://reference.aspose.com/cells/go-cpp/globalizationsettings/geterrorvaluestring/)
 - [**GlobalizationSettings.GetBooleanValueString()**](https://reference.aspose.com/cells/go-cpp/globalizationsettings/getbooleanvaluestring/)

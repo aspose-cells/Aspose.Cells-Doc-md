@@ -1,8 +1,8 @@
 ---
 title: Set Text of Chart Legend Entry Fill to None with Golang via C++
 linktitle: Set Text of Chart Legend Entry Fill to None
-description: Learn how to use Aspose.Cells for C++ to set the text of a chart legend entry fill to none. Our guide will demonstrate how to modify the fill color of legend entries in Microsoft Excel charts for better visualization and customization.
-keywords: Aspose.Cells for C++, Chart Legend Entry Fill, Microsoft Excel, Visualization, Customization.
+description: Learn how to use Aspose.Cells for Go via C++ to set the text of a chart legend entry fill to none. Our guide will demonstrate how to modify the fill color of legend entries in Microsoft Excel charts for better visualization and customization.
+keywords: Aspose.Cells for Go via C++, Chart Legend Entry Fill, Microsoft Excel, Visualization, Customization.
 type: docs
 weight: 320
 url: /go-cpp/set-text-of-chart-legend-entry-fill-to-none-using-aspose-cells/

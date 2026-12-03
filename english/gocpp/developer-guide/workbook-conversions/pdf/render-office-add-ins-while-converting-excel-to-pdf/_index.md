@@ -4,7 +4,7 @@ linktitle: Render Office Add-Ins while converting Excel to PDF
 type: docs
 weight: 100
 url: /go-cpp/render-office-add-ins-while-converting-excel-to-pdf/
-description: Learn how to render Office Add-Ins while converting Excel files to PDF using Aspose.Cells for C++.
+description: Learn how to render Office Add-Ins while converting Excel files to PDF using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

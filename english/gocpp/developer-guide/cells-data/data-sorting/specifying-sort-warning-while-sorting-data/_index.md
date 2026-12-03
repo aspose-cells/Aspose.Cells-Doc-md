@@ -4,7 +4,7 @@ linktitle: Specifying Sort Warning While Sorting Data
 type: docs
 weight: 140
 url: /go-cpp/specifying-sort-warning-while-sorting-data/
-description: Learn how to specify sort warning while sorting data by using the Aspose.Cells for C++ API.
+description: Learn how to specify sort warning while sorting data by using the Aspose.Cells for Go via C++ API.
 keywords: Add sort warning when sorting data, set sort warning while sorting data, select sort warning when sorting data.
 ---
 

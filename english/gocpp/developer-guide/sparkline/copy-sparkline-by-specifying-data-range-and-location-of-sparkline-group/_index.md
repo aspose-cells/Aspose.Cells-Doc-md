@@ -4,7 +4,7 @@ linktitle: Copy Sparkline by Specifying Data Range and Location
 type: docs
 weight: 300
 url: /go-cpp/copy-sparkline-by-specifying-data-range-and-location-of-sparkline-group/
-description: Learn how to copy sparklines by specifying data range and location using Aspose.Cells for C++.
+description: Learn how to copy sparklines by specifying data range and location using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

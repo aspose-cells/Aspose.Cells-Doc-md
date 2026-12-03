@@ -4,7 +4,7 @@ linktitle: Add PDF Bookmarks with Named Destinations
 type: docs
 weight: 20
 url: /go-cpp/add-pdf-bookmarks-with-named-destinations/
-description: Learn how to add PDF bookmarks with named destinations using Aspose.Cells for C++.
+description: Learn how to add PDF bookmarks with named destinations using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

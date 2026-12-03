@@ -4,12 +4,12 @@ linktitle: Merge Files
 type: docs
 weight: 20
 url: /go-cpp/merge-files/
-description: Learn how to merge Excel files efficiently using Aspose.Cells for C++.
+description: Learn how to merge Excel files efficiently using Aspose.Cells for Go via C++.
 ---
 
 ## **Introduction**
 
-Aspose.Cells provides different ways for merging files. For simple files with data, formatting, and formulas, the [**Workbook.Combine()**](https://reference.aspose.com/cells/go-cpp/workbook/combine/) method can be used to combine several workbooks, and the [**Worksheet.Copy()**](https://reference.aspose.com/cells/cpp/aspose.cells/worksheet/copy/) method can be used to copy worksheets into a new workbook. These methods are easy to use and effective, but if you have a lot of files to merge, you might find that they **consume** a lot of system resources. To avoid this, use the [**CellsHelper.MergeFiles**](https://reference.aspose.com/cells/cpp/aspose.cells/cellshelper/mergefiles/) static method, a more efficient way to merge several files.
+Aspose.Cells provides different ways for merging files. For simple files with data, formatting, and formulas, the [**Workbook.Combine()**](https://reference.aspose.com/cells/go-cpp/workbook/combine/) method can be used to combine several workbooks, and the [**Worksheet.Copy()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/worksheet/copy/) method can be used to copy worksheets into a new workbook. These methods are easy to use and effective, but if you have a lot of files to merge, you might find that they **consume** a lot of system resources. To avoid this, use the [**CellsHelper.MergeFiles**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cellshelper/mergefiles/) static method, a more efficient way to merge several files.
 
 ## **Merge Files Using Aspose.Cells**
 

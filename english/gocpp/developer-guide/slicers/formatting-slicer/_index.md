@@ -9,7 +9,7 @@ description: Format slicers in Microsoft Excel using Aspose.Cells with Golang vi
 
 ## **Possible Usage Scenarios**
 
-You can format the slicer in Microsoft Excel by setting its number of columns or by setting its style, etc. Aspose.Cells also allows you to do this using the [**Slicer.GetNumberOfColumns()**](https://reference.aspose.com/cells/go-cpp/slicer/getnumberofcolumns/) and [**Slicer.GetStyleType()**](https://reference.aspose.com/cells/cpp/aspose.cells.slicers/slicer/getstyletype/) properties.
+You can format the slicer in Microsoft Excel by setting its number of columns or by setting its style, etc. Aspose.Cells also allows you to do this using the [**Slicer.GetNumberOfColumns()**](https://reference.aspose.com/cells/go-cpp/slicer/getnumberofcolumns/) and [**Slicer.GetStyleType()**](https://reference.aspose.com/cells/go-cpp/aspose.cells.slicers/slicer/getstyletype/) properties.
 
 ## **Formatting Slicer**
 

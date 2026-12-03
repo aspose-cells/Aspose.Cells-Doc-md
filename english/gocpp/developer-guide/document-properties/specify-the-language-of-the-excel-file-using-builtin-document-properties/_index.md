@@ -4,7 +4,7 @@ linktitle: Specify the Language of the Excel File
 type: docs
 weight: 30
 url: /go-cpp/specify-the-language-of-the-excel-file-using-builtin-document-properties/
-description: Learn how to change the language of an Excel file programmatically using Aspose.Cells for C++.
+description: Learn how to change the language of an Excel file programmatically using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

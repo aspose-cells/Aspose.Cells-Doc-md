@@ -4,7 +4,7 @@ linktitle: Add a library reference to VBA project in workbook
 type: docs
 weight: 80
 url: /go-cpp/add-a-library-reference-to-vba-project-in-workbook/
-description: Learn how to add or register library references to the VBA project in a workbook using Aspose.Cells for C++.
+description: Learn how to add or register library references to the VBA project in a workbook using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

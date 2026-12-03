@@ -1,8 +1,8 @@
 ---
 title: Set Picture as Background Fill in the Chart with Golang via C++
 linktitle: Set Picture as Background Fill in the Chart
-description: Learn how to set a picture as the background fill in a chart using Aspose.Cells for C++. Our guide will show you how to import and position the picture, adjust its size and color, and apply formatting options to enhance your chart's appearance.
-keywords: Aspose.Cells for C++, charting, background fill, picture, import, positioning, size, color, formatting.
+description: Learn how to set a picture as the background fill in a chart using Aspose.Cells for Go via C++. Our guide will show you how to import and position the picture, adjust its size and color, and apply formatting options to enhance your chart's appearance.
+keywords: Aspose.Cells for Go via C++, charting, background fill, picture, import, positioning, size, color, formatting.
 type: docs
 weight: 30
 url: /go-cpp/set-picture-as-background-fill-in-the-chart/

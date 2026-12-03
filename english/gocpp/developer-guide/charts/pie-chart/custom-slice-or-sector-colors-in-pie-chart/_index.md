@@ -1,8 +1,8 @@
 ---
 title: Custom Slice or Sector Colors in Pie Chart with Golang via C++
 linktitle: Custom Slice or Sector Colors in Pie Chart
-description: Learn how to use Aspose.Cells for C++ to customize slice and sector colors in a pie chart. Our guide will demonstrate how to assign unique colors to each slice, sector, or legend for improved visual appeal and data representation.
-keywords: Aspose.Cells for C++, Pie Chart, Custom Slice Colors, Custom Sector Colors, Visual Appeal, Data Representation.
+description: Learn how to use Aspose.Cells for Go via C++ to customize slice and sector colors in a pie chart. Our guide will demonstrate how to assign unique colors to each slice, sector, or legend for improved visual appeal and data representation.
+keywords: Aspose.Cells for Go via C++, Pie Chart, Custom Slice Colors, Custom Sector Colors, Visual Appeal, Data Representation.
 type: docs
 weight: 60
 url: /go-cpp/custom-slice-or-sector-colors-in-pie-chart/
@@ -16,7 +16,7 @@ This article explains how to add custom colors to pie chart slices/sectors. By d
 
 To set a custom color for a pie chart's individual slices or sectors:
 
-1. Access the [**Series**](https://reference.aspose.com/cells/go-cpp/series/) object's [**ChartPoint**](https://reference.aspose.com/cells/cpp/aspose.cells.charts/chartpoint/).
+1. Access the [**Series**](https://reference.aspose.com/cells/go-cpp/series/) object's [**ChartPoint**](https://reference.aspose.com/cells/go-cpp/aspose.cells.charts/chartpoint/).
 1. Assign the color of your choice using the [**ChartPoint.GetForegroundColor()**](https://reference.aspose.com/cells/go-cpp/area/getforegroundcolor/) property.
 
 This article also explains how to:

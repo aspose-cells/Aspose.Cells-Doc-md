@@ -4,7 +4,7 @@ linktitle: Enable CSS Custom Properties while saving to HTML
 type: docs
 weight: 320
 url: /go-cpp/enable-css-custom-properties-while-saving-to-html/
-description: Learn how to enable CSS custom properties while saving Excel files to HTML using Aspose.Cells for C++. Improve performance by reducing redundant image data.
+description: Learn how to enable CSS custom properties while saving Excel files to HTML using Aspose.Cells for Go via C++. Improve performance by reducing redundant image data.
 ---
 
 ## **Possible Usage Scenarios**

@@ -4,7 +4,7 @@ linktitle: Export XML Data Linked to XML Map Inside the Workbook
 type: docs
 weight: 20
 url: /go-cpp/export-xml-data-linked-to-xml-map-inside-the-workbook/
-description: Learn how to export XML data linked to XML Maps inside your workbook using Aspose.Cells for C++.
+description: Learn how to export XML data linked to XML Maps inside your workbook using Aspose.Cells for Go via C++.
 ---
 
 ## **Export XML Data Linked to XML Map Inside the Workbook**

@@ -7,7 +7,7 @@ url: /go-cpp/chart-rendering/
 
 ## **Creating Charts**
 
-Aspose.Cells APIs support creating a variety of Excel charts as detailed under the topic [Creating & Customizing Excel Charts](/cells/cpp/creating-and-customizing-charts/). In order to demonstrate the usage of Aspose.Cells APIs to render the charts in image & PDF format, we will create a chart of type Column as per the following snippet.
+Aspose.Cells APIs support creating a variety of Excel charts as detailed under the topic [Creating & Customizing Excel Charts](/cells/go-cpp/creating-and-customizing-charts/). In order to demonstrate the usage of Aspose.Cells APIs to render the charts in image & PDF format, we will create a chart of type Column as per the following snippet.
 
 {{< highlight cpp >}}
 
@@ -89,89 +89,89 @@ chart.ToPdf(outputPdfFile);
 
 There are a few chart types that are currently not supported for rendering. Such chart types contain **N** in the **Supported** column of the table below.
 
-|**Chart type**|**Chart sub-type**|**Supported**|
-| :- | :- | :- |
-|**Column**|Column|**Y**|
-| |ColumnStacked|**Y**|
-| |Column100PercentStacked|**Y**|
-| |Column3DClustered|**Y**|
-| |Column3DStacked|**Y**|
-| |Column3D100PercentStacked|**Y**|
-| |Column3D|**Y**|
-|**Bar**|Bar|**Y**|
-| |BarStacked|**Y**|
-| |Bar100PercentStacked|**Y**|
-| |Bar3DClustered|**Y**|
-| |Bar3DStacked|**Y**|
-| |Bar3D100PercentStacked|**Y**|
-|**Line**|Line|**Y**|
-| |LineStacked|**Y**|
-| |Line100PercentStacked|**Y**|
-| |LineWithDataMarkers|**Y**|
-| |LineStackedWithDataMarkers|**Y**|
-| |Line100PercentStackedWithDataMarkers|**Y**|
-| |Line3D|**Y**|
-|**Pie**|Pie|**Y**|
-| |Pie3D|**Y**|
-| |PiePie|**Y**|
-| |PieExploded|**Y**|
-| |Pie3DExploded|**Y**|
-| |PieBar|**Y**|
-|**Scatter**|Scatter|**Y**|
-| |ScatterConnectedByCurvesWithDataMarker|**Y**|
-| |ScatterConnectedByCurvesWithoutDataMarker|**Y**|
-| |ScatterConnectedByLinesWithDataMarker|**Y**|
-| |ScatterConnectedByLinesWithoutDataMarker|**Y**|
-|**Area**|Area|**Y**|
-| |AreaStacked|**Y**|
-| |Area100PercentStacked|**Y**|
-| |Area3D|**Y**|
-| |Area3DStacked|**Y**|
-| |Area3D100PercentStacked|**Y**|
-|**Doughnut**|Doughnut|**Y**|
-| |DoughnutExploded|**Y**|
-|**Radar**|Radar|**Y**|
-| |RadarWithDataMarkers|**Y**|
-| |RadarFilled|**Y**|
-|**Surface**|Surface3D|N|
-| |SurfaceWireframe3D|N|
-| |SurfaceContour|N|
-| |SurfaceContourWireframe|N|
-|**Bubble**|Bubble|**Y**|
-| |Bubble3D|N|
-|Stock|StockHighLowClose|**Y**|
-| |StockOpenHighLowClose|**Y**|
-| |StockVolumeHighLowClose|**Y**|
-| |StockVolumeOpenHighLowClose|**Y**|
-|**Cylinder**|Cylinder|**Y**|
-| |CylinderStacked|**Y**|
-| |Cylinder100PercentStacked|**Y**|
-| |CylindricalBar|**Y**|
-| |CylindricalBarStacked|**Y**|
-| |CylindricalBar100PercentStacked|**Y**|
-| |CylindricalColumn3D|**Y**|
-|**Cone**|Cone|**Y**|
-| |ConeStacked|**Y**|
-| |Cone100PercentStacked|**Y**|
-| |ConicalBar|**Y**|
-| |ConicalBarStacked|**Y**|
-| |ConicalBar100PercentStacked|**Y**|
-| |ConicalColumn3D|**Y**|
-|**Pyramid**|Pyramid|**Y**|
-| |PyramidStacked|**Y**|
-| |Pyramid100PercentStacked|**Y**|
-| |PyramidBar|**Y**|
-| |PyramidBarStacked|**Y**|
-| |PyramidBar100PercentStacked|**Y**|
-| |PyramidColumn3D|**Y**|
-|**BoxWhisker**|BoxWhisker|Y|
-|**Funnel**|Funnel|**Y**|
-|**ParetoLine**|ParetoLine|**Y**|
-|**Sunburst**|Sunburst|**Y**|
-|**Treemap**|Treemap|**Y**|
-|**Waterfall**|Waterfall|**Y**|
-|**Histogram**|Histogram|Y|
-|**Map**|Map|**N**|
+| **Chart type** | **Chart sub-type**                        | **Supported** |
+| :------------- | :---------------------------------------- | :------------ |
+| **Column**     | Column                                    | **Y**         |
+|                | ColumnStacked                             | **Y**         |
+|                | Column100PercentStacked                   | **Y**         |
+|                | Column3DClustered                         | **Y**         |
+|                | Column3DStacked                           | **Y**         |
+|                | Column3D100PercentStacked                 | **Y**         |
+|                | Column3D                                  | **Y**         |
+| **Bar**        | Bar                                       | **Y**         |
+|                | BarStacked                                | **Y**         |
+|                | Bar100PercentStacked                      | **Y**         |
+|                | Bar3DClustered                            | **Y**         |
+|                | Bar3DStacked                              | **Y**         |
+|                | Bar3D100PercentStacked                    | **Y**         |
+| **Line**       | Line                                      | **Y**         |
+|                | LineStacked                               | **Y**         |
+|                | Line100PercentStacked                     | **Y**         |
+|                | LineWithDataMarkers                       | **Y**         |
+|                | LineStackedWithDataMarkers                | **Y**         |
+|                | Line100PercentStackedWithDataMarkers      | **Y**         |
+|                | Line3D                                    | **Y**         |
+| **Pie**        | Pie                                       | **Y**         |
+|                | Pie3D                                     | **Y**         |
+|                | PiePie                                    | **Y**         |
+|                | PieExploded                               | **Y**         |
+|                | Pie3DExploded                             | **Y**         |
+|                | PieBar                                    | **Y**         |
+| **Scatter**    | Scatter                                   | **Y**         |
+|                | ScatterConnectedByCurvesWithDataMarker    | **Y**         |
+|                | ScatterConnectedByCurvesWithoutDataMarker | **Y**         |
+|                | ScatterConnectedByLinesWithDataMarker     | **Y**         |
+|                | ScatterConnectedByLinesWithoutDataMarker  | **Y**         |
+| **Area**       | Area                                      | **Y**         |
+|                | AreaStacked                               | **Y**         |
+|                | Area100PercentStacked                     | **Y**         |
+|                | Area3D                                    | **Y**         |
+|                | Area3DStacked                             | **Y**         |
+|                | Area3D100PercentStacked                   | **Y**         |
+| **Doughnut**   | Doughnut                                  | **Y**         |
+|                | DoughnutExploded                          | **Y**         |
+| **Radar**      | Radar                                     | **Y**         |
+|                | RadarWithDataMarkers                      | **Y**         |
+|                | RadarFilled                               | **Y**         |
+| **Surface**    | Surface3D                                 | N             |
+|                | SurfaceWireframe3D                        | N             |
+|                | SurfaceContour                            | N             |
+|                | SurfaceContourWireframe                   | N             |
+| **Bubble**     | Bubble                                    | **Y**         |
+|                | Bubble3D                                  | N             |
+| Stock          | StockHighLowClose                         | **Y**         |
+|                | StockOpenHighLowClose                     | **Y**         |
+|                | StockVolumeHighLowClose                   | **Y**         |
+|                | StockVolumeOpenHighLowClose               | **Y**         |
+| **Cylinder**   | Cylinder                                  | **Y**         |
+|                | CylinderStacked                           | **Y**         |
+|                | Cylinder100PercentStacked                 | **Y**         |
+|                | CylindricalBar                            | **Y**         |
+|                | CylindricalBarStacked                     | **Y**         |
+|                | CylindricalBar100PercentStacked           | **Y**         |
+|                | CylindricalColumn3D                       | **Y**         |
+| **Cone**       | Cone                                      | **Y**         |
+|                | ConeStacked                               | **Y**         |
+|                | Cone100PercentStacked                     | **Y**         |
+|                | ConicalBar                                | **Y**         |
+|                | ConicalBarStacked                         | **Y**         |
+|                | ConicalBar100PercentStacked               | **Y**         |
+|                | ConicalColumn3D                           | **Y**         |
+| **Pyramid**    | Pyramid                                   | **Y**         |
+|                | PyramidStacked                            | **Y**         |
+|                | Pyramid100PercentStacked                  | **Y**         |
+|                | PyramidBar                                | **Y**         |
+|                | PyramidBarStacked                         | **Y**         |
+|                | PyramidBar100PercentStacked               | **Y**         |
+|                | PyramidColumn3D                           | **Y**         |
+| **BoxWhisker** | BoxWhisker                                | Y             |
+| **Funnel**     | Funnel                                    | **Y**         |
+| **ParetoLine** | ParetoLine                                | **Y**         |
+| **Sunburst**   | Sunburst                                  | **Y**         |
+| **Treemap**    | Treemap                                   | **Y**         |
+| **Waterfall**  | Waterfall                                 | **Y**         |
+| **Histogram**  | Histogram                                 | Y             |
+| **Map**        | Map                                       | **N**         |
 
 {{% alert color="primary" %}}
 

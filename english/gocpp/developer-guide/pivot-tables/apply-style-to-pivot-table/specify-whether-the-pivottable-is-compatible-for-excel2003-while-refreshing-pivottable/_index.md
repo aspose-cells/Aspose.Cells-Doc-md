@@ -4,7 +4,7 @@ linktitle: Specify Compatibility for Excel2003 in PivotTable
 type: docs
 weight: 80
 url: /go-cpp/specify-whether-the-pivottable-is-compatible-for-excel2003-while-refreshing-pivottable/
-description: Learn how to specify PivotTable compatibility for Excel2003 using Aspose.Cells for C++ while refreshing the PivotTable.
+description: Learn how to specify PivotTable compatibility for Excel2003 using Aspose.Cells for Go via C++ while refreshing the PivotTable.
 ---
 
 {{% alert color="primary" %}}

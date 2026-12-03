@@ -4,7 +4,7 @@ linktitle: Adjust Workbook Compression Level
 type: docs
 weight: 180
 url: /go-cpp/adjust-workbook-compression-level/
-description: Learn how to adjust the compression level of a workbook using Aspose.Cells for C++ to optimize file size and processing time.
+description: Learn how to adjust the compression level of a workbook using Aspose.Cells for Go via C++ to optimize file size and processing time.
 ---
 
 ## **Adjust Workbook Compression Level**

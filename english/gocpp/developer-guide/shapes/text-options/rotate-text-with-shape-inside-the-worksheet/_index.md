@@ -4,7 +4,7 @@ linktitle: Rotate Text with Shape
 type: docs
 weight: 1300
 url: /go-cpp/rotate-text-with-shape-inside-the-worksheet/
-description: Learn how to control text rotation with shapes in Excel worksheets using Aspose.Cells for C++.
+description: Learn how to control text rotation with shapes in Excel worksheets using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

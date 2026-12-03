@@ -4,7 +4,7 @@ linktitle: Data Sorting
 type: docs
 weight: 130
 url: /go-cpp/sort-data-of-excel/
-description: Learn how to sort data by using the Aspose.Cells for C++ API.
+description: Learn how to sort data by using the Aspose.Cells for Go via C++ API.
 keywords: Sort data in ascending or descending order, Sort data based on the background color
 ---
 
@@ -39,13 +39,13 @@ This example uses the template file "Book1.xls" created in Microsoft Excel. Afte
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-DataSorting.go" >}}
 {{% alert color="primary" %}}
 
-If you want to sort *LeftToRight*, use the [**DataSorter.GetSortLeftToRight()**](https://reference.aspose.com/cells/go-cpp/datasorter/getsortlefttoright/) attribute.
+If you want to sort _LeftToRight_, use the [**DataSorter.GetSortLeftToRight()**](https://reference.aspose.com/cells/go-cpp/datasorter/getsortlefttoright/) attribute.
 
 {{% /alert %}}
 
 ### **Sorting data with background color**
 
-Excel provides features to sort data based on the background color. The same feature is provided using Aspose.Cells using DataSorter where [**SortOnType**](https://reference.aspose.com/cells/go-cpp/sortontype/).CellColor can be used in [**AddKey()**](https://reference.aspose.com/cells/cpp/aspose.cells/datasorter/addkey/) to sort data based on the background color. All the cells that contain the specified color in the [**AddKey()**](https://reference.aspose.com/cells/cpp/aspose.cells/datasorter/addkey/) function are placed at the top or bottom according to the SortOrder setting, and the order of the rest of the cells is not changed at all.
+Excel provides features to sort data based on the background color. The same feature is provided using Aspose.Cells using DataSorter where [**SortOnType**](https://reference.aspose.com/cells/go-cpp/sortontype/).CellColor can be used in [**AddKey()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/datasorter/addkey/) to sort data based on the background color. All the cells that contain the specified color in the [**AddKey()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/datasorter/addkey/) function are placed at the top or bottom according to the SortOrder setting, and the order of the rest of the cells is not changed at all.
 
 Following are the sample files which can be downloaded for testing this feature:
 
@@ -54,6 +54,8 @@ Following are the sample files which can be downloaded for testing this feature:
 [outputsampleBackGroundFile.xlsx](81920907.xlsx)
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-DataSorting-1.go" >}}
+
 ## **Advanced topics**
-- [Sort Data in Column with Custom Sort List](/cells/cpp/sort-data-in-column-with-custom-sort-list/)
-- [Specifying Sort Warning While Sorting Data](/cells/cpp/specifying-sort-warning-while-sorting-data/)
+
+- [Sort Data in Column with Custom Sort List](/cells/go-cpp/sort-data-in-column-with-custom-sort-list/)
+- [Specifying Sort Warning While Sorting Data](/cells/go-cpp/specifying-sort-warning-while-sorting-data/)

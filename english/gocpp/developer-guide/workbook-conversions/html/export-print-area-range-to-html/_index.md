@@ -4,7 +4,7 @@ linktitle: Export Print Area Range to HTML
 type: docs
 weight: 60
 url: /go-cpp/export-print-area-range-to/
-description: Learn how to export the print area range to HTML using Aspose.Cells for C++.
+description: Learn how to export the print area range to HTML using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

@@ -4,16 +4,16 @@ linktitle: Specify HtmlCrossType in Output HTML
 type: docs
 weight: 140
 url: /go-cpp/specify-how-to-cross-string-in-output-html-using-htmlcrosstype/
-description: Learn how to control string overflow in HTML output using Aspose.Cells for C++ with HtmlCrossType.
+description: Learn how to control string overflow in HTML output using Aspose.Cells for Go via C++ with HtmlCrossType.
 ---
 
 ## **Possible Usage Scenarios**
 
 When a cell contains text or a string that is larger than the width of the cell, the string overflows if the next cell in the next column is null or empty. When you save your Excel file to HTML, you can control this overflow by specifying the cross type using the [**HtmlCrossType**](https://reference.aspose.com/cells/go-cpp/htmlcrosstype/) enumeration. It has the following values:
 
-- **HtmlCrossType.Default**: Displays like MS Excel; depends on the next cell. If the next cell is null, the string will cross, otherwise it will be truncated.  
-- **HtmlCrossType.MSExport**: Displays the string as MS Excel does when exporting to HTML.  
-- **HtmlCrossType.Cross**: Displays the string as a cross in HTML; the performance when creating large HTML files is more than ten times faster than using Default or FitToCell.  
+- **HtmlCrossType.Default**: Displays like MS Excel; depends on the next cell. If the next cell is null, the string will cross, otherwise it will be truncated.
+- **HtmlCrossType.MSExport**: Displays the string as MS Excel does when exporting to HTML.
+- **HtmlCrossType.Cross**: Displays the string as a cross in HTML; the performance when creating large HTML files is more than ten times faster than using Default or FitToCell.
 - **HtmlCrossType.FitToCell**: Displays only the string within the width of the cell.
 
 ## **Specify how to cross a string in output HTML using HtmlCrossType**

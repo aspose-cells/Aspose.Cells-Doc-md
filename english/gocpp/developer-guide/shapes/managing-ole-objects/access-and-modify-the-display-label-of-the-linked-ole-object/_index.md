@@ -4,12 +4,12 @@ linktitle: Access and Modify the Display Label of the Linked OLE Object
 type: docs
 weight: 100
 url: /go-cpp/access-and-modify-the-display-label-of-the-linked-ole-object/
-description: Learn how to access and modify the display label of linked OLE objects in Excel files using Aspose.Cells for C++.
+description: Learn how to access and modify the display label of linked OLE objects in Excel files using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**
 
-Microsoft Excel allows you to change the display label of the OLE object as shown in the following screenshot. You can also access or modify the display label of the OLE object using Aspose.Cells APIs with the [**GetLabel()**](https://reference.aspose.com/cells/go-cpp/oleobject/getlabel/) and [**SetLabel(const U16String\& value)**](https://reference.aspose.com/cells/cpp/aspose.cells.drawing/oleobject/setlabel/) methods.
+Microsoft Excel allows you to change the display label of the OLE object as shown in the following screenshot. You can also access or modify the display label of the OLE object using Aspose.Cells APIs with the [**GetLabel()**](https://reference.aspose.com/cells/go-cpp/oleobject/getlabel/) and [**SetLabel(const U16String\& value)**](https://reference.aspose.com/cells/go-cpp/aspose.cells.drawing/oleobject/setlabel/) methods.
 
 ![todo:image_alt_text](access-and-modify-the-display-label-of-the-linked-ole-object_1.png)
 

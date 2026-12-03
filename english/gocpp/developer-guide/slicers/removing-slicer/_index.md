@@ -4,12 +4,12 @@ linktitle: Removing Slicer
 type: docs
 weight: 30
 url: /go-cpp/removing-slicer/
-description: Learn how to remove slicers in Excel files programmatically using Aspose.Cells for C++.
+description: Learn how to remove slicers in Excel files programmatically using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**
 
-If you want to remove a slicer in Microsoft Excel, just select it and press the *Delete* button. Similarly, if you want to remove it using the Aspose.Cells API programmatically, please use the [**Worksheet.Slicers.Remove()**](https://reference.aspose.com/cells/go-cpp/slicercollection/remove/) method. It will remove the slicer from the worksheet.
+If you want to remove a slicer in Microsoft Excel, just select it and press the _Delete_ button. Similarly, if you want to remove it using the Aspose.Cells API programmatically, please use the [**Worksheet.Slicers.Remove()**](https://reference.aspose.com/cells/go-cpp/slicercollection/remove/) method. It will remove the slicer from the worksheet.
 
 ## **Removing Slicer**
 

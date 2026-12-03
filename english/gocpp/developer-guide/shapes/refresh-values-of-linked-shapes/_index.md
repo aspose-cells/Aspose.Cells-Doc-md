@@ -4,7 +4,7 @@ linktitle: Refresh Values of Linked Shapes
 type: docs
 weight: 3200
 url: /go-cpp/refresh-values-of-linked-shapes/
-description: Learn how to refresh values of linked shapes in Excel files using Aspose.Cells for C++.
+description: Learn how to refresh values of linked shapes in Excel files using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

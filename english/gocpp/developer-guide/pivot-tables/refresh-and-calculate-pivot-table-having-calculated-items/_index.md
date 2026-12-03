@@ -9,7 +9,7 @@ description: Refresh and calculate pivot table with calculated items using Aspos
 
 {{% alert color="primary" %}}
 
-Aspose.Cells now supports refreshing and calculating a pivot table that has calculated items. Please use the [**PivotTable.RefreshData()**](https://reference.aspose.com/cells/go-cpp/pivottable/refreshdata/) and [**PivotTable.CalculateData()**](https://reference.aspose.com/cells/cpp/aspose.cells.pivot/pivottable/calculatedata/) as usual to perform this function.
+Aspose.Cells now supports refreshing and calculating a pivot table that has calculated items. Please use the [**PivotTable.RefreshData()**](https://reference.aspose.com/cells/go-cpp/pivottable/refreshdata/) and [**PivotTable.CalculateData()**](https://reference.aspose.com/cells/go-cpp/aspose.cells.pivot/pivottable/calculatedata/) as usual to perform this function.
 
 {{% /alert %}}
 

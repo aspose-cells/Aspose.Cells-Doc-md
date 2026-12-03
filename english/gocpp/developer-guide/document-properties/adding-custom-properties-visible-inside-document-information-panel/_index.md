@@ -21,6 +21,6 @@ The following sample code adds two custom properties. The first property is with
 
 {{% alert color="primary" %}}
 
-- [Use Custom XML Parts in Aspose.Cells](/cells/cpp/use-custom-xml-parts-in-aspose-cells/)
+- [Use Custom XML Parts in Aspose.Cells](/cells/go-cpp/use-custom-xml-parts-in-aspose-cells/)
 
 {{% /alert %}}

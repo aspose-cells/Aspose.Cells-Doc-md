@@ -4,12 +4,12 @@ linktitle: Cut and Paste Range
 type: docs
 weight: 130
 url: /go-cpp/cut-and-paste-cells/
-description: Learn how to cut and paste cells within a worksheet using Aspose.Cells for C++.
+description: Learn how to cut and paste cells within a worksheet using Aspose.Cells for Go via C++.
 ---
 
 ## **Cut and Paste Cells**
 
-Aspose.Cells provides you with the ability to cut and paste cells within a worksheet by using the [**InsertCutCells**](https://reference.aspose.com/cells/go-cpp/cells/insertcutcells/) method of the [**Cells**](https://reference.aspose.com/cells/cpp/aspose.cells/cells/) collection. The [**InsertCutCells**](https://reference.aspose.com/cells/go-cpp/cells/insertcutcells/) method accepts the following parameters:
+Aspose.Cells provides you with the ability to cut and paste cells within a worksheet by using the [**InsertCutCells**](https://reference.aspose.com/cells/go-cpp/cells/insertcutcells/) method of the [**Cells**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cells/) collection. The [**InsertCutCells**](https://reference.aspose.com/cells/go-cpp/cells/insertcutcells/) method accepts the following parameters:
 
 - [**Range**](https://reference.aspose.com/cells/go-cpp/range/): The range of cells to be cut.
 - Row Index: The index of the row where cells will be inserted.

@@ -4,7 +4,7 @@ linktitle: Delete redundant spaces after line break while importing HTML
 type: docs
 weight: 20
 url: /go-cpp/delete-redundant-spaces-after-line-break-while-importing/
-description: Learn how to delete redundant spaces after line breaks while importing HTML using Aspose.Cells for C++.
+description: Learn how to delete redundant spaces after line breaks while importing HTML using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

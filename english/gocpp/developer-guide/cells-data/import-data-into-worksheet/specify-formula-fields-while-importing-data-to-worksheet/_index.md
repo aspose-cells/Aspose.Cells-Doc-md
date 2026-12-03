@@ -4,7 +4,7 @@ linktitle: Specify Formula Fields while Importing Data to Worksheet
 type: docs
 weight: 300
 url: /go-cpp/specify-formula-fields-while-importing-data-to-worksheet/
-description: Learn how to specify formula fields while importing data to a worksheet through the Aspose.Cells for C++ API.
+description: Learn how to specify formula fields while importing data to a worksheet through the Aspose.Cells for Go via C++ API.
 keywords: Specify formula fields while importing data to Worksheet, Set formula fields when adding data to Worksheet
 ---
 

@@ -4,7 +4,7 @@ linktitle: How to Use Color Palette
 type: docs
 weight: 80
 url: /go-cpp/excel-color-palette/
-description: C++ code to add custom colors to the palette and use Excel color palette with Aspose.Cells for C++ API.
+description: C++ code to add custom colors to the palette and use Excel color palette with Aspose.Cells for Go via C++ API.
 keywords: c++ add custom colors to the palette, c++ programmatically excel color palette, programmatically how to use color palette in workbook, c++ how to use color palette in excel
 ---
 
@@ -22,7 +22,7 @@ Aspose.Cells supports Microsoft Excel's 56‑color palette. To use a custom colo
 
 Aspose.Cells provides a class, [**Workbook**](https://reference.aspose.com/cells/go-cpp/workbook/), that represents a Microsoft Excel file. The [**Workbook**](https://reference.aspose.com/cells/go-cpp/workbook/) class provides a [**ChangePalette**](https://reference.aspose.com/cells/go-cpp/workbook/changepalette/) method that takes the following parameters to modify the palette:
 
-- **Custom color** – the custom color to be added.  
+- **Custom color** – the custom color to be added.
 - **Index** – the index of the color in the palette that the custom color will replace. It should be between 0 and 55.
 
 The example below adds a custom color (Orchid) to the palette before applying it to a font.

@@ -23,9 +23,9 @@ In the examples here, a pie chart and a column chart are converted to images.
 
 First, create a pie chart in Microsoft Excel and then convert it to an image file with Aspose.Cells. The code in this example creates an EMF image based on the pie chart in the template Microsoft Excel file.
 
-|**Output: pie chart image**|
-| :- |
-|![todo:image_alt_text](convert-an-excel-chart-to-image_1.png)|
+| **Output: pie chart image**                                   |
+| :------------------------------------------------------------ |
+| ![todo:image_alt_text](convert-an-excel-chart-to-image_1.png) |
 
 1. Create a pie chart in Microsoft Excel:
    1. Open a new workbook in Microsoft Excel.
@@ -33,12 +33,12 @@ First, create a pie chart in Microsoft Excel and then convert it to an image fil
    1. Create a pie chart based on the data.
    1. Save the file.
 
-|**The input file.**|
-| :- |
-|![todo:image_alt_text](convert-an-excel-chart-to-image_2.png)|
+| **The input file.**                                           |
+| :------------------------------------------------------------ |
+| ![todo:image_alt_text](convert-an-excel-chart-to-image_2.png) |
 
 1. Download and install Aspose.Cells:
-   1. [Download Aspose.Cells for C++](https://downloads.aspose.com/cells/go-cpp/).
+   1. [Download Aspose.Cells for Go via C++](https://downloads.aspose.com/cells/go-cpp/).
    1. Install it on your development computer.
 
 All [Aspose](http://www.aspose.com/) components work in evaluation mode when first installed. The evaluation mode has no time limit and it only injects watermarks into output documents.
@@ -55,9 +55,9 @@ All [Aspose](http://www.aspose.com/) components work in evaluation mode when fir
 
 First, create a column chart in Microsoft Excel and convert it to an image file, as above. After executing the sample code, a JPEG file is created based on the column chart in the template Excel file.
 
-|**Output file: a column chart image.**|
-| :- |
-|![todo:image_alt_text](convert-an-excel-chart-to-image_3.png)|
+| **Output file: a column chart image.**                        |
+| :------------------------------------------------------------ |
+| ![todo:image_alt_text](convert-an-excel-chart-to-image_3.png) |
 
 1. Create a column chart in Microsoft Excel:
    1. Open a new workbook in Microsoft Excel.
@@ -65,9 +65,9 @@ First, create a column chart in Microsoft Excel and convert it to an image file,
    1. Create a column chart based on the data.
    1. Save the file.
 
-|**Input file.**|
-| :- |
-|![todo:image_alt_text](convert-an-excel-chart-to-image_4.png)|
+| **Input file.**                                               |
+| :------------------------------------------------------------ |
+| ![todo:image_alt_text](convert-an-excel-chart-to-image_4.png) |
 
 1. Set up a project, with references, as described above.
 1. Convert the chart to an image dynamically. The following code is used by the component to accomplish the task. The code is similar to the previous one:

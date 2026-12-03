@@ -4,12 +4,13 @@ linktitle: Extract Text from the Gear Type SmartArt Shape
 type: docs
 weight: 500
 url: /go-cpp/extract-text-from-the-gear-type-smartart-shape/
-description: Learn how to extract text from Gear Type SmartArt shapes in Excel using Aspose.Cells for C++ with step-by-step guidance and code examples.
+description: Learn how to extract text from Gear Type SmartArt shapes in Excel using Aspose.Cells for Go via C++ with step-by-step guidance and code examples.
 ---
 
 ## **Possible Usage Scenarios**
 
-Aspose.Cells for C++ can extract text from the Gear Type SmartArt Shape. To achieve this, follow these steps:
+Aspose.Cells for Go via C++ can extract text from the Gear Type SmartArt Shape. To achieve this, follow these steps:
+
 1. Convert the SmartArt Shape to a Group Shape using the [**Shape::GetResultOfSmartArt()**](https://reference.aspose.com/cells/go-cpp/) method.
 2. Retrieve all individual shapes forming the Group Shape using the [**GroupShape::GetGroupedShapes()**](https://reference.aspose.com/cells/go-cpp/) method.
 3. Iterate through each individual shape and extract text using the [**GetText()**](https://reference.aspose.com/cells/go-cpp/) method.

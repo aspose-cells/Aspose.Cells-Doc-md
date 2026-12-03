@@ -12,11 +12,11 @@ url: /go-cpp/calculate-formulas/
 
 Aspose.Cells has an embedded formula calculation engine. Not only can it re‑calculate formulas imported from designer templates, but it also supports calculating the results of formulas added at runtime.
 
-Aspose.Cells supports most of the formulas or functions that are part of Microsoft Excel (Read [a list of the functions supported by the calculation engine](/cells/cpp/supported-formula-functions/)). Those functions can be used through the APIs or designer spreadsheets. Aspose.Cells supports a huge set of mathematical, string, boolean, date/time, statistical, database, lookup, and reference formulas.
+Aspose.Cells supports most of the formulas or functions that are part of Microsoft Excel (Read [a list of the functions supported by the calculation engine](/cells/go-cpp/supported-formula-functions/)). Those functions can be used through the APIs or designer spreadsheets. Aspose.Cells supports a huge set of mathematical, string, boolean, date/time, statistical, database, lookup, and reference formulas.
 
-Use the [**GetFormula**](https://reference.aspose.com/cells/go-cpp/cell/getformula/) property or [**SetFormula(...)**](https://reference.aspose.com/cells/cpp/aspose.cells/cell/setformula/) methods of the [**Cell**](https://reference.aspose.com/cells/cpp/aspose.cells/cell/) class to add a formula to a cell. When applying a formula, always begin the string with an equal sign (=) as you do when creating a formula in Microsoft Excel and use a comma (,) to delimit function parameters.
+Use the [**GetFormula**](https://reference.aspose.com/cells/go-cpp/cell/getformula/) property or [**SetFormula(...)**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cell/setformula/) methods of the [**Cell**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cell/) class to add a formula to a cell. When applying a formula, always begin the string with an equal sign (=) as you do when creating a formula in Microsoft Excel and use a comma (,) to delimit function parameters.
 
-To calculate the results of formulas, the user may call the [**CalculateFormula**](https://reference.aspose.com/cells/go-cpp/workbook/calculateformula/) method of the [**Workbook**](https://reference.aspose.com/cells/go-cpp/workbook/) class, which processes all formulas embedded in an Excel file. Alternatively, the user may call the [**CalculateFormula**](https://reference.aspose.com/cells/cpp/aspose.cells/worksheet/calculateformula/) method of the [**Worksheet**](https://reference.aspose.com/cells/go-cpp/worksheet/) class, which processes all formulas embedded in a sheet. The user may also call the [**Calculate**](https://reference.aspose.com/cells/cpp/aspose.cells/cell/calculate/) method of the [**Cell**](https://reference.aspose.com/cells/cpp/aspose.cells/cell/) class, which processes the formula of a single cell:
+To calculate the results of formulas, the user may call the [**CalculateFormula**](https://reference.aspose.com/cells/go-cpp/workbook/calculateformula/) method of the [**Workbook**](https://reference.aspose.com/cells/go-cpp/workbook/) class, which processes all formulas embedded in an Excel file. Alternatively, the user may call the [**CalculateFormula**](https://reference.aspose.com/cells/go-cpp/aspose.cells/worksheet/calculateformula/) method of the [**Worksheet**](https://reference.aspose.com/cells/go-cpp/worksheet/) class, which processes all formulas embedded in a sheet. The user may also call the [**Calculate**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cell/calculate/) method of the [**Cell**](https://reference.aspose.com/cells/go-cpp/aspose.cells/cell/) class, which processes the formula of a single cell:
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-CalculateFormulas.go" >}}
 
@@ -59,13 +59,14 @@ By default, the calculation chain is disabled. Because creating the chain also r
 {{% /alert %}}
 
 ## **Advanced Topics**
-- [Add Cells to Microsoft Excel Formula Watch Window](/cells/cpp/add-cells-to-microsoft-excel-formula-watch-window/)
-- [Calculating IFNA function using Aspose.Cells](/cells/cpp/calculating-ifna-function-using-aspose-cells/)
-- [Calculation of Array Formula of Data Tables](/cells/cpp/calculation-of-array-formula-of-data-tables/)
-- [Calculation of Excel 2016 MINIFS and MAXIFS functions](/cells/cpp/calculation-of-excel-2016-minifs-and-maxifs-functions/)
-- [Decrease the Calculation Time of Cell.Calculate method](/cells/cpp/decrease-the-calculation-time-of-cell-calculate-method/)
-- [Direct calculation of custom function without writing it in a worksheet](/cells/cpp/direct-calculation-of-custom-function-without-writing-it-in-a-worksheet/)
-- [Implement Custom Calculation Engine to extend the Default Calculation Engine of Aspose.Cells](/cells/cpp/implement-custom-calculation-engine-to-extend-the-default-calculation-engine-of-aspose-cells/)
-- [Returning a Range of Values using AbstractCalculationEngine](/cells/cpp/returning-a-range-of-values-using-abstractcalculationengine/)
-- [Setting Formula Calculation Mode of Workbook](/cells/cpp/setting-formula-calculation-mode-of-workbook/)
-- [Using FormulaText function in Aspose.Cells](/cells/cpp/using-formulatext-function-in-aspose-cells/)
+
+- [Add Cells to Microsoft Excel Formula Watch Window](/cells/go-cpp/add-cells-to-microsoft-excel-formula-watch-window/)
+- [Calculating IFNA function using Aspose.Cells](/cells/go-cpp/calculating-ifna-function-using-aspose-cells/)
+- [Calculation of Array Formula of Data Tables](/cells/go-cpp/calculation-of-array-formula-of-data-tables/)
+- [Calculation of Excel 2016 MINIFS and MAXIFS functions](/cells/go-cpp/calculation-of-excel-2016-minifs-and-maxifs-functions/)
+- [Decrease the Calculation Time of Cell.Calculate method](/cells/go-cpp/decrease-the-calculation-time-of-cell-calculate-method/)
+- [Direct calculation of custom function without writing it in a worksheet](/cells/go-cpp/direct-calculation-of-custom-function-without-writing-it-in-a-worksheet/)
+- [Implement Custom Calculation Engine to extend the Default Calculation Engine of Aspose.Cells](/cells/go-cpp/implement-custom-calculation-engine-to-extend-the-default-calculation-engine-of-aspose-cells/)
+- [Returning a Range of Values using AbstractCalculationEngine](/cells/go-cpp/returning-a-range-of-values-using-abstractcalculationengine/)
+- [Setting Formula Calculation Mode of Workbook](/cells/go-cpp/setting-formula-calculation-mode-of-workbook/)
+- [Using FormulaText function in Aspose.Cells](/cells/go-cpp/using-formulatext-function-in-aspose-cells/)

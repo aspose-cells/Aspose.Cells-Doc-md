@@ -4,7 +4,7 @@ linktitle: How to set AutoRecover property of Workbook
 type: docs
 weight: 220
 url: /go-cpp/how-to-set-autorecover-property-of-workbook/
-description: Learn how to enable or disable the AutoRecover property of a workbook using Aspose.Cells for C++.
+description: Learn how to enable or disable the AutoRecover property of a workbook using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}
@@ -20,6 +20,7 @@ The following code demonstrates how to use the [**Workbook.GetAutoRecover()**](h
 ## C++ code to set the AutoRecover property of Workbook
 
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-HowToSetAutorecoverPropertyOfWorkbook.go" >}}
+
 ## **Output**
 
 Here is the console output of the above sample code.

@@ -5,19 +5,22 @@ weight: 20
 url: /go-cpp/public-api-changes-in-aspose-cells-17-1-0/
 ---
 
-{{% alert color="primary" %}} 
+{{% alert color="primary" %}}
 
 This document describes the changes to the Aspose.Cells API from version 16.12.0 to 17.1.0 that may be of interest to module/application developers. It includes not only new and updated public methods, added & removed classes etc., but also a description of any changes in the behavior behind the scenes in Aspose.Cells.
 
-{{% /alert %}} 
+{{% /alert %}}
+
 ## **Added APIs**
+
 ### **Support for Named Ranges**
-Aspose.Cells for C++ now supports creation as well as the manipulation of named ranges. The following code snippet demonstrates how simple it is to use the Aspose.Cells for C++ API to [create named ranges](/cells/cpp/create-named-range-in-a-workbook/).
+
+Aspose.Cells for Go via C++ now supports creation as well as the manipulation of named ranges. The following code snippet demonstrates how simple it is to use the Aspose.Cells for Go via C++ API to [create named ranges](/cells/go-cpp/create-named-range-in-a-workbook/).
 
 **C++**
 
 {{< highlight cpp >}}
- //Path of your directory where you want to read or write files from
+//Path of your directory where you want to read or write files from
 
 StringPtr dirPath = new String("D:\\Downloads\\");
 
@@ -56,12 +59,12 @@ printf("Refers To: %s\n", nm->GetRefersTo()->charValue());
 wb->Save(outCreateNamedRange, SaveFormat_Xlsx);
 {{< /highlight >}}
 
-Besides creating new named ranges, Aspose.Cells for C++ APIs also support manipulation of existing named ranges. The following code snippet uses the Aspose.Cells for C++ API to [manipulate an existing named range](/cells/cpp/manipulate-named-range-in-a-workbook/).
+Besides creating new named ranges, Aspose.Cells for Go via C++ APIs also support manipulation of existing named ranges. The following code snippet uses the Aspose.Cells for Go via C++ API to [manipulate an existing named range](/cells/go-cpp/manipulate-named-range-in-a-workbook/).
 
 **C++**
 
 {{< highlight cpp >}}
- //Path of your directory where you want to read or write files from
+//Path of your directory where you want to read or write files from
 
 StringPtr dirPath = new String("D:\\Downloads\\");
 
@@ -95,47 +98,84 @@ nm->SetRefersTo((intrusive_ptr<String>)new String("=Sheet1!$D$5:$J$10"));
 
 wb->Save(outManipulateRange, SaveFormat_Xlsx);
 {{< /highlight >}}
+
 ### **Added ICells::LinkToXmlMap Method**
+
 The LinkToXmlMap method has been added to the ICells class which is useful in linking an XML map.
+
 ### **Added ICells::ImportCSV Method**
+
 The ImportCSV method has been added to the ICells class which is useful **for** importing a CSV file **to** the cells of a worksheet.
+
 ### **Added ICells::ImportTwoDimensionArray Method**
+
 The **ImportTwoDimensionArray** method has been added to the ICells class, which is useful **for** importing a two‑dimensional array of data onto a worksheet.
+
 ### **Added IWorksheet::GetIProtectedRangeCollection Method**
+
 The GetIProtectedRangeCollection method has been added to the IWorksheet class which is useful **for** retrieving the collection of IProtectedRange objects.
+
 ### **Added IWorksheet::GetIProtectedRangeCollection Method**
+
 The GetIProtectedRangeCollection method has been added to the IWorksheet class which is useful **for** retrieving the edit‑range collection from the worksheet.
+
 ### **Added IWorkbookSettings::ClearPivottables Method**
+
 The ClearPivottables method has been added to the IWorkbookSettings class which is useful in clearing all Pivot Tables from a given spreadsheet.
+
 ### **Added IWorksheetCollection::CreateIRange Method**
+
 The CreateIRange method has been added to the IWorksheetCollection class which is useful **for** creating an object of the IRange by passing cell references in string format.
+
 ### **Added IExternalLink::IsVisible Method**
+
 The IsVisible method gets the visibility status of an external link in the Excel application.
+
 ### **Added GetScaleCrop & SetScaleCrop Methods**
-Aspose.Cells for C++ 17.1.0 has exposed the GetScaleCrop & SetScaleCrop methods to the IBuiltInDocumentPropertyCollection class. These methods are useful to get or set the ScaleCrop property which indicates the display mode of the document thumbnail.
+
+Aspose.Cells for Go via C++ 17.1.0 has exposed the GetScaleCrop & SetScaleCrop methods to the IBuiltInDocumentPropertyCollection class. These methods are useful to get or set the ScaleCrop property which indicates the display mode of the document thumbnail.
+
 ### **Added GetLinksUpToDate & SetLinksUpToDate Methods**
-Aspose.Cells for C++ 17.1.0 has exposed the GetLinksUpToDate & SetLinksUpToDate methods to the IBuiltInDocumentPropertyCollection class. These methods are useful to get or set the **LinksUpToDate** property which indicates whether hyperlinks in a document are up‑to‑date.
+
+Aspose.Cells for Go via C++ 17.1.0 has exposed the GetLinksUpToDate & SetLinksUpToDate methods to the IBuiltInDocumentPropertyCollection class. These methods are useful to get or set the **LinksUpToDate** property which indicates whether hyperlinks in a document are up‑to‑date.
+
 ### **Added GetAbsolutePath & SetAbsolutePath Methods**
-Aspose.Cells for C++ 17.1.0 has exposed the GetAbsolutePath & SetAbsolutePath methods to the IWorkbook class. These methods are useful to get or set the absolute path of the file which can only be used for external links.
+
+Aspose.Cells for Go via C++ 17.1.0 has exposed the GetAbsolutePath & SetAbsolutePath methods to the IWorkbook class. These methods are useful to get or set the absolute path of the file which can only be used for external links.
+
 ### **Added GetFormula & SetFormula Methods**
-This release of Aspose.Cells for C++ has exposed the GetFormula & SetFormula methods for the IListColumn class. These methods are useful to get or set the formula of a list column.
+
+This release of Aspose.Cells for Go via C++ has exposed the GetFormula & SetFormula methods for the IListColumn class. These methods are useful to get or set the formula of a list column.
+
 ### **Added GetCheckCompatibility & SetCheckCompatibility Methods**
-This release of Aspose.Cells for C++ has exposed the GetCheckCompatibility & **SetCheckCompatibility** methods for the IWorkbookSettings class. These methods are useful to get or set the compatibility‑check property indicating if the API should check compatibility when saving a workbook. The default value is true and can be set to false if the application requirement is not to check compatibility.
+
+This release of Aspose.Cells for Go via C++ has exposed the GetCheckCompatibility & **SetCheckCompatibility** methods for the IWorkbookSettings class. These methods are useful to get or set the compatibility‑check property indicating if the API should check compatibility when saving a workbook. The default value is true and can be set to false if the application requirement is not to check compatibility.
+
 ### **Added GetILightCellsDataHandler & SetILightCellsDataHandler Methods**
-Aspose.Cells for C++ has now exposed the GetILightCellsDataHandler & SetILightCellsDataHandler methods for the ILoadOptions class. These methods **denote** the data handler for processing cells data while reading a template file.
+
+Aspose.Cells for Go via C++ has now exposed the GetILightCellsDataHandler & SetILightCellsDataHandler methods for the ILoadOptions class. These methods **denote** the data handler for processing cells data while reading a template file.
+
 ### **Added GetCultureInfo & SetCultureInfo Methods**
-Aspose.Cells for C++ has exposed the GetCultureInfo & SetCultureInfo methods for the ILoadOptions class. These methods can get or set the system culture info **when** file loading.
+
+Aspose.Cells for Go via C++ has exposed the GetCultureInfo & SetCultureInfo methods for the ILoadOptions class. These methods can get or set the system culture info **when** file loading.
+
 ## **Removed APIs**
+
 ### **Removed ICells::MaxDataRowInColumn Method**
+
 It is advised to use the ICells::GetLastDataRow method instead.
+
 ### **Removed ICell::GetConditionalIStyle Method**
+
 It is advised to use the ICell::GetIConditionalFormattingResult method instead.
+
 ### **Removed IPageSetup::GetDraft & SetDraft Methods**
+
 It is advised to use the IPageSetup::GetPrintDraft & IPageSetup::SetPrintDraft methods instead.
 
-{{% alert color="primary" %}} 
+{{% alert color="primary" %}}
 
-With the release of Aspose.Cells for C++ 17.1.0, we have removed a few methods which were not in use therefore deemed unnecessary. Here is the list of all such methods.
+With the release of Aspose.Cells for Go via C++ 17.1.0, we have removed a few methods which were not in use therefore deemed unnecessary. Here is the list of all such methods.
 
 - IPaneCollection::Get**Active**PaneType & Set**Active**PaneType Methods
 - IRange::ToString Method

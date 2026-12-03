@@ -4,7 +4,7 @@ linktitle: Trim Leading Blank Rows and Columns
 type: docs
 weight: 100
 url: /go-cpp/trim-leading-blank-rows-and-columns-while-exporting-spreadsheets-to-csv-format/
-description: Learn how to trim leading blank rows and columns while exporting spreadsheets to CSV format using Aspose.Cells for C++.
+description: Learn how to trim leading blank rows and columns while exporting spreadsheets to CSV format using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**
@@ -13,7 +13,7 @@ Sometimes, your Excel or CSV file has leading blank columns or rows. For example
 
 {{< highlight java >}}
 
- ,,,data1,data2
+,,,data1,data2
 
 {{< /highlight >}}
 
@@ -23,7 +23,7 @@ By default, Aspose.Cells does not discard leading blank columns and rows on savi
 
 {{% alert color="primary" %}}
 
-Prior to the release of Aspose.Cells for C++ 20.4, the default value of [**TxtSaveOptions.GetTrimLeadingBlankRowAndColumn()**](https://reference.aspose.com/cells/go-cpp/txtsaveoptions/gettrimleadingblankrowandcolumn/) was **false**. Since the 20.4 release, the default value of [**TxtSaveOptions.GetTrimLeadingBlankRowAndColumn()**](https://reference.aspose.com/cells/go-cpp/txtsaveoptions/gettrimleadingblankrowandcolumn/) is **true**.
+Prior to the release of Aspose.Cells for Go via C++ 20.4, the default value of [**TxtSaveOptions.GetTrimLeadingBlankRowAndColumn()**](https://reference.aspose.com/cells/go-cpp/txtsaveoptions/gettrimleadingblankrowandcolumn/) was **false**. Since the 20.4 release, the default value of [**TxtSaveOptions.GetTrimLeadingBlankRowAndColumn()**](https://reference.aspose.com/cells/go-cpp/txtsaveoptions/gettrimleadingblankrowandcolumn/) is **true**.
 
 {{% /alert %}}
 

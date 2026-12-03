@@ -4,7 +4,7 @@ linktitle: Get Text Width of Cell Value
 type: docs
 weight: 50
 url: /go-cpp/get-text-width-of-cell-value/
-description: Learn how to get the text width of a cell value using the Aspose.Cells for C++ API.
+description: Learn how to get the text width of a cell value using the Aspose.Cells for Go via C++ API.
 keywords: Get Text Width of Cell Value, Obtain Text Width of Cell Value
 ---
 

@@ -4,7 +4,7 @@ linktitle: Using Built-in Styles
 type: docs
 weight: 80
 url: /go-cpp/using-built-in-styles/
-description: C++ code to use Excel built-in styles with Aspose.Cells for C++ API
+description: C++ code to use Excel built-in styles with Aspose.Cells for Go via C++ API
 keywords: c++ use excel built in styles, c++ programmatically apply styles in workbook, programmatically apply styles in workbook, c++ apply built in styles in excel, c++ apply built in styles in workbook, c++ code apply built in styles in workbook, c++ code apply built in styles in excel workbook
 ---
 
@@ -16,7 +16,7 @@ Aspose.Cells provides a vast collection of reusable styles to format a cell in a
 
 ## **How to use Built-in Styles**
 
-The method [**Workbook.CreateBuiltinStyle**](https://reference.aspose.com/cells/go-cpp/workbook/createbuiltinstyle/) and the enumeration [**BuiltinStyleType**](https://reference.aspose.com/cells/cpp/aspose.cells/builtinstyletype/) make it convenient to use built-in styles. Here is a list of all possible built-in styles:
+The method [**Workbook.CreateBuiltinStyle**](https://reference.aspose.com/cells/go-cpp/workbook/createbuiltinstyle/) and the enumeration [**BuiltinStyleType**](https://reference.aspose.com/cells/go-cpp/aspose.cells/builtinstyletype/) make it convenient to use built-in styles. Here is a list of all possible built-in styles:
 
 - TWENTY_PERCENT_ACCENT_1
 - TWENTY_PERCENT_ACCENT_2

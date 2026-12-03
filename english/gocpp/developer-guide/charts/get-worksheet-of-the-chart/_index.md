@@ -1,8 +1,8 @@
 ---
 title: Get Worksheet of the Chart with Golang via C++
 linktitle: Get Worksheet of the Chart
-description: Learn how to retrieve the worksheet associated with an Excel chart using Aspose.Cells for C++. Our guide will show you how to access the worksheet and perform operations on it to manipulate the underlying data of the chart.
-keywords: Aspose.Cells for C++, Excel charts, worksheets, data manipulation, underlying data, operations.
+description: Learn how to retrieve the worksheet associated with an Excel chart using Aspose.Cells for Go via C++. Our guide will show you how to access the worksheet and perform operations on it to manipulate the underlying data of the chart.
+keywords: Aspose.Cells for Go via C++, Excel charts, worksheets, data manipulation, underlying data, operations.
 type: docs
 weight: 1000
 url: /go-cpp/get-worksheet-of-the-chart/

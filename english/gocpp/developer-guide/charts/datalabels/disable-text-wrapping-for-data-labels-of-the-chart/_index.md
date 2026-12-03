@@ -1,8 +1,8 @@
 ---
 title: Disable Text Wrapping for Data Labels of the Chart with Golang via C++
 linktitle: Disable Text Wrapping for Data Labels
-description: Learn how to disable text wrapping for data labels in charts using Aspose.Cells for C++. Our guide will show you how to prevent long labels from overlapping and provide more readable and clear chart displays.
-keywords: Aspose.Cells for C++, charting, data labels, text wrapping, overlapping, readability, display.
+description: Learn how to disable text wrapping for data labels in charts using Aspose.Cells for Go via C++. Our guide will show you how to prevent long labels from overlapping and provide more readable and clear chart displays.
+keywords: Aspose.Cells for Go via C++, charting, data labels, text wrapping, overlapping, readability, display.
 type: docs
 weight: 70
 url: /go-cpp/disable-text-wrapping-for-data-labels-of-the-chart/

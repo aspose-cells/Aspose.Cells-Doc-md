@@ -32,5 +32,6 @@ Text files contain spreadsheet data without formatting. The file is a kind of pl
 {{< gist "aspose-cells-gists" "b414abd53259bbc47d2c3c0fe985395b" "Examples-Go-CPP-SaveCsvTsvAndTxt-1.go" >}}
 
 ## **Advanced topics**
-- [Keep Separators for Blank Rows while exporting spreadsheets to CSV format](/cells/cpp/keep-separators-for-blank-rows-while-exporting-spreadsheets-to-csv-format/)
-- [Trim Leading Blank Rows and Columns while exporting spreadsheets to CSV format](/cells/cpp/trim-leading-blank-rows-and-columns-while-exporting-spreadsheets-to-csv-format/)
+
+- [Keep Separators for Blank Rows while exporting spreadsheets to CSV format](/cells/go-cpp/keep-separators-for-blank-rows-while-exporting-spreadsheets-to-csv-format/)
+- [Trim Leading Blank Rows and Columns while exporting spreadsheets to CSV format](/cells/go-cpp/trim-leading-blank-rows-and-columns-while-exporting-spreadsheets-to-csv-format/)

@@ -4,7 +4,7 @@ linktitle: Specify how to cross strings in output PDF and image
 type: docs
 weight: 120
 url: /go-cpp/specify-how-to-cross-string-in-output-pdf-and-image/
-description: Learn how to control text overflow in PDF and image outputs using Aspose.Cells for C++.
+description: Learn how to control text overflow in PDF and image outputs using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**

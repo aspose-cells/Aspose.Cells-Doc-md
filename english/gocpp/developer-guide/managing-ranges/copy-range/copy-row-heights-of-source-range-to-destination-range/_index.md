@@ -4,12 +4,12 @@ linktitle: Copy Row Heights of Source Range to Destination Range
 type: docs
 weight: 590
 url: /go-cpp/copy-row-heights-of-source-range-to-destination-range/
-description: Learn how to copy row heights from a source range to a destination range using Aspose.Cells for C++.
+description: Learn how to copy row heights from a source range to a destination range using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}
 
-Sometimes, users need to copy row heights from a source range to a destination range. Aspose.Cells provides the [**PasteType::RowHeights**](https://reference.aspose.com/cells/go-cpp/pastetype/) enum for this purpose. When you set the [**GetPasteType()**](https://reference.aspose.com/cells/cpp/aspose.cells/pasteoptions/getpastetype/) property with the [**PasteType::RowHeights**](https://reference.aspose.com/cells/go-cpp/pastetype/) enum, the heights of all rows inside the source range will be copied to the destination range.
+Sometimes, users need to copy row heights from a source range to a destination range. Aspose.Cells provides the [**PasteType::RowHeights**](https://reference.aspose.com/cells/go-cpp/pastetype/) enum for this purpose. When you set the [**GetPasteType()**](https://reference.aspose.com/cells/go-cpp/aspose.cells/pasteoptions/getpastetype/) property with the [**PasteType::RowHeights**](https://reference.aspose.com/cells/go-cpp/pastetype/) enum, the heights of all rows inside the source range will be copied to the destination range.
 
 {{% /alert %}}
 

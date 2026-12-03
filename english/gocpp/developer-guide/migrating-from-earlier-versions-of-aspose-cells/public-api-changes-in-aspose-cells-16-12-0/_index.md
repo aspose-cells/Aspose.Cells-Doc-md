@@ -5,22 +5,25 @@ weight: 10
 url: /go-cpp/public-api-changes-in-aspose-cells-16-12-0/
 ---
 
-{{% alert color="primary" %}} 
+{{% alert color="primary" %}}
 
 This document describes the changes to the Aspose.Cells API from version 16.11.0 to 16.12.0 that may be of interest to module/application developers. It includes not only new and updated public methods, added & removed classes etc., but also a description of any changes in the behavior behind the scenes in Aspose.Cells.
 
-{{% /alert %}} 
-## **Added APIs**
-### **Support for Pivot Tables**
-The second release of Aspose.Cells for C++ supports creation as well as the manipulation of the Pivot Tables. Aspose.Cells for C++ provides the IPivotTable class which represents a Pivot Table object whereas IPivotTableCollection represents a collection of Pivot Tables. The IPivotTableCollection can be accessed via the IWorksheet object and a new Pivot Table can be added to the collection while using the IPivotTableCollection.Add method.
+{{% /alert %}}
 
-The following code snippet demonstrates how simple is to use Aspose.Cells for C++ API to [create Pivot Tables from scratch](/cells/cpp/create-pivot-table/).
+## **Added APIs**
+
+### **Support for Pivot Tables**
+
+The second release of Aspose.Cells for Go via C++ supports creation as well as the manipulation of the Pivot Tables. Aspose.Cells for Go via C++ provides the IPivotTable class which represents a Pivot Table object whereas IPivotTableCollection represents a collection of Pivot Tables. The IPivotTableCollection can be accessed via the IWorksheet object and a new Pivot Table can be added to the collection while using the IPivotTableCollection.Add method.
+
+The following code snippet demonstrates how simple is to use Aspose.Cells for Go via C++ API to [create Pivot Tables from scratch](/cells/go-cpp/create-pivot-table/).
 
 **C++**
 
 {{< highlight csharp >}}
 
- //Load the sample excel file
+//Load the sample excel file
 
 intrusive_ptr<IWorkbook> wb = Factory::CreateIWorkbook();
 
@@ -86,15 +89,15 @@ wb->Save(outputPath);
 
 {{< /highlight >}}
 
-Besides creating new Pivot Tables, Aspose.Cells for C++ APIs also support to manipulate existing Pivot Tables. The API currently supports to change the data at the source range of the Pivot Table and then refresh it. Once the Pivot Table has been manipulated as desired, it is best to use the IPivotTable.RefreshData and IPivotTable.CalculateData methods to refresh the Pivot Table against the updated data source.
+Besides creating new Pivot Tables, Aspose.Cells for Go via C++ APIs also support to manipulate existing Pivot Tables. The API currently supports to change the data at the source range of the Pivot Table and then refresh it. Once the Pivot Table has been manipulated as desired, it is best to use the IPivotTable.RefreshData and IPivotTable.CalculateData methods to refresh the Pivot Table against the updated data source.
 
-The following code snippet uses the Aspose.Cells for C++ API to [manipulate an existing Pivot Table](/cells/cpp/manipulate-pivot-table/).
+The following code snippet uses the Aspose.Cells for Go via C++ API to [manipulate an existing Pivot Table](/cells/go-cpp/manipulate-pivot-table/).
 
 **C++**
 
 {{< highlight csharp >}}
 
- //Load the sample excel file
+//Load the sample excel file
 
 intrusive_ptr wb = Factory::CreateIWorkbook(samplePath);
 
@@ -133,8 +136,10 @@ printf("After refreshing Pivot Table value of cell H8: %s\r\n%", val->charValue(
 wb->Save(outputPath);
 
 {{< /highlight >}}
+
 ### **Support for Conditional Formatting Rules**
-Aspose.Cells for C++ now provides the ability to add conditional formatting rules to the worksheet by exposing the IFormatCondition class. The aforementioned class further provides the following methods to [apply the conditional formatting rules](/cells/cpp/apply-conditional-formatting-in-worksheet/) as per application requirements.
+
+Aspose.Cells for Go via C++ now provides the ability to add conditional formatting rules to the worksheet by exposing the IFormatCondition class. The aforementioned class further provides the following methods to [apply the conditional formatting rules](/cells/go-cpp/apply-conditional-formatting-in-worksheet/) as per application requirements.
 
 - IFormatCondition.GetIAboveAverage
 - IFormatCondition.GetIColorScale
@@ -148,7 +153,7 @@ The following sample code shows how to add a conditional formatting rule of type
 
 {{< highlight csharp >}}
 
- //Create an empty workbook
+//Create an empty workbook
 
 intrusive_ptr wb = Factory::CreateIWorkbook();
 
@@ -191,14 +196,16 @@ ws->GetICells()->GetObjectByIndex(new String("A10"))->PutValue(msgStr);
 wb->Save(outputPath);
 
 {{< /highlight >}}
+
 ### **Support for Hyperlinks**
-Aspose.Cells for C++ now supports [adding hyperlinks to the worksheet cells](/cells/cpp/add-hyperlinks-to-the-cells/). In order to provide this feature, the Aspose.Cells for C++ 16.12.0 has exposed the IHyperlinkCollection class which is accessible via the IWorksheet object whereas a hyperlink can be added to the collection while using the IHyperlinkCollection.Add method as demonstrated below.
+
+Aspose.Cells for Go via C++ now supports [adding hyperlinks to the worksheet cells](/cells/go-cpp/add-hyperlinks-to-the-cells/). In order to provide this feature, the Aspose.Cells for Go via C++ 16.12.0 has exposed the IHyperlinkCollection class which is accessible via the IWorksheet object whereas a hyperlink can be added to the collection while using the IHyperlinkCollection.Add method as demonstrated below.
 
 **C++**
 
 {{< highlight csharp >}}
 
- //Create a new workbook
+//Create a new workbook
 
 intrusive_ptr wb = Factory::CreateIWorkbook();
 
@@ -225,13 +232,15 @@ lnk->SetScreenTip(new String("Link to Aspose Website"));
 wb->Save(dirPath->Append(new String("output.xlsx")), SaveFormat_Xlsx);
 
 {{< /highlight >}}
+
 ### **Support for Document Properties**
+
 Excel application supports 2 types of document properties as listed below.
 
 - System defined (built-in) properties: Built-in properties contain general information about the document like document title, author name, document statistics and so on.
 - User-defined (custom) properties: Custom properties defined by the end user in the form of name value pair.
 
-Aspose.Cells for C++ supports [managing both types of document properties, built-in and custom](/cells/cpp/managing-document-properties/). Aspose.Cells’ IWorkbook class represents an Excel file. In order to access the built-in document properties, use IWorkbook.GetBuiltInDocumentProperties whereas the custom document properties can be accessed while using the IWorkbook.GetCustomDocumentProperties method.
+Aspose.Cells for Go via C++ supports [managing both types of document properties, built-in and custom](/cells/go-cpp/managing-document-properties/). Aspose.Cells’ IWorkbook class represents an Excel file. In order to access the built-in document properties, use IWorkbook.GetBuiltInDocumentProperties whereas the custom document properties can be accessed while using the IWorkbook.GetCustomDocumentProperties method.
 
 The following sample code loads an existing sample spreadsheet and reads the built-in document properties such as Title, Subject and custom property by the name MyCustom1.
 
@@ -239,7 +248,7 @@ The following sample code loads an existing sample spreadsheet and reads the bui
 
 {{< highlight csharp >}}
 
- //Load the sample excel file
+//Load the sample excel file
 
 intrusive_ptr wb = Factory::CreateIWorkbook(samplePath);
 
@@ -286,8 +295,10 @@ wb->GetICustomDocumentProperties()->AddIDocumentProperty(strCustomPropName, strC
 wb->Save(outputPath);
 
 {{< /highlight >}}
+
 ### **Support for ListObjects**
-An Excel table is a matrix of cells containing any number of rows and columns whereas the same table is referred to be as a List Object in Aspose.Cells for C++ APIs. The Aspose::Cells::Tables namespace contains all the necessary classes that deals with the operations related to the List Objects. Most worth mentioning classes are IListObject and IListObjectCollection which allow to [create and format List Objects](/cells/cpp/create-and-format-table/) and so on.
+
+An Excel table is a matrix of cells containing any number of rows and columns whereas the same table is referred to be as a List Object in Aspose.Cells for Go via C++ APIs. The Aspose::Cells::Tables namespace contains all the necessary classes that deals with the operations related to the List Objects. Most worth mentioning classes are IListObject and IListObjectCollection which allow to [create and format List Objects](/cells/go-cpp/create-and-format-table/) and so on.
 
 The following sample code loads the sample spreadsheet file and then creates a List Object (table) in a range A1:H10, then make use of its various methods to show the subtotal.
 
@@ -295,7 +306,7 @@ The following sample code loads the sample spreadsheet file and then creates a L
 
 {{< highlight csharp >}}
 
- //Load the sample excel file
+//Load the sample excel file
 
 intrusive_ptr<IWorkbook> wb = Factory::CreateIWorkbook(samplePath);
 
@@ -336,8 +347,10 @@ lo->GetIListColumns()->GetObjectByIndex(4)->SetTotalsCalculation(TotalsCalculati
 wb->Save(outputPath);
 
 {{< /highlight >}}
+
 ### **Support for Row & Column Grouping**
-Aspose.Cells for C++ API can be used to group rows & columns while using the ICells class which is basically the collection of all cells in a given worksheet. The ICells class offers the GroupRows and GroupColumns methods in order to [group rows and columns](/cells/cpp/group-rows-and-columns-of-worksheet/) respectively.
+
+Aspose.Cells for Go via C++ API can be used to group rows & columns while using the ICells class which is basically the collection of all cells in a given worksheet. The ICells class offers the GroupRows and GroupColumns methods in order to [group rows and columns](/cells/go-cpp/group-rows-and-columns-of-worksheet/) respectively.
 
 The following code snippet demonstrates the simple usage scenario of both aforementioned methods.
 
@@ -345,7 +358,7 @@ The following code snippet demonstrates the simple usage scenario of both aforem
 
 {{< highlight csharp >}}
 
- //Create an empty workbook
+//Create an empty workbook
 
 intrusive_ptr wb = Factory::CreateIWorkbook();
 
@@ -369,11 +382,11 @@ for (int i = 0; i<50; i++)
 
 {
 
-	intrusive_ptr str = new String("Text");
+    intrusive_ptr str = new String("Text");
 
-	grpRows->GetICells()->GetObjectByIndex(i, 0)->PutValue(str);
+    grpRows->GetICells()->GetObjectByIndex(i, 0)->PutValue(str);
 
-	grpCols->GetICells()->GetObjectByIndex(0, i)->PutValue(str);
+    grpCols->GetICells()->GetObjectByIndex(0, i)->PutValue(str);
 
 }
 
@@ -422,16 +435,20 @@ grpCols->GetICells()->GroupColumns(5, 7);
 wb->Save(outputPath);
 
 {{< /highlight >}}
+
 ### **Support for Themes**
-Aspose.Cells for C++ APIs now support to use and manipulate the themes offered by Excel application.
+
+Aspose.Cells for Go via C++ APIs now support to use and manipulate the themes offered by Excel application.
+
 #### **Ability to Apply the Custom Theme Colors**
-The following snippet tries to [create a new theme with custom colors](/cells/cpp/apply-custom-theme-colors-of-the-workbook-using-array-of-colors/) for the workbook.
+
+The following snippet tries to [create a new theme with custom colors](/cells/go-cpp/apply-custom-theme-colors-of-the-workbook-using-array-of-colors/) for the workbook.
 
 **C++**
 
 {{< highlight csharp >}}
 
- //Create a workbook
+//Create a workbook
 
 intrusive_ptr<IWorkbook> wb = Factory::CreateIWorkbook();
 
@@ -496,14 +513,16 @@ wb->CustomTheme(new String("AnyTheme"), clrs);
 wb->Save(outputPath);
 
 {{< /highlight >}}
+
 #### **Support for Manipulation of Theme Colors**
-The following sample code shows how to [read and modify theme colors of the workbook](/cells/cpp/apply-custom-theme-colors-of-the-workbook-using-array-of-colors/). The sample code loads an existing spreadsheet, read its theme colors i.e. Accent1-Accent6, and modifies the colors before saving the spreadsheet.
+
+The following sample code shows how to [read and modify theme colors of the workbook](/cells/go-cpp/apply-custom-theme-colors-of-the-workbook-using-array-of-colors/). The sample code loads an existing spreadsheet, read its theme colors i.e. Accent1-Accent6, and modifies the colors before saving the spreadsheet.
 
 **C++**
 
 {{< highlight csharp >}}
 
- //Load the sample excel file
+//Load the sample excel file
 
 intrusive_ptr<IWorkbook> wb = Factory::CreateIWorkbook(samplePath);
 
@@ -562,14 +581,16 @@ printf("Accent6: %x\r\n", (clr_Accent6->ToArgb())&0xffffff);
 wb->Save(outputPath);
 
 {{< /highlight >}}
+
 #### **Ability to Copy Themes Across Workbooks**
-The following sample code shows how to [copy theme from one workbook to another](/cells/cpp/copy-theme-from-one-workbook-to-another/), which could be useful in applying built-in or custom themes on multiple spreadsheets.
+
+The following sample code shows how to [copy theme from one workbook to another](/cells/go-cpp/copy-theme-from-one-workbook-to-another/), which could be useful in applying built-in or custom themes on multiple spreadsheets.
 
 **C++**
 
 {{< highlight csharp >}}
 
- //Read excel file that has Damask theme applied on it
+//Read excel file that has Damask theme applied on it
 
 intrusive_ptr<IWorkbook> damask = Factory::CreateIWorkbook(damaskPath);
 
@@ -586,54 +607,105 @@ wb->CopyTheme(damask);
 wb->Save(outputPath, SaveFormat_Xlsx);
 
 {{< /highlight >}}
+
 ## **Renamed APIs**
-With the release of Aspose.Cells for C++ 16.12.0, we have renamed a few method in order to keep the interfaces unified. The list of all renamed APIs is as follow.
+
+With the release of Aspose.Cells for Go via C++ 16.12.0, we have renamed a few method in order to keep the interfaces unified. The list of all renamed APIs is as follow.
+
 #### **Renamed ICell::SetStyle method to ICell::SetIStyle**
+
 #### **Renamed ICell::SetCharacters method to ICell::SetIFontSettings**
+
 #### **Renamed ICellsColor::SetThemeColor method to ICellsColor::SetIThemeColor**
+
 #### **Renamed ICells::SetStyle method to ICells::SetIStyle**
+
 #### **Renamed ICellsHelper::GetDPI_i method to ICellsHelper::GetDPI**
+
 #### **Renamed ICellsHelper::SetDPI_i method to ICellsHelper::SetDPI**
+
 #### **Renamed ICellsHelper::GetVersion_i method to ICellsHelper::GetVersion**
+
 #### **Renamed ICellsHelper::IsProtectedByRMS_i method to ICellsHelper::IsProtectedByRMS**
+
 #### **Renamed ICellsHelper::IsProtectedByRMS_i method to ICellsHelper::IsProtectedByRMS**
+
 #### **Renamed ICellsHelper::CellNameToIndex_i method to ICellsHelper::CellNameToIndex**
+
 #### **Renamed ICellsHelper::CellIndexToName_i method to ICellsHelper::CellIndexToName**
+
 #### **Renamed ICellsHelper::ColumnIndexToName_i method to ICellsHelper::ColumnIndexToName**
+
 #### **Renamed ICellsHelper::ColumnNameToIndex_i method to ICellsHelper::ColumnNameToIndex**
+
 #### **Renamed ICellsHelper::RowIndexToName_i method to ICellsHelper::RowIndexToName**
+
 #### **Renamed ICellsHelper::RowNameToIndex_i method to ICellsHelper::RowNameToIndex**
+
 #### **Renamed ICellsHelper::ConvertR1C1FormulaToA1_i method to ICellsHelper::ConvertR1C1FormulaToA1**
+
 #### **Renamed ICellsHelper::ConvertA1FormulaToR1C1_i method to ICellsHelper::ConvertA1FormulaToR1C1**
+
 #### **Renamed ICellsHelper::GetDateTimeFromDouble_i method to ICellsHelper::GetDateTimeFromDouble**
+
 #### **Renamed ICellsHelper::GetDoubleFromDateTime_i method to ICellsHelper::GetDoubleFromDateTime**
+
 #### **Renamed ICellsHelper::DetectLoadFormat_i method to ICellsHelper::DetectLoadFormat**
+
 #### **Renamed ICellsHelper::DetectFileFormat_i method to ICellsHelper::DetectFileFormat**
+
 #### **Renamed ICellsHelper::GetFontDir_i method to ICellsHelper::GetFontDir**
+
 #### **Renamed ICellsHelper::SetFontDir_i method to ICellsHelper::SetFontDir**
+
 #### **Renamed ICellsHelper::GetFontDirs_i method to ICellsHelper::GetFontDirs**
+
 #### **Renamed ICellsHelper::SetFontDirs_i method to ICellsHelper::SetFontDirs**
+
 #### **Renamed ICellsHelper::GetFontFiles_i method to ICellsHelper::GetFontFiles**
+
 #### **Renamed ICellsHelper::SetFontFiles_i method to ICellsHelper::SetFontFiles**
+
 #### **Renamed ICellsHelper::GetStartupPath_i method to ICellsHelper::GetStartupPath**
+
 #### **Renamed ICellsHelper::SetStartupPath_i method to ICellsHelper::SetStartupPath**
+
 #### **Renamed ICellsHelper::GetAltStartPath_i method to ICellsHelper::GetAltStartPath**
+
 #### **Renamed ICellsHelper::SetAltStartPath_i method to ICellsHelper::SetAltStartPath**
+
 #### **Renamed ICellsHelper::GetLibraryPath_i method to ICellsHelper::GetLibraryPath**
+
 #### **Renamed ICellsHelper::SetLibraryPath_i method to ICellsHelper::SetLibraryPath**
+
 #### **Renamed ICellsHelper::GetUsedColors_i method to ICellsHelper::GetUsedColors**
+
 #### **Renamed ICellsHelper::AddAddInFunction_i method to ICellsHelper::AddAddInFunction**
+
 #### **Renamed ICellsHelper::MergeFiles_i method to ICellsHelper::MergeFiles**
+
 #### **Renamed IColumnCollection::GetByIndex_i method to IColumnCollection::GetIColumn**
+
 #### **Renamed IFileFormatUtil::DetectFileFormat_i method to IFileFormatUtil::DetectFileFormat**
+
 #### **Renamed IFileFormatUtil::ExtensionToSaveFormat_i method to IFileFormatUtil::ExtensionToSaveFormat**
+
 #### **Renamed IFileFormatUtil::IsTemplateFormat_i method to IFileFormatUtil::IsTemplateFormat**
+
 #### **Renamed IFileFormatUtil::LoadFormatToExtension_i method to IFileFormatUtil::LoadFormatToExtension**
+
 #### **Renamed IFileFormatUtil::LoadFormatToSaveFormat_i method to IFileFormatUtil::LoadFormatToSaveFormat**
+
 #### **Renamed IFileFormatUtil::SaveFormatToExtension_i method to IFileFormatUtil::SaveFormatToExtension**
+
 #### **Renamed IFileFormatUtil::SaveFormatToLoadFormat_i method to IFileFormatUtil::SaveFormatToLoadFormat**
+
 #### **Renamed IRange::SetStyle method to IRange::SetIStyle**
+
 #### **Renamed IFindOptions::SetRange method to IFindOptions::SetIRange**
+
 #### **Renamed ILoadOptions::SetLoadDataOptions method to ILoadOptions::SetILoadDataOptions**
+
 #### **Renamed IWorkbook::SetSettings method to IWorkbook::SetISettings**
+
 #### **Renamed IWorkbook::SetDefaultStyle method to IWorkbook::SetDefaultIStyle**

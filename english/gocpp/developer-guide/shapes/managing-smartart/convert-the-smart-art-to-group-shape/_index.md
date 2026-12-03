@@ -4,7 +4,7 @@ linktitle: Convert the Smart Art to Group Shape
 type: docs
 weight: 200
 url: /go-cpp/convert-the-smart-art-to-group-shape/
-description: Learn how to convert a Smart Art shape into a Group shape using Aspose.Cells for C++ and access individual parts of the group shape.
+description: Learn how to convert a Smart Art shape into a Group shape using Aspose.Cells for Go via C++ and access individual parts of the group shape.
 ---
 
 ## **Possible Usage Scenarios**

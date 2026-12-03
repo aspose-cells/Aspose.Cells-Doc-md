@@ -4,7 +4,7 @@ linktitle: Disable Pivot Table Ribbons
 type: docs
 weight: 90
 url: /go-cpp/disable-pivot-table-ribbons/
-description: Learn how to disable pivot table ribbons in Excel files using Aspose.Cells for C++.
+description: Learn how to disable pivot table ribbons in Excel files using Aspose.Cells for Go via C++.
 ---
 
 {{% alert color="primary" %}}

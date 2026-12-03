@@ -9,7 +9,7 @@ description: Learn how to implement Cell.FormulaLocal similar to Excel VBA Range
 
 ## **Possible Usage Scenarios**
 
-Microsoft Excel formulas may have different names in different locales, regions, or languages. For example, **SUM** function is called **SUMME** in German. Aspose.Cells cannot work with non‑English function names. In Microsoft Excel VBA, there is **Range.FormulaLocal** property that returns the name of the function in the local language or region. Aspose.Cells also provides [**Cell.FormulaLocal**](https://reference.aspose.com/cells/go-cpp/cell/getformulalocal/) property for this purpose. However, this property will only work when you implement [**GlobalizationSettings.GetLocalFunctionName(string standardName)**](https://reference.aspose.com/cells/cpp/aspose.cells/globalizationsettings/getlocalfunctionname/) method.
+Microsoft Excel formulas may have different names in different locales, regions, or languages. For example, **SUM** function is called **SUMME** in German. Aspose.Cells cannot work with non‑English function names. In Microsoft Excel VBA, there is **Range.FormulaLocal** property that returns the name of the function in the local language or region. Aspose.Cells also provides [**Cell.FormulaLocal**](https://reference.aspose.com/cells/go-cpp/cell/getformulalocal/) property for this purpose. However, this property will only work when you implement [**GlobalizationSettings.GetLocalFunctionName(string standardName)**](https://reference.aspose.com/cells/go-cpp/aspose.cells/globalizationsettings/getlocalfunctionname/) method.
 
 ## **Implement Cell.FormulaLocal similar to Excel VBA Range.FormulaLocal**
 

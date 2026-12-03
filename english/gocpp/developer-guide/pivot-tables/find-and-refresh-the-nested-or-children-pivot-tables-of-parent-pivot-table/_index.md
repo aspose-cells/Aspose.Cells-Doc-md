@@ -4,7 +4,7 @@ linktitle: Find and Refresh Nested or Child Pivot Tables
 type: docs
 weight: 60
 url: /go-cpp/find-and-refresh-the-nested-or-children-pivot-tables-of-parent-pivot-table/
-description: Learn how to find and refresh nested or child pivot tables of a parent pivot table using Aspose.Cells for C++.
+description: Learn how to find and refresh nested or child pivot tables of a parent pivot table using Aspose.Cells for Go via C++.
 ---
 
 ## **Possible Usage Scenarios**
