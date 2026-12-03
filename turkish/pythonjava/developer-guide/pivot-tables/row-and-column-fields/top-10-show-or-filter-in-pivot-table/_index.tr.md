@@ -165,7 +165,7 @@ finally:
 ## **İlgili Makaleler**
 - [Özet Tablolarını Etikete veya Değere Göre Filtreleme](/cells/tr/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekleme](/cells/tr/python-java/pivot-table-add-row-and-column-fields/)
-- [Özet Tablosunda Özet Tablo Alanlarını Gruplama](/cells/tr/python-java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/python-java/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosunu Yenileme](/cells/tr/python-java/refresh-pivot-table/)
 - [Özet Tablosuna Sayfa Alanı Ekleme](/cells/tr/python-java/add-page-field-in-pivot-table/)
 

@@ -98,5 +98,6 @@ wb.Save("outputNumberGroupPivotField.xlsx");
 - [Pivot Tablosuna Stil Uygulama](/cells/tr/net/apply-style-to-pivot-table/)
 - [Pivot Tablosunu Yenileme](/cells/tr/net/refresh-pivot-table/)
 - [Pivot Alanı Öğelerinin Ayrık Gruplanması](/cells/tr/net/discrete-group-pivot-fields/)
+- [Pivot Alanı Öğelerini Genişletme ve Daraltma](/cells/tr/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

@@ -189,7 +189,7 @@ for (let i = 0; i < pivotTable.getConditionalFormats().getCount(); i++) {
 ## **Artículos relacionados**
 - [Aplicar estilo a tabla dinámica](/cells/es/nodejs-cpp/apply-style-to-pivot-table/)
 - [Formatear parte de una tabla dinámica](/cells/es/nodejs-cpp/format-part-of-pivot-table/)
-- [Top 10 Mostrar u Ocultar en tabla dinámica](/cells/es/nodejs-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/nodejs-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

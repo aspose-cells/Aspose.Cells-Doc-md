@@ -1,5 +1,5 @@
 ---
-title: Diskret gruppering av pivottabellfält
+title: Diskret gruppering av objekt i pivotfält
 description: Lär dig hur du grupperar pivottabellfältobjekt i anpassade namngivna grupper såsom frukt och grönsaker med hjälp av DiscreteGroupItem och PivotFieldGroupOptions.DiscreteGroupItems i Aspose.Cells for Node.js via C++.
 linktitle: Diskret gruppering
 keywords: Aspose.Cells, pivottabell, diskret gruppering, DiscreteGroupItem, PivotFieldGroupOptions, gruppera pivottabellsobjekt, anpassade grupper, PivotField.Group, Node.js, Excel-pivottabell
@@ -130,10 +130,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **Related Articles**
-- [Gruppera pivottabellfält i pivottabellen](/cells/sv/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Gruppera pivotfält i pivottabellen](/cells/sv/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Lägg till rad‑ och kolumnfält i pivottabell](/cells/sv/nodejs-cpp/pivot-table-add-row-and-column-fields/)
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Använd stil på pivottabell](/cells/sv/nodejs-cpp/apply-style-to-pivot-table/)
 - [Uppdatera pivottabell](/cells/sv/nodejs-cpp/refresh-pivot-table/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

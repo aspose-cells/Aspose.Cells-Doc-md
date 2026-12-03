@@ -28,7 +28,6 @@ Rangieren Sie die Elemente des Zeilenfelds anhand eines gewöhnlichen Wertfelds 
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Nach dem Feld selbst rangieren**
@@ -102,7 +100,7 @@ console.log("Item count: " + settings.getAutoShowCount());
 console.log("Ranking data field index: " + settings.getRankBy());
 ```
 
-Die vier Eigenschaften entsprechen den klassischen AutoShow-Attributen, die in das XML der PivotTable geschrieben werden (`autoShow`, `topAutoShow`, `itemPageCount`, `rankBy`). Die zurückgelesenen Werte entsprechen daher den Werten, die jede Excel-Version berücksichtigt.
+Die vier Eigenschaften entsprechen den klassischen AutoShow-Attributen, die in das XML der PivotTable geschrieben werden (`autoShow`, `topAutoShow`, `itemPageCount`, `rankBy`). Die zurückgelesenen Werte entsprechen daher den Werten, die von jeder Excel-Version berücksichtigt werden.
 
 ## **Hinweis**
 
@@ -120,7 +118,6 @@ Moderne Excel-Versionen stellen Top 10 im Feldmenü als Wertfilter bereit (Wertf
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}
@@ -158,7 +154,7 @@ workbook.save("output-top10-filter.xlsx");```
 ## **Verwandte Artikel**
 - [PivotTables nach Bezeichner oder Wert filtern](/cells/de/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Zeilen- und Spaltenfelder zur PivotTable hinzufügen](/cells/de/nodejs-cpp/pivot-table-add-row-and-column-fields/)
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/nodejs-cpp/refresh-pivot-table/)
 - [Seitenfeld zur PivotTable hinzufügen](/cells/de/nodejs-cpp/add-page-field-in-pivot-table/)
 

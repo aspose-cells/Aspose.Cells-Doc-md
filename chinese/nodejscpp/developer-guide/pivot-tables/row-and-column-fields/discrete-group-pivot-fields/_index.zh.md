@@ -1,8 +1,8 @@
 ---
-title: 数据透视表字段项的离散分组
+title: 数据透视字段项的离散分组
 linktitle: 离散分组
-description: 了解如何使用 Aspose.Cells for Node.js via C++ 中的 DiscreteGroupItem 和 PivotFieldGroupOptions.DiscreteGroupItems 将数据透视表字段项分组到自定义命名组（例如水果和蔬菜）。
-keywords: Aspose.Cells, 数据透视表, 离散分组, DiscreteGroupItem, PivotFieldGroupOptions, 分组数据透视表项, 自定义分组, PivotField.Group, Node.js, Excel 数据透视表
+description: 了解如何使用 Aspose.Cells for Node.js via C++ 中的 DiscreteGroupItem 和 PivotFieldGroupOptions.DiscreteGroupItems 将数据透视字段项分组到自定义命名组（例如水果和蔬菜）。
+keywords: Aspose.Cells, 数据透视表, 离散分组, DiscreteGroupItem, PivotFieldGroupOptions, 分组数据透视字段项, 自定义分组, PivotField.Group, Node.js, Excel 数据透视表
 type: docs
 weight: 90
 url: /zh/nodejs-cpp/discrete-group-pivot-fields/
@@ -15,7 +15,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 - `DiscreteGroupItem` 是一个组名以及属于该组的项。可以通过两种方式标识这些项：按名称（`new DiscreteGroupItem("fruit", new string[] { "grape", "cherry" })`）或按在源数据中的零基位置（`new DiscreteGroupItem("fruit", new int[] { 0, 3 })`）。两种形式产生相同的结果。
 - 离散分组通过将选项传递给 `pivotField.group(pivotFieldGroupOptions)`，应用于数据透视表行区或列区的字段。
 
-## **按项名称分组数据透视表字段项**
+## **按项名称分组数据透视字段项**
 以下示例构建一个小的销售列表（产品、日期和金额），并基于该列表创建数据透视表，其中 `product` 位于行区，`date` 位于列区，`amount` 位于数据区，然后通过项名称定义两个自定义组：水果（grape、cherry）和蔬菜（carrot、potato）。结果显示两级行布局，外层为组名，内部嵌套原始项，从而可以按自定义组和单个项读取趋势。
 
 ```javascript
@@ -68,7 +68,7 @@ wb.save("outputDiscreteGroupPivotField.xlsx");
 
 在调用 `calculateData()` 后，数据透视表的行区显示水果（grape 50、cherry 80）和蔬菜（carrot 60、potato 70），总计为 260，列标签保留四个日期（2/5/2021、3/8/2022、4/10/2023、5/16/2024）。
 
-## **按项索引分组数据透视表字段项**
+## **按项索引分组数据透视字段项**
 当项名称较长或已本地化时，`DiscreteGroupItem` 的第二个构造函数通过索引来标识项。索引是项在源数据中出现顺序的零基位置，而非字母顺序。在上面的示例数据中，grape 为项 0，carrot 为项 1，potato 为项 2，cherry 为项 3，因此水果为 `{ 0, 3 }`，蔬菜为 `{ 1, 2 }`。结果与基于名称的示例相同。
 
 ```javascript
@@ -135,5 +135,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [按标签或数值过滤数据透视表](/cells/zh/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [为数据透视表应用样式](/cells/zh/nodejs-cpp/apply-style-to-pivot-table/)
 - [刷新数据透视表](/cells/zh/nodejs-cpp/refresh-pivot-table/)
+- [展开和折叠数据透视字段项](/cells/zh/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

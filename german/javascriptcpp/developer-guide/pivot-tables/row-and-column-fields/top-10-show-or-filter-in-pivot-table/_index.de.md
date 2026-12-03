@@ -58,28 +58,27 @@ Ordnen Sie die Elemente des Zeilenfelds anhand eines gewöhnlichen Wertfelds wie
             cells.get("C1").value = "Sales";
             const sports = ["Golf", "Tennis", "Rugby", "Cricket", "Boxing"];
             let row = 2;
-            sports.forEach(sport => {
+            for (const sport of sports) {
                 for (let quarter = 1; quarter <= 3; quarter++) {
                     cells.get(row, 0).value = sport;
                     cells.get(row, 1).value = "Qtr" + quarter;
                     cells.get(row, 2).value = 1000 + 777 * row;
                     row++;
                 }
-            });
+            }
             const pivotTable = worksheet.pivotTables.add("=A1:C16", 2, 5);
             pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Sport");
             pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Sales");
             pivotTable.calculateData();
             const sportField = pivotTable.rowFields.get(0);
-            // Keep the top 3 items ranked by "Sum of Sales" (data field index 0)
-            sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true, 3);
-            pivotTable.pivotCache.refresh();
+            // Show the top 2 items ranked by "Sum of Sales" (data field index 0)
+            sportField.top10AutoShow(true, true, 2, 0);
             pivotTable.calculateData();
             const outputData = workbook.save(SaveFormat.Xlsx);
             const blob = new Blob([outputData]);
             const downloadLink = document.getElementById('downloadLink');
             downloadLink.href = URL.createObjectURL(blob);
-            downloadLink.download = "output-top10-filter.xlsx";
+            downloadLink.download = "output-top10-by-value-field.xlsx";
             downloadLink.style.display = "block";
             document.getElementById('result').innerHTML = '<p style="color: green;">Done! Click the download link to get the result file.</p>';
         });
@@ -89,64 +88,6 @@ Ordnen Sie die Elemente des Zeilenfelds anhand eines gewöhnlichen Wertfelds wie
 
 ### **Nach dem Feld selbst ordnen**
 Ein Feld kann ebenfalls nach seinen eigenen Werten geordnet werden – übergeben Sie dazu `-1` an `autoShowField`. Für diese Variante ist kein zusätzliches Datenfeld erforderlich; das Feld muss lediglich im Zeilen- oder Spaltenbereich liegen. Das folgende Beispiel zeigt die 3 Sportarten mit dem niedrigsten Rang in der Sortierung nach dem Feld selbst. Beim Speichern dieser Einstellung wird das Attribut `rankBy` aus dem XML der PivotTable weggelassen, da -1 der Standardwert des Formats ist. `autoShowField` liest -1 zurück.
-
-```javascript
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Aspose.Cells Example</title>
-    </head>
-    <body>
-        <h1>Aspose.Cells PivotTable Example</h1>
-        <input type="file" id="fileInput" accept=".xls,.xlsx,.csv" />
-        <button id="runExample">Run Example</button>
-        <a id="downloadLink" style="display: none;">Download Result</a>
-        <div id="result"></div>
-    </body>
-    <script src="aspose.cells.js.min.js"></script>
-    <script type="text/javascript">
-        const { Workbook, SaveFormat } = AsposeCells;
-        AsposeCells.onReady({
-            license: "/lic/aspose.cells.enc",
-            fontPath: "/fonts/",
-            fontList: ["arial.ttf", "NotoSansSC-Regular.ttf"]
-        }).then(() => {
-            console.log("Aspose.Cells initialized");
-        });
-        document.getElementById('runExample').addEventListener('click', async () => {
-            const fileInput = document.getElementById('fileInput');
-            const result = document.getElementById('result');
-            const file = fileInput.files[0];
-            if (!file) {
-                result.innerHTML = '<p style="color: red;">Please select an Excel file.</p>';
-                return;
-            }
-            try {
-                const workbook = new Workbook(new Uint8Array(await file.arrayBuffer()));
-                const worksheet = workbook.worksheets.get(0);
-                const pivotTable = worksheet.pivotTables.get(0);
-                const sportField = pivotTable.rowFields.get(0);
-                const settings = sportField.top10AutoShowSettings;
-                const autoShowEnabled = settings.isAutoShow;
-                const direction = settings.isTop ? "Top" : "Bottom";
-                const itemCount = settings.autoShowCount;
-                const rankingDataFieldIndex = settings.rankBy;
-                result.innerHTML =
-                    '<p>AutoShow enabled: ' + autoShowEnabled + '</p>' +
-                    '<p>Direction: ' + direction + '</p>' +
-                    '<p>Item count: ' + itemCount + '</p>' +
-                    '<p>Ranking data field index: ' + rankingDataFieldIndex + '</p>';
-            } catch (error) {
-                result.innerHTML = '<p style="color: red;">An error occurred: ' + error.message + '</p>';
-                console.error(error);
-            }
-        });
-    </script>
-</html>
-```
-
-## **Aktuelle AutoShow-Optionen auslesen**
-Die `PivotField`-Eigenschaften `isAutoShow`, `isAscendShow`, `autoShowCount` und `autoShowField` geben die aktuell am Feld gespeicherten AutoShow-Optionen wieder. Verwenden Sie sie, um zu prüfen, wie die Elemente in einer vorhandenen Arbeitsmappe oder einer soeben konfigurierten PivotTable dargestellt werden – auch bei Arbeitsmappen, die aus einer Datei geladen wurden.
 
 ```javascript
 <!DOCTYPE html>
@@ -209,7 +150,65 @@ Die `PivotField`-Eigenschaften `isAutoShow`, `isAscendShow`, `autoShowCount` und
 </html>
 ```
 
-Die vier Eigenschaften bilden die klassischen AutoShow-Attributen ab, die in das XML der PivotTable geschrieben werden (`autoShow`, `topAutoShow`, `itemPageCount`, `rankBy`). Die zurückgelesenen Werte entsprechen daher den Werten, die jede Excel-Version berücksichtigt.
+## **Aktuelle AutoShow-Optionen auslesen**
+Die `PivotField`-Eigenschaften `isAutoShow`, `isAscendShow`, `autoShowCount` und `autoShowField` geben die aktuell am Feld gespeicherten AutoShow-Optionen wieder. Verwenden Sie sie, um zu prüfen, wie die Elemente in einer vorhandenen Arbeitsmappe oder einer soeben konfigurierten PivotTable dargestellt werden – auch bei Arbeitsmappen, die aus einer Datei geladen wurden.
+
+```javascript
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Aspose.Cells Example</title>
+    </head>
+    <body>
+        <h1>Aspose.Cells PivotTable Example</h1>
+        <input type="file" id="fileInput" accept=".xls,.xlsx,.csv" />
+        <button id="runExample">Run Example</button>
+        <a id="downloadLink" style="display: none;">Download Result</a>
+        <div id="result"></div>
+    </body>
+    <script src="aspose.cells.js.min.js"></script>
+    <script type="text/javascript">
+        const { Workbook, SaveFormat } = AsposeCells;
+        AsposeCells.onReady({
+            license: "/lic/aspose.cells.enc",
+            fontPath: "/fonts/",
+            fontList: ["arial.ttf", "NotoSansSC-Regular.ttf"]
+        }).then(() => {
+            console.log("Aspose.Cells initialized");
+        });
+        document.getElementById('runExample').addEventListener('click', async () => {
+            const fileInput = document.getElementById('fileInput');
+            const result = document.getElementById('result');
+            const file = fileInput.files[0];
+            if (!file) {
+                result.innerHTML = '<p style="color: red;">Please select an Excel file.</p>';
+                return;
+            }
+            try {
+                const workbook = new Workbook(new Uint8Array(await file.arrayBuffer()));
+                const worksheet = workbook.worksheets.get(0);
+                const pivotTable = worksheet.pivotTables.get(0);
+                const sportField = pivotTable.rowFields.get(0);
+                const settings = sportField.top10AutoShowSettings;
+                const autoShowEnabled = settings.isAutoShow;
+                const direction = settings.isTop ? "Top" : "Bottom";
+                const itemCount = settings.autoShowCount;
+                const rankingDataFieldIndex = settings.rankBy;
+                result.innerHTML =
+                    '<p>AutoShow enabled: ' + autoShowEnabled + '</p>' +
+                    '<p>Direction: ' + direction + '</p>' +
+                    '<p>Item count: ' + itemCount + '</p>' +
+                    '<p>Ranking data field index: ' + rankingDataFieldIndex + '</p>';
+            } catch (error) {
+                result.innerHTML = '<p style="color: red;">An error occurred: ' + error.message + '</p>';
+                console.error(error);
+            }
+        });
+    </script>
+</html>
+```
+
+Die vier Eigenschaften bilden die klassischen AutoShow-Attributen ab, die in das XML der PivotTable geschrieben werden (`autoShow`, `topAutoShow`, `itemPageCount`, `rankBy`). Die zurückgelesenen Werte entsprechen daher den Werten, die von jeder Excel-Version berücksichtigt werden.
 
 ## **Hinweis**
 
@@ -257,27 +256,28 @@ Bei modernen Excel-Versionen ist Top 10 im Feldmenü unter „Wertfilter“ > �
             cells.get("C1").value = "Sales";
             const sports = ["Golf", "Tennis", "Rugby", "Cricket", "Boxing"];
             let row = 2;
-            for (const sport of sports) {
+            sports.forEach(sport => {
                 for (let quarter = 1; quarter <= 3; quarter++) {
                     cells.get(row, 0).value = sport;
                     cells.get(row, 1).value = "Qtr" + quarter;
                     cells.get(row, 2).value = 1000 + 777 * row;
                     row++;
                 }
-            }
+            });
             const pivotTable = worksheet.pivotTables.add("=A1:C16", 2, 5);
             pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Sport");
             pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Sales");
             pivotTable.calculateData();
             const sportField = pivotTable.rowFields.get(0);
-            // Show the top 2 items ranked by "Sum of Sales" (data field index 0)
-            sportField.top10AutoShow(true, true, 2, 0);
+            // Keep the top 3 items ranked by "Sum of Sales" (data field index 0)
+            sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true, 3);
+            pivotTable.pivotCache.refresh();
             pivotTable.calculateData();
             const outputData = workbook.save(SaveFormat.Xlsx);
             const blob = new Blob([outputData]);
             const downloadLink = document.getElementById('downloadLink');
             downloadLink.href = URL.createObjectURL(blob);
-            downloadLink.download = "output-top10-by-value-field.xlsx";
+            downloadLink.download = "output-top10-filter.xlsx";
             downloadLink.style.display = "block";
             document.getElementById('result').innerHTML = '<p style="color: green;">Done! Click the download link to get the result file.</p>';
         });
@@ -290,6 +290,6 @@ Die AutoShow-Eigenschaften und `filterTop10` sind zwei getrennte Mechanismen. Au
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [PivotTable-Felder in der PivotTable gruppieren](/cells/de/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

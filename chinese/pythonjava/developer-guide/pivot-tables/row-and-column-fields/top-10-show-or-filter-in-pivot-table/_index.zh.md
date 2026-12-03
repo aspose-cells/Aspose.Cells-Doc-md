@@ -1,6 +1,6 @@
 ---
-title: 数据透视表中的前10显示或过滤
-linktitle: 数据透视表中的前10显示或过滤
+title: 在数据透视表中显示或筛选前 10 项
+linktitle: 在数据透视表中显示或筛选前 10 项
 description: 了解如何在 Aspose.Cells for Python via Java 中仅显示数据透视表字段的最高或最低排名项，本文介绍了 Excel 97-2003 的 top10AutoShow 方法、使用 Top10AutoShowSettings 读取选项，以及 Excel 2007-365 通过 filterTop10 实现的前10过滤
 keywords: Aspose.Cells for Python via Java, 数据透视表, 前10, 自动显示, top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, filterTop10, PivotFilterType, PivotField, Python
 type: docs

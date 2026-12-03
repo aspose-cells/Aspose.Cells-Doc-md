@@ -133,5 +133,6 @@ int main() {
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Tillämpa format på pivottabellen](/cells/sv/cpp/apply-style-to-pivot-table/)
 - [Uppdatera pivottabellen](/cells/sv/cpp/refresh-pivot-table/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

@@ -239,7 +239,7 @@ int main()
 ## **Связанные статьи**
 - [Применение стиля к сводной таблице](/cells/ru/cpp/apply-style-to-pivot-table/)
 - [Форматирование части сводной таблицы](/cells/ru/cpp/format-part-of-pivot-table/)
-- [Топ‑10 отображения или фильтрации в сводной таблице](/cells/ru/cpp/top-10-show-or-filter-in-pivot-table/)
+- [Отображение или фильтрация топ-10 в сводной таблице](/cells/ru/cpp/top-10-show-or-filter-in-pivot-table/)
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="cpp" >}}

@@ -110,10 +110,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブル内でピボットフィールドをグループ化する](/cells/ja/java/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/java/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルに行フィールドと列フィールドを追加する](/cells/ja/java/pivot-table-add-row-and-column-fields/)
 - [ラベルまたは値に基づいてピボットテーブルをフィルタリングする](/cells/ja/java/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルにスタイルを適用する](/cells/ja/java/apply-style-to-pivot-table/)
 - [ピボットテーブルを更新する](/cells/ja/java/refresh-pivot-table/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="java" >}}

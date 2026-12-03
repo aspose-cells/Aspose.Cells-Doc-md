@@ -1,7 +1,7 @@
 ---
 title: Visualizzazione o filtro dei primi 10 in una tabella pivot
 linktitle: Visualizzazione o filtro dei primi 10 in una tabella pivot
-description: Scopri come visualizzare in Aspose.Cells for .Net soltanto gli elementi classificati tra i primi o gli ultimi di un campo pivot. Questo articolo illustra il metodo Top10AutoShow di Excel 97-2003, la lettura delle opzioni tramite Top10AutoShowSettings e il filtro dei primi 10 di Excel 2007-365 tramite FilterTop10.
+description: Scopri come visualizzare in Aspose.Cells for .NET soltanto gli elementi classificati tra i primi o gli ultimi di un campo pivot. Questo articolo illustra il metodo Top10AutoShow di Excel 97-2003, la lettura delle opzioni tramite Top10AutoShowSettings e il filtro dei primi 10 di Excel 2007-365 tramite FilterTop10.
 keywords: Aspose.Cells, .NET, tabella pivot, primi 10, visualizzazione automatica, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, C#
 type: docs
 weight: 20
@@ -13,7 +13,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ## **Possibili scenari di utilizzo**
 Una tabella pivot che elenca tutti gli elementi di un campo di riga può essere difficile da leggere quando il campo contiene decine di elementi. Un report dei primi 10 conserva soltanto gli elementi che occupano le posizioni più alte o più basse della classifica, ossia esattamente ciò di cui hanno bisogno i report di classifica: "i 5 prodotti con il fatturato più alto" o "le 3 regioni con il minor numero di vendite". Aspose.Cells supporta due meccanismi a questo scopo, corrispondenti a due generazioni di Microsoft Excel.
 - **AutoShow di Excel 97-2003** — il metodo `PivotField.Top10AutoShow()`. Questa è l'impostazione classica "Mostra i primi/ultimi N elementi", memorizzata direttamente sul campo pivot. Funziona in tutte le versioni di Excel, sia precedenti sia recenti, perché fa parte del formato originale della tabella pivot.
-- **Filtro dei primi 10 di Excel 2007-365** — il metodo `PivotField.FilterTop10()`. Questo è il moderno filtro Top 10 disponibile nella sezione Filtri valori del menu del campo. Viene memorizzato come oggetto `PivotFilter` associato al campo e supporta la selezione in base al numero di elementi o alla percentuale.
+- **Filtro dei primi 10 di Excel 2007-365** — il metodo `PivotField.FilterTop10()`. Questo è il moderno filtro Top 10 disponibile nella sezione Filtri valori del menu del campo. Viene memorizzato come oggetto `PivotFilter` associato al campo e supporta la classificazione in base al numero di elementi o alla percentuale.
 
 ## **Visualizzazione dei primi 10 in Excel 97-2003 (Top10AutoShow)**
 L'AutoShow classico viene configurato con una singola chiamata a `PivotField.Top10AutoShow(bool isAutoShow, bool isTop, int count, int rankBy)`:

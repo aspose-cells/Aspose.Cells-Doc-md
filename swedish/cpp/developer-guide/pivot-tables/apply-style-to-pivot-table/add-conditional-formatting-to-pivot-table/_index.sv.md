@@ -239,7 +239,7 @@ int main()
 ## **Relaterade artiklar**
 - [Applicera stil på pivottabell](/cells/sv/cpp/apply-style-to-pivot-table/)
 - [Formatera del av en pivottabell](/cells/sv/cpp/format-part-of-pivot-table/)
-- [Top 10 Visa eller filtrera i pivottabell](/cells/sv/cpp/top-10-show-or-filter-in-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/cpp/top-10-show-or-filter-in-pivot-table/)
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="cpp" >}}

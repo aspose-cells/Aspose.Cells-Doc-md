@@ -28,7 +28,6 @@ Ordnen Sie die Elemente des Zeilenfelds nach einem gewöhnlichen Wertfeld wie `S
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Nach dem Feld selbst ordnen**
@@ -120,7 +118,6 @@ Moderne Excel-Versionen bieten Top 10 als Wertfilter im Feldmenü (Wertfilter, T
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.COUNT, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}
@@ -158,7 +154,7 @@ workbook.save("output-top10-filter.xlsx");```
 ## **Verwandte Artikel**
 - [PivotTables nach Bezeichnung oder Wert filtern](/cells/de/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 - [Zeilen- und Spaltenfelder zur PivotTable hinzufügen](/cells/de/nodejs-java/pivot-table-add-row-and-column-fields/)
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/nodejs-java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/nodejs-java/group-pivot-fields-in-the-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/nodejs-java/refresh-pivot-table/)
 - [Seitenfeld zur PivotTable hinzufügen](/cells/de/nodejs-java/add-page-field-in-pivot-table/)
 

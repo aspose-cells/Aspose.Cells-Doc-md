@@ -110,10 +110,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **مقالات ذات صلة**
-- [تجميع حقول الجدول المحوري](/cells/ar/java/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/java/group-pivot-fields-in-the-pivot-table/)
 - [إضافة حقول الصفوف والأعمدة في الجدول المحوري](/cells/ar/java/pivot-table-add-row-and-column-fields/)
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/java/filter-by-label-or-value-of-pivot-table/)
 - [تطبيق نمط على الجدول المحوري](/cells/ar/java/apply-style-to-pivot-table/)
 - [تحديث الجدول المحوري](/cells/ar/java/refresh-pivot-table/)
+- [توسيع عناصر حقول الجدول المحوري وطيها](/cells/ar/java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="java" >}}

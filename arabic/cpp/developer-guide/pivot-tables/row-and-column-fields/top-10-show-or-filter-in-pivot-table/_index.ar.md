@@ -288,7 +288,7 @@ int main() {
 ## **مقالات ذات صلة**
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/cpp/filter-by-label-or-value-of-pivot-table/)
 - [إضافة حقول الصفوف والأعمدة إلى الجدول المحوري](/cells/ar/cpp/pivot-table-add-row-and-column-fields/)
-- [تجميع حقول الجدول المحوري في الجدول المحوري](/cells/ar/cpp/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/cpp/group-pivot-fields-in-the-pivot-table/)
 - [تحديث الجدول المحوري](/cells/ar/cpp/refresh-pivot-table/)
 - [إضافة حقل صفحة إلى الجدول المحوري](/cells/ar/cpp/add-page-field-in-pivot-table/)
 

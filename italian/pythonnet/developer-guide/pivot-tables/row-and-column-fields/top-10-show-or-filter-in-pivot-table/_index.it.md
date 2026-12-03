@@ -111,7 +111,7 @@ Le versioni moderne di Excel offrono Primi 10 come filtro sui valori nel menu de
 - `value_field_index` — l'indice in base zero del campo dati i cui valori aggregati determinano la classifica degli elementi.
 - `type` — il significato di `item_count`. `PivotFilterType.COUNT` mantiene un numero fisso di elementi (opzione Elementi della finestra di dialogo). `PivotFilterType.PERCENT` mantiene una percentuale degli elementi; pertanto `item_count` corrisponde direttamente alla percentuale: 30 mantiene il 30% degli elementi con i valori più alti. `PivotFilterType.SUM` classifica in base alla copertura cumulativa del valore.
 - `is_top` — `True` per selezionare i valori più alti (Primi), `False` per selezionare quelli più bassi (Ultimi).
-- `item_count` — il valore N nella selezione dei primi N; l'unità dipende da `type`.
+- `item_count` — il valore N in «Primi N»; l'unità dipende da `type`.
 
 ```python
 import aspose.cells as ac

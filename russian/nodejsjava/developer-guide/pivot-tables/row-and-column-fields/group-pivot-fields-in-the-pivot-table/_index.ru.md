@@ -1,6 +1,6 @@
 ---
-title: Группировка полей в сводной таблице
-linktitle: Группировка полей в сводной таблице
+title: Группировка полей сводной таблицы
+linktitle: Группировка полей сводной таблицы
 description: Узнайте, как группировать поля строк и столбцов сводной таблицы в периоды дат, такие как месяцы и кварталы, и числовые диапазоны с помощью PivotField.group и PivotFieldGroupOptions в Aspose.Cells for Node.js via Java.
 keywords: Aspose.Cells, сводная таблица, группировка полей сводной таблицы, PivotField.group, PivotFieldGroupOptions, группировка по датам, группировка по числам, месяцы, кварталы, числовые диапазоны, Node.js
 type: docs

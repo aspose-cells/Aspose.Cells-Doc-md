@@ -1,5 +1,5 @@
 ---
-title: Diskrete Gruppierung von Pivot-Feld-Elementen
+title: Diskrete Gruppierung von Pivot-Feldelementen
 linktitle: Diskrete Gruppierung
 description: Erfahren Sie, wie Sie Pivot-Feld-Elemente in benutzerdefinierte benannte Gruppen wie Obst und Gemüse mithilfe von DiscreteGroupItem und PivotFieldGroupOptions.DiscreteGroupItems in Aspose.Cells for Node.js via C++ gruppieren.
 keywords: Aspose.Cells, PivotTable, diskrete Gruppierung, DiscreteGroupItem, PivotFieldGroupOptions, Pivot-Elemente gruppieren, benutzerdefinierte Gruppen, PivotField.Group, Node.js, Excel-PivotTable
@@ -130,10 +130,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen‑ und Spaltenfelder zur PivotTable hinzufügen](/cells/de/nodejs-cpp/pivot-table-add-row-and-column-fields/)
 - [PivotTable nach Etikett oder Wert filtern](/cells/de/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Stil auf PivotTable anwenden](/cells/de/nodejs-cpp/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/nodejs-cpp/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

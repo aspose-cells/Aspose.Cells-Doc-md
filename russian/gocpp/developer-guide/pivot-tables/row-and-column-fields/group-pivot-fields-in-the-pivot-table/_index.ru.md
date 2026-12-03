@@ -115,7 +115,7 @@ func main() {
 {{% /alert %}}
 
 ## **Связанные статьи**
-- [Отображение 10 лучших значений или фильтрация в сводной таблице](/cells/ru/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Отображение или фильтрация топ-10 в сводной таблице](/cells/ru/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [«Отображать значения как» в сводной таблице](/cells/ru/go-cpp/show-values-as-in-pivot-table/)
 - [Форматирование части сводной таблицы](/cells/ru/go-cpp/format-part-of-pivot-table/)
 - [Добавление условного форматирования к сводной таблице](/cells/ru/go-cpp/add-conditional-formatting-to-pivot-table/)

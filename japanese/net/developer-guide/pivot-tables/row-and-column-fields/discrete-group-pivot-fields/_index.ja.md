@@ -113,10 +113,11 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブル内でピボットフィールドをグループ化する](/cells/ja/net/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/net/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルに行と列のフィールドを追加する](/cells/ja/net/pivot-table-add-row-and-column-fields/)
 - [ラベルまたは値によるピボットテーブルのフィルター処理](/cells/ja/net/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルにスタイルを適用する](/cells/ja/net/apply-style-to-pivot-table/)
 - [ピボットテーブルを更新する](/cells/ja/net/refresh-pivot-table/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

@@ -149,5 +149,6 @@ jpype.shutdownJVM()
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Aplicar estilo a la tabla dinámica](/cells/es/python-java/apply-style-to-pivot-table/)
 - [Actualizar la tabla dinámica](/cells/es/python-java/refresh-pivot-table/)
+- [Expandir y contraer elementos de campos de tabla dinámica](/cells/es/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

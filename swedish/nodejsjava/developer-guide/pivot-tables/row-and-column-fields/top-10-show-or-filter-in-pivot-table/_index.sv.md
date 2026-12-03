@@ -24,11 +24,10 @@ Den klassiska AutoShow-funktionen konfigureras med ett enda anrop till `PivotFie
 Rankningen kan baseras på ett värdefält eller på fältet självt. Det finns två möjliga varianter, som visas nedan.
 
 ### **Rankning efter ett värdefält**
-Rangordna radfältets objekt efter ett vanligt värdefält, till exempel Sum of Sales. Följande exempel bygger en pivottabell med ett radfält (`Sport`) och ett datafält (`Sales`) och visar sedan de två sporten med högst försäljning. `rankBy` är 0 eftersom "Sum of Sales" är datafältet på index 0.
+Rangordna radfältets objekt efter ett vanligt värdefält, till exempel Sum of Sales. Följande exempel bygger en pivottabell med ett radfält (`Sport`) och ett datafält (`Sales`) och visar sedan de två sporterna med högst försäljning. `rankBy` är 0 eftersom "Sum of Sales" är datafältet på index 0.
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,11 +52,10 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Rankning efter fältet självt**
-Ett fält kan också rangordna sina egna objekt – ange -1 som `rankBy`. Inget extra datafält behövs för denna variant; fältet behöver endast ligga i rad- eller kolumnområdet. Följande exempel visar de tre sporten med lägst rang. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är standardvärdet för formatet, och `getTop10AutoShowSettings().getRankBy()` läser tillbaka värdet -1.
+Ett fält kan också rangordnas efter sig självt – ange -1 som `rankBy`. Inget extra datafält behövs för denna variant; fältet behöver endast ligga i rad- eller kolumnområdet. Följande exempel visar de tre sporterna med lägst rang. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är standardvärdet för formatet, och `getTop10AutoShowSettings().getRankBy()` läser tillbaka värdet -1.
 
 ```javascript
 const AsposeCells = require("aspose.cells");
@@ -114,13 +112,12 @@ Gettermetoderna `isAutoShow()`, `isTop()`, `getAutoShowCount()` och `getRankBy()
 ## **Excel 2007-365: Top 10-filter (FilterTop10)**
 I moderna Excel-versioner finns topp 10 som ett värdefilter i fältmenyn (Värdefiltrar, Topp 10...). Aspose.Cells modellerar det med metoden `PivotField.filterTop10(int valueFieldIndex, PivotFilterType type, boolean isTop, int itemCount)`, som returnerar det skapade `PivotFilter`-objektet:
 - `valueFieldIndex` – det nollbaserade indexet till det datafält vars aggregerade värden används för att rangordna objekten.
-- `type` – vad `itemCount` betyder. `PivotFilterType.COUNT` behåller ett fast antal objekt (dialogens alternativ Objekt). `PivotFilterType.PERCENT` behåller en procentandel av objekten, så `itemCount` själva är procenttalet – 30 behåller de översta 30 procenten. `PivotFilterType.SUM` rangordnar posterna efter den kumulativa värdeandelen.
+- `type` – vad `itemCount` betyder. `PivotFilterType.COUNT` behåller ett fast antal objekt (dialogens alternativ Objekt). `PivotFilterType.PERCENT` behåller en procentandel av objekten, så `itemCount` själva är procenttalet – 30 behåller de översta 30 procenten. `PivotFilterType.SUM` rangordnar objekten efter den kumulativa värdeandelen.
 - `isTop` – `true` väljer topp, `false` väljer botten.
 - `itemCount` – N i topp N; enheten beror på `type`.
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.COUNT, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}

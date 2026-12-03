@@ -110,10 +110,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **İlgili Makaleler**
-- [Özet Tablosunda Özet Alanlarını Gruplama](/cells/tr/java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/java/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekleme](/cells/tr/java/pivot-table-add-row-and-column-fields/)
 - [Özet Tablolarını Etikete veya Değere Göre Filtreleme](/cells/tr/java/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Stil Uygulama](/cells/tr/java/apply-style-to-pivot-table/)
 - [Özet Tablosunu Yenileme](/cells/tr/java/refresh-pivot-table/)
+- [Pivot Alanı Öğelerini Genişletme ve Daraltma](/cells/tr/java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="java" >}}

@@ -244,7 +244,7 @@ jpype.shutdownJVM()
 ## **相关文档**
 - [应用样式到数据透视表](/cells/zh/python-java/apply-style-to-pivot-table/)
 - [格式化数据透视表的一部分](/cells/zh/python-java/format-part-of-pivot-table/)
-- [前 10 名显示或筛选在数据透视表中](/cells/zh/python-java/top-10-show-or-filter-in-pivot-table/)
+- [在数据透视表中显示或筛选前 10 项](/cells/zh/python-java/top-10-show-or-filter-in-pivot-table/)
 - [按标签或数值过滤数据透视表](/cells/zh/python-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="python" >}}

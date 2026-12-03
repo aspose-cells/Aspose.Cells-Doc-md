@@ -130,10 +130,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブルでピボットフィールドをグループ化](/cells/ja/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルに行フィールドと列フィールドを追加](/cells/ja/nodejs-cpp/pivot-table-add-row-and-column-fields/)
 - [ラベルまたは値でピボットテーブルをフィルタリング](/cells/ja/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルにスタイルを適用](/cells/ja/nodejs-cpp/apply-style-to-pivot-table/)
 - [ピボットテーブルをリフレッシュ](/cells/ja/nodejs-cpp/refresh-pivot-table/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

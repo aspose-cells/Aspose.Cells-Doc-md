@@ -160,7 +160,7 @@ workbook.save("output-top10-filter.xlsx");
 ## **関連記事**
 - [ラベルまたは値によるピボットテーブルのフィルター処理](/cells/ja/java/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルに行フィールドと列フィールドを追加](/cells/ja/java/pivot-table-add-row-and-column-fields/)
-- [ピボットテーブルでピボットフィールドをグループ化](/cells/ja/java/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/java/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルの更新](/cells/ja/java/refresh-pivot-table/)
 - [ピボットテーブルにページフィールドを追加](/cells/ja/java/add-page-field-in-pivot-table/)
 

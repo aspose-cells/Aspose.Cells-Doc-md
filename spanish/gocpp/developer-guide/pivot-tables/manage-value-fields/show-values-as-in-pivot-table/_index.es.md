@@ -160,7 +160,7 @@ func main() {
 
 ## **Artículos relacionados**
 - [Agrupar campos de pivote en la tabla dinámica](/cells/es/go-cpp/group-pivot-fields-in-the-pivot-table/)
-- [Top 10 Mostrar o filtrar en tabla dinámica](/cells/es/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Actualización de Segmentador](/cells/es/go-cpp/updating-slicer/)
 
 {{< app/cells/assistant language="go" >}}

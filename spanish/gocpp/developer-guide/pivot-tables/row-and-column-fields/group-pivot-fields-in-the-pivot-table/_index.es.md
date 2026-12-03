@@ -115,7 +115,7 @@ func main() {
 {{% /alert %}}
 
 ## **Artículos relacionados**
-- [Mostrar o filtrar los 10 principales en la tabla dinámica](/cells/es/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Mostrar valores como en la tabla dinámica](/cells/es/go-cpp/show-values-as-in-pivot-table/)
 - [Formatear parte de la tabla dinámica](/cells/es/go-cpp/format-part-of-pivot-table/)
 - [Agregar formato condicional a la tabla dinámica](/cells/es/go-cpp/add-conditional-formatting-to-pivot-table/)

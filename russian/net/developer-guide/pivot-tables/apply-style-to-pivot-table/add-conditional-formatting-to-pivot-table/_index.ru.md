@@ -187,7 +187,7 @@ for (int i = 0; i < pivotTable.ConditionalFormats.Count; i++)
 ## **Сопутствующие статьи**
 - [Применение стиля к сводной таблице](/cells/ru/net/apply-style-to-pivot-table/)
 - [Форматировать часть сводной таблицы](/cells/ru/net/format-part-of-pivot-table/)
-- [Отображение или фильтрация Top 10 в сводной таблице](/cells/ru/net/top-10-show-or-filter-in-pivot-table/)
+- [Отображение или фильтрация топ-10 в сводной таблице](/cells/ru/net/top-10-show-or-filter-in-pivot-table/)
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/net/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="csharp" >}}

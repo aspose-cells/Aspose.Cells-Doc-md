@@ -1,6 +1,6 @@
 ---
-title: ピボットテーブルでピボットフィールドをグループ化
-linktitle: ピボットテーブルでピボットフィールドをグループ化
+title: ピボットテーブルでピボットフィールドをグループ化する
+linktitle: ピボットテーブルでピボットフィールドをグループ化する
 description: Aspose.Cells for Java の PivotField.group と PivotFieldGroupOptions を使用して、ピボットテーブルの行および列ピボットフィールドを月や四半期などの日付期間や数値範囲にグループ化する方法を学びます。
 keywords: Aspose.Cells, ピボットテーブル, ピボットフィールドのグループ化, PivotField.group, PivotFieldGroupOptions, 日付のグループ化, 数値のグループ化, 月, 四半期, 数値範囲, Java
 type: docs

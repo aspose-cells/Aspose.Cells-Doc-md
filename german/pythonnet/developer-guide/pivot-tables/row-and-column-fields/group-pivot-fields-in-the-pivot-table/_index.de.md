@@ -1,5 +1,5 @@
 ---
-title: Gruppieren von Pivot-Feldern in der Pivot-Tabelle
+title: Pivot-Felder in der Pivot-Tabelle gruppieren
 linktitle: Pivot-Felder gruppieren
 description: Erfahren Sie, wie Sie Zeilen- und Spalten-Pivot-Felder in einer Pivot-Tabelle in Zeiträume wie Monate und Quartale sowie in Zahlenbereiche gruppieren, indem Sie PivotField.Group und PivotFieldGroupOptions in Aspose.Cells for Python via .NET verwenden.
 keywords: Aspose.Cells, Pivot-Tabelle, Pivot-Felder gruppieren, PivotField.Group, PivotFieldGroupOptions, Datumsgruppierung, Zahlengruppierung, Monate, Quartale, Zahlenbereich, Python via .NET

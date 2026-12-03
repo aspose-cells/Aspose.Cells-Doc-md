@@ -193,7 +193,7 @@ for (let i = 0; i < conditionalFormats.getCount(); i++) {
 ## **Articles associés**
 - [Appliquer un style au tableau croisé dynamique](/cells/fr/nodejs-java/apply-style-to-pivot-table/)
 - [Formater une partie du tableau croisé dynamique](/cells/fr/nodejs-java/format-part-of-pivot-table/)
-- [Top 10 afficher ou filtrer dans le tableau croisé dynamique](/cells/fr/nodejs-java/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/nodejs-java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

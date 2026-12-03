@@ -1,5 +1,5 @@
 ---
-title: Raggruppamento discreto degli elementi del campo pivot
+title: Raggruppamento discreto degli elementi dei campi pivot
 linktitle: Raggruppamento discreto
 description: Scopri come raggruppare gli elementi di un campo pivot in gruppi personalizzati denominati, ad esempio frutta e verdura, utilizzando DiscreteGroupItem e pivot_field_group_options.discrete_group_items in Aspose.Cells for Python via .NET.
 keywords: Aspose.Cells for Python via .NET, tabella pivot, raggruppamento discreto, DiscreteGroupItem, PivotFieldGroupOptions, raggruppamento di elementi pivot, gruppi personalizzati, PivotField.group, Python, tabella pivot di Excel
@@ -122,5 +122,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 - [Filtra le tabelle pivot per etichetta o valore](/cells/it/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Applica uno stile alla tabella pivot](/cells/it/python-net/apply-style-to-pivot-table/)
 - [Aggiorna la tabella pivot](/cells/it/python-net/refresh-pivot-table/)
+- [Espandere e comprimere gli elementi dei campi pivot](/cells/it/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

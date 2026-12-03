@@ -160,7 +160,7 @@ func main() {
 
 ## **Articles associés**
 - [Regrouper les champs de tableau croisé dynamique dans le tableau croisé dynamique](/cells/fr/go-cpp/group-pivot-fields-in-the-pivot-table/)
-- [Top 10 Afficher ou filtrer dans le tableau croisé dynamique](/cells/fr/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Mise à jour du segment](/cells/fr/go-cpp/updating-slicer/)
 
 {{< app/cells/assistant language="go" >}}

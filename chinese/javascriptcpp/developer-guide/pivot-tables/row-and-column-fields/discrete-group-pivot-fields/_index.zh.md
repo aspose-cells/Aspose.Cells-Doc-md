@@ -1,8 +1,8 @@
 ---
-title: 数据透视表字段项的离散分组
+title: 数据透视字段项的离散分组
 linktitle: 离散分组
-description: 了解如何使用 DiscreteGroupItem 和 PivotFieldGroupOptions.discreteGroupItems，通过 Aspose.Cells for JavaScript via C++ 将数据透视表字段项分组为自定义命名组，例如水果和蔬菜。
-keywords: Aspose.Cells, 数据透视表, 离散分组, DiscreteGroupItem, PivotFieldGroupOptions, 对数据透视表项进行分组, 自定义组, PivotField.group, Aspose.Cells for JavaScript via C++, Excel 数据透视表
+description: 了解如何使用 DiscreteGroupItem 和 PivotFieldGroupOptions.discreteGroupItems，通过 Aspose.Cells for JavaScript via C++ 将数据透视字段项分组为自定义命名组，例如水果和蔬菜。
+keywords: Aspose.Cells, 数据透视表, 离散分组, DiscreteGroupItem, PivotFieldGroupOptions, 对数据透视字段项进行分组, 自定义组, PivotField.group, Aspose.Cells for JavaScript via C++, Excel 数据透视表
 type: docs
 weight: 90
 url: /zh/javascript-cpp/discrete-group-pivot-fields/
@@ -15,7 +15,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 - `DiscreteGroupItem` 由组名和属于该组的项组成。可以通过两种方式标识这些项：按名称（`new DiscreteGroupItem("fruit", ["grape", "cherry"])`），或按其在源数据中从零开始的位置（`new DiscreteGroupItem("fruit", [0, 3])`）。两种形式产生相同的结果。
 - 通过将选项传递给 `PivotField.group(PivotFieldGroupOptions)`，可将离散分组应用于数据透视表行区域或列区域中的字段。
 
-## **按项名称对数据透视表字段项进行分组**
+## **按项名称对数据透视字段项进行分组**
 以下示例构建了一个小型销售数据列表（`product`、`date` 和 `amount`），基于该列表创建数据透视表，将 `product` 放在行区域、`date` 放在列区域、`amount` 放在数据区域，然后按项名称定义两个自定义组：水果（葡萄、樱桃）和蔬菜（胡萝卜、土豆）。结果呈现两级行布局：组名位于外层，原始项嵌套在其下，因此可分别按自定义组和项查看趋势。
 
 ```html
@@ -93,7 +93,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 调用 `calculateData()` 后，数据透视表的行区域显示水果（葡萄 50、樱桃 80）和蔬菜（胡萝卜 60、土豆 70），总计值为 260；列标签保留四个日期（2/5/2021、3/8/2022、4/10/2023、5/16/2024）。
 
-## **按项索引对数据透视表字段项进行分组**
+## **按项索引对数据透视字段项进行分组**
 当项名称较长或已本地化时，可使用 `DiscreteGroupItem` 的第二个构造函数按索引标识各项。索引是各项按其在源数据中的出现顺序排列的从零开始的位置，而非按字母顺序排列的位置。在上述示例数据中，葡萄的索引为 0，胡萝卜的索引为 1，土豆的索引为 2，樱桃的索引为 3，因此水果组的索引为 `{ 0, 3 }`，蔬菜组的索引为 `{ 1, 2 }`。结果与基于名称的示例相同。
 
 ```html
@@ -187,5 +187,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 - [按标签或值筛选数据透视表](/cells/zh/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [将样式应用到数据透视表](/cells/zh/javascript-cpp/apply-style-to-pivot-table/)
 - [刷新数据透视表](/cells/zh/javascript-cpp/refresh-pivot-table/)
+- [展开和折叠数据透视字段项](/cells/zh/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

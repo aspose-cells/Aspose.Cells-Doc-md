@@ -1,6 +1,6 @@
 ---
-title: Отображение или фильтрация Топ-10 в сводной таблице
-linktitle: Отображение или фильтрация Топ-10 в сводной таблице
+title: Отображение или фильтрация топ-10 в сводной таблице
+linktitle: Отображение или фильтрация топ-10 в сводной таблице
 description: Узнайте, как отображать только элементы с наиболее высоким или наиболее низким рейтингом в поле сводной таблицы с помощью Aspose.Cells for Java. В этой статье рассматриваются метод Top10AutoShow для Excel 97-2003, чтение параметров с помощью Top10AutoShowSettings и фильтр Топ-10 для Excel 2007-365 с помощью FilterTop10.
 keywords: Aspose.Cells, Java, сводная таблица, топ-10, автопоказ, top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, filterTop10, PivotFilterType, PivotField
 type: docs

@@ -118,5 +118,6 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/net/filter-by-label-or-value-of-pivot-table/)
 - [Aplicar un estilo a una tabla dinámica](/cells/es/net/apply-style-to-pivot-table/)
 - [Actualizar una tabla dinámica](/cells/es/net/refresh-pivot-table/)
+- [Expandir y contraer elementos de campos de tabla dinámica](/cells/es/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

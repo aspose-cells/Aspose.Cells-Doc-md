@@ -133,5 +133,6 @@ int main() {
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Aplicar estilo a una tabla dinámica](/cells/es/cpp/apply-style-to-pivot-table/)
 - [Actualizar una tabla dinámica](/cells/es/cpp/refresh-pivot-table/)
+- [Expandir y contraer elementos de campos de tabla dinámica](/cells/es/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

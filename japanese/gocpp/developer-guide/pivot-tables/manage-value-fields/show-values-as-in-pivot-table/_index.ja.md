@@ -159,7 +159,7 @@ func main() {
 ```
 
 ## **関連記事**
-- [ピボットテーブルでピボットフィールドをグループ化](/cells/ja/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/go-cpp/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルの上位10の表示またはフィルタ](/cells/ja/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [スライサーの更新](/cells/ja/go-cpp/updating-slicer/)
 

@@ -218,6 +218,6 @@ func main() {
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブルでピボットフィールドをグループ化](/cells/ja/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/go-cpp/group-pivot-fields-in-the-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

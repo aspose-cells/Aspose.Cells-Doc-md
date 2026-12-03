@@ -131,5 +131,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtering Pivot Tables by Label or Value](/cells/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 - [Apply Style to Pivot Table](/cells/nodejs-java/apply-style-to-pivot-table/)
 - [Refresh Pivot Table](/cells/nodejs-java/refresh-pivot-table/)
+- [Expand and Collapse Pivot Field Items](/cells/nodejs-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

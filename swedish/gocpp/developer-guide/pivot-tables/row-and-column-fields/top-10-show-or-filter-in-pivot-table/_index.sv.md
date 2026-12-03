@@ -24,7 +24,7 @@ Den klassiska AutoShow-funktionen konfigureras med ett enda anrop till `PivotFie
 Rangordningen kan baseras på ett värdefält eller på fältet självt. Det finns två naturliga varianter, som visas nedan.
 
 ### **Rangordna efter ett värdefält**
-Rangordna radfältets objekt efter ett vanligt värdefält, till exempel ”Sum of Sales”. Följande exempel skapar en pivottabell med ett radfält (`Sport`) och ett datafält (`Sales`) och visar sedan de två mest säljande sporten. `rankBy` är 0 eftersom ”Sum of Sales” är datafältet på index 0.
+Rangordna radfältets objekt efter ett vanligt värdefält, till exempel ”Sum of Sales”. Följande exempel skapar en pivottabell med ett radfält (`Sport`) och ett datafält (`Sales`) och visar sedan de två mest säljande sporterna. `rankBy` är 0 eftersom ”Sum of Sales” är datafältet på index 0.
 
 ```go
 package main
@@ -71,7 +71,7 @@ func main() {
 ```
 
 ### **Rangordna efter fältet självt**
-Ett fält kan också rangordnas efter sig självt – ange -1 till `rankBy`. För den här varianten behövs inget extra datafält; fältet behöver bara finnas i rad- eller kolumnområdet. Följande exempel visar de tre lägst rangordnade sporten när de rangordnas efter fältet självt. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `GetRankBy()` returnerar -1.
+Ett fält kan också rangordnas efter sig självt – ange -1 till `rankBy`. För den här varianten behövs inget extra datafält; fältet behöver bara finnas i rad- eller kolumnområdet. Följande exempel visar de tre lägst rangordnade sporterna när de rangordnas efter fältet självt. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `GetRankBy()` returnerar -1.
 
 ```go
 package main
@@ -122,12 +122,10 @@ Metoden `PivotField.GetTop10AutoShowSettings()` returnerar ett `PivotFieldTop10A
 
 ```go
 package main
-
 import (
 	"fmt"
 	. "github.com/aspose-cells/aspose-cells-go-cpp/v26"
 )
-
 func main() {
 	workbook, _ := NewWorkbook_String("output-top10-by-value-field.xlsx")
 	worksheets, _ := workbook.GetWorksheets()

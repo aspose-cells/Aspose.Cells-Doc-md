@@ -1,5 +1,5 @@
 ---
-title: Gruppera pivot-fält i pivottabellen
+title: Gruppera pivotfält i pivottabellen
 linktitle: Gruppera pivotfält
 description: Lär dig hur du grupperar rad- och kolumnpivotfält i en pivottabell till datumperioder som månader och kvartal samt numeriska intervall med PivotField.Group och PivotFieldGroupOptions i Aspose.Cells for Python via .NET.
 keywords: Aspose.Cells, pivottabell, gruppera pivotfält, PivotField.Group, PivotFieldGroupOptions, datumgruppering, nummergruppering, månader, kvartal, numeriskt intervall, Python via .NET
@@ -102,6 +102,6 @@ wb.save("outputNumberGroupPivotField.xlsx")
 - [Lägg till sidfält i pivottabell](/cells/sv/python-net/add-page-field-in-pivot-table/)
 - [Tillämpa stil på pivottabell](/cells/sv/python-net/apply-style-to-pivot-table/)
 - [Uppdatera pivottabell](/cells/sv/python-net/refresh-pivot-table/)
-- [Diskret gruppering av pivotfältsobjekt](/cells/sv/python-net/discrete-group-pivot-fields/)
+- [Diskret gruppering av objekt i pivotfält](/cells/sv/python-net/discrete-group-pivot-fields/)
 
 {{< app/cells/assistant language="python-net" >}}

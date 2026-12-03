@@ -115,7 +115,7 @@ func main() {
 {{% /alert %}}
 
 ## **Relaterade artiklar**
-- [Visa topp 10 eller filtrera i pivottabell](/cells/sv/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Visa värden som i pivottabell](/cells/sv/go-cpp/show-values-as-in-pivot-table/)
 - [Formatera del av pivottabell](/cells/sv/go-cpp/format-part-of-pivot-table/)
 - [Lägg till villkorsstyrd formatering i pivottabell](/cells/sv/go-cpp/add-conditional-formatting-to-pivot-table/)

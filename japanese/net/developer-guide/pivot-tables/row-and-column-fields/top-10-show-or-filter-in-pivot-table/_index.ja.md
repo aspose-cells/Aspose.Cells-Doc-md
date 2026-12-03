@@ -1,7 +1,7 @@
 ---
 title: ピボットテーブルで上位10件の表示またはフィルター
 linktitle: ピボットテーブルで上位10件の表示またはフィルター
-description: Aspose.Cells for .Net を使用すると、ピボットフィールドを基準として上位または下位の項目だけを表示する方法を学びます。このdrvパートでは、Excel 97-2003 の Top10AutoShow メソッド、Top10AutoShowSettings によるオプションの読み取り、FilterTop10 による Excel 2007-365 の上位10件フィルターについて説明します。
+description: Aspose.Cells for .NET を使用すると、ピボットフィールドを基準として上位または下位の項目だけを表示する方法を学びます。この記事では、Excel 97-2003 の Top10AutoShow メソッド、Top10AutoShowSettings によるオプションの読み取り、FilterTop10 による Excel 2007-365 の上位10件フィルターについて説明します。
 keywords: Aspose.Cells, .NET, ピボットテーブル, 上位10件, 自動表示, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, C#
 type: docs
 weight: 20
@@ -20,11 +20,11 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 - `isAutoShow` — フィールドの AutoShow 設定を有効または無効にします。
 - `isTop` — `true` の場合は順位が上位の項目（上位）を保持し、`false` の場合は順位が下位の項目（下位）を保持します。
 - `count` — 保持する項目数です。たとえば、従来の上位10件レポートでは 10 を指定します。
-- `rankBy` — 項目を順位付けする **値フィールド** の0始まりのインデックスです。フィールド自体を基準に項目を順位付けする場合は -1 を指定します。
+- `rankBy` — 項目を順位付けする **データフィールド** の0始まりのインデックスです。フィールド自体を基準に項目を順位付けする場合は -1 を指定します。
 順位付けの基準は値フィールドまたはフィールド自体にできます。以下に、代表的な2つの形式を示します。
 
 ### **値フィールドを基準に順位付け**
-行フィールドの項目を、「Sales の合計」のような値フィールドの値に基づいて順位付けします。次の例では、行フィールド1つ (`Sport`) と値フィールド1つ (`Sales`) を備えたピボットテーブルを作成し、`Sales` の値に基づく上位2つのスポーツを表示します。`rankBy` が 0 なのは、「Sales の合計」がインデックス 0 の値フィールドだからです。
+行フィールドの項目を、「Sales の合計」のような値フィールドの値に基づいて順位付けします。次の例では、行フィールド1つ (`Sport`) とデータフィールド1つ (`Sales`) を備えたピボットテーブルを作成し、`Sales` の値に基づく上位2つのスポーツを表示します。`rankBy` が 0 なのは、「Sales の合計」がインデックス 0 のデータフィールドだからです。
 
 ```csharp
 using System;
@@ -59,7 +59,7 @@ workbook.Save("output-top10-by-value-field.xlsx");
 ```
 
 ### **フィールド自体を基準に順位付け**
-フィールド自体を基準に順位付けすることもできます。この場合は `rankBy` に -1 を指定します。この形式では追加の値フィールドは不要であり、フィールドを行領域（または列領域）に配置するだけです。次の例では、フィールド自体を基準に下位3つのスポーツを表示します。この設定を保存すると、-1 はこの形式における既定値であるため、`rankBy` 属性はピボットテーブル XML から省略されます。また、`Top10AutoShowSettings.RankBy` を読み取ると -1 が返されます。
+フィールド自体を基準に順位付けすることもできます。この場合は `rankBy` に -1 を指定します。この形式では追加のデータフィールドは不要であり、フィールドを行領域（または列領域）に配置するだけです。次の例では、フィールド自体を基準に下位3つのスポーツを表示します。この設定を保存すると、-1 はこの形式における既定値であるため、`rankBy` 属性はピボットテーブル XML から省略されます。また、`Top10AutoShowSettings.RankBy` を読み取ると -1 が返されます。
 
 ```csharp
 using System;
@@ -121,7 +121,7 @@ Console.WriteLine("Ranking data field index: " + settings.RankBy);
 
 ## **Excel 2007-365: 上位10件フィルター (FilterTop10)**
 新しいバージョンの Excel では、フィールドメニューの「値フィルター」→「上位10件...」から、上位10件を値フィルターとして利用できます。Aspose.Cells は、作成された `PivotFilter` を返す `PivotField.FilterTop10(int valueFieldIndex, PivotFilterType type, bool isTop, int itemCount)` メソッドでこの機能に対応しています。
-- `valueFieldIndex` — 集計値に基づいて項目を順位付けする値フィールドの0始まりのインデックスです。
+- `valueFieldIndex` — 集計値に基づいて項目を順位付けするデータフィールドの0始まりのインデックスです。
 - `type` — `itemCount` の意味を決定します。`PivotFilterType.Count` は固定数の項目を保持します（ダイアログの「項目」オプション）。`PivotFilterType.Percent` は項目の割合を保持するため、`itemCount` には割合自体を指定します。つまり、30 を指定すると上位30パーセントを保持します。`PivotFilterType.Sum` は累積値に基づいて項目を順位付けします。
 - `isTop` — `true` の場合は上位、`false` の場合は下位です。
 - `itemCount` — 上位N件におけるNの値です。単位は `type` によって決まります。
@@ -168,7 +168,7 @@ workbook.Save("output-top10-filter.xlsx");
 ## **関連記事**
 - [ラベルまたは値でピボットテーブルをフィルター処理](/cells/ja/net/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルに行と列のフィールドを追加](/cells/ja/net/pivot-table-add-row-and-column-fields/)
-- [ピボットテーブルでピボットフィールドをグループ化](/cells/ja/net/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/net/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルを更新](/cells/ja/net/refresh-pivot-table/)
 - [ピボットテーブルにページフィールドを追加](/cells/ja/net/add-page-field-in-pivot-table/)
 

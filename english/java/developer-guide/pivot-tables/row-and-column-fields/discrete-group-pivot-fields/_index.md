@@ -115,5 +115,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtering Pivot Tables by Label or Value](/cells/java/filter-by-label-or-value-of-pivot-table/)
 - [Apply Style to Pivot Table](/cells/java/apply-style-to-pivot-table/)
 - [Refresh Pivot Table](/cells/java/refresh-pivot-table/)
+- [Expand and Collapse Pivot Field Items](/cells/java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="java" >}}

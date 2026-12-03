@@ -149,5 +149,6 @@ jpype.shutdownJVM()
 - [Filtra le tabelle pivot per etichetta o valore](/cells/it/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Applica uno stile alla tabella pivot](/cells/it/python-java/apply-style-to-pivot-table/)
 - [Aggiorna la tabella pivot](/cells/it/python-java/refresh-pivot-table/)
+- [Espandere e comprimere gli elementi dei campi pivot](/cells/it/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

@@ -184,7 +184,7 @@ for (int i = 0; i < pivotTable.getConditionalFormats().getCount(); i++)
 ## **Relaterade artiklar**
 - [Applicera stil på pivottabell](/cells/sv/java/apply-style-to-pivot-table/)
 - [Formatera del av en pivottabell](/cells/sv/java/format-part-of-pivot-table/)
-- [Topp‑10 Visa eller filtrera i pivottabell](/cells/sv/java/top-10-show-or-filter-in-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="java" >}}

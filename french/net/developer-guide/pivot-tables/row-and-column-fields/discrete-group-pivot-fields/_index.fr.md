@@ -1,5 +1,5 @@
 ---
-title: Regroupement discret des éléments de champ pivot
+title: Regroupement discret des éléments d’un champ de tableau croisé dynamique
 description: Apprenez à regrouper les éléments de champ pivot en groupes personnalisés portant un nom, tels que les fruits et les légumes, à l’aide de DiscreteGroupItem et PivotFieldGroupOptions.DiscreteGroupItems dans Aspose.Cells for .NET.
 linktitle: Regroupement discret
 keywords: Aspose.Cells, Tableau Croisé Dynamique, regroupement discret, DiscreteGroupItem, PivotFieldGroupOptions, regroupement des éléments de champ pivot, groupes personnalisés, PivotField.Group, C#, Tableau Croisé Dynamique Excel
@@ -118,5 +118,6 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtrer les Tableaux Croisés Dynamiques par libellé ou valeur](/cells/fr/net/filter-by-label-or-value-of-pivot-table/)
 - [Appliquer un style au Tableau Croisé Dynamique](/cells/fr/net/apply-style-to-pivot-table/)
 - [Actualiser le Tableau Croisé Dynamique](/cells/fr/net/refresh-pivot-table/)
+- [Développer et réduire les éléments de champ de tableau croisé dynamique](/cells/fr/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

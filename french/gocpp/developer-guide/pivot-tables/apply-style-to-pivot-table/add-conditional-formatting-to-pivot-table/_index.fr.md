@@ -286,6 +286,6 @@ func main() {
 
 ## **Articles associés**
 - [Formater une partie d’un tableau croisé dynamique](/cells/fr/go-cpp/format-part-of-pivot-table/)
-- [Top 10 : afficher ou filtrer dans un tableau croisé dynamique](/cells/fr/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/go-cpp/top-10-show-or-filter-in-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

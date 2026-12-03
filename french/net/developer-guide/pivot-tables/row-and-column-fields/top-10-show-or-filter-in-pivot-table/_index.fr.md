@@ -162,7 +162,7 @@ workbook.Save("output-top10-filter.xlsx");
 ```
 
 {{% alert color="primary" %}}
-`Top10AutoShow` et `FilterTop10` sont deux fonctionnalités distinctes. La fonctionnalité AutoShow écrit l’attribut classique `autoShow` sur le champ de tableau croisé dynamique et est prise en charge par toutes les versions d’Excel depuis Excel 97. `FilterTop10` écrit une entrée `PivotFilter` moderne, qui nécessite Excel 2007 ou une version ultérieure. Lorsqu’un classeur est ouvert dans une version antérieure d’Excel, un tableau croisé dynamique qui utilise le filtre moderne affiche alors tous les éléments. Pour les documents qui doivent être enregistrés puis rouverts par des outils de génération antérieure, préférez `Top10AutoShow` ; pour les classeurs modernes, préférez `FilterTop10`, car cette méthode se combine avec les autres filtres de valeurs.
+`Top10AutoShow` et `FilterTop10` sont deux fonctionnalités distinctes. La fonctionnalité AutoShow écrit l’attribut classique `autoShow` sur le champ de tableau croisé dynamique et est prise en charge par toutes les versions d’Excel depuis Excel 97. `FilterTop10` écrit une entrée `PivotFilter` moderne, qui nécessite Excel 2007 ou une version ultérieure. Lorsqu’un classeur est ouvert dans une version antérieure d’Excel, un tableau croisé dynamique qui utilise le filtre moderne affiche alors tous les éléments. Pour les documents qui doivent faire l’objet d’un aller-retour au moyen d’outils hérités, préférez `Top10AutoShow` ; pour les classeurs modernes, préférez `FilterTop10`, car cette méthode se combine avec les autres filtres de valeurs.
 {{% /alert %}}
 
 ## **Articles associés**

@@ -118,5 +118,6 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtro delle tabelle pivot per etichetta o valore](/cells/it/net/filter-by-label-or-value-of-pivot-table/)
 - [Applicazione di uno stile alla tabella pivot](/cells/it/net/apply-style-to-pivot-table/)
 - [Aggiornamento della tabella pivot](/cells/it/net/refresh-pivot-table/)
+- [Espandere e comprimere gli elementi dei campi pivot](/cells/it/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

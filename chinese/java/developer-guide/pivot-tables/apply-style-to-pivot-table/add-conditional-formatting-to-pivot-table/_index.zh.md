@@ -184,7 +184,7 @@ for (int i = 0; i < pivotTable.getConditionalFormats().getCount(); i++)
 ## **Related Articles**
 - [在数据透视表中应用样式](/cells/zh/java/apply-style-to-pivot-table/)
 - [格式化数据透视表的部分](/cells/zh/java/format-part-of-pivot-table/)
-- [数据透视表的前10名显示或筛选](/cells/zh/java/top-10-show-or-filter-in-pivot-table/)
+- [在数据透视表中显示或筛选前 10 项](/cells/zh/java/top-10-show-or-filter-in-pivot-table/)
 - [按标签或数值筛选数据透视表](/cells/zh/java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="java" >}}

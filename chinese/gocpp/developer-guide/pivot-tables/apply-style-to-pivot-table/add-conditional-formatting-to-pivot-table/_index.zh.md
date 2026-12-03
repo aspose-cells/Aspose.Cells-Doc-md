@@ -286,6 +286,6 @@ func main() {
 
 ## **相关文档**
 - [格式化数据透视表的部分](/cells/zh/go-cpp/format-part-of-pivot-table/)
-- [数据透视表的前10项显示或筛选](/cells/zh/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [在数据透视表中显示或筛选前 10 项](/cells/zh/go-cpp/top-10-show-or-filter-in-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

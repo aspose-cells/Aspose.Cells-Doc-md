@@ -288,7 +288,7 @@ int main() {
 ## **関連記事**
 - [ラベルまたは値によるピボットテーブルのフィルター](/cells/ja/cpp/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルに行フィールドと列フィールドを追加](/cells/ja/cpp/pivot-table-add-row-and-column-fields/)
-- [ピボットテーブルでピボットフィールドをグループ化](/cells/ja/cpp/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/cpp/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルの更新](/cells/ja/cpp/refresh-pivot-table/)
 - [ピボットテーブルにページフィールドを追加](/cells/ja/cpp/add-page-field-in-pivot-table/)
 

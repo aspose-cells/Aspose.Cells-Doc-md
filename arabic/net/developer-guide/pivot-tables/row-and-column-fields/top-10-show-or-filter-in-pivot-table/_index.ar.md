@@ -168,7 +168,7 @@ workbook.Save("output-top10-filter.xlsx");
 ## **المقالات ذات الصلة**
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/net/filter-by-label-or-value-of-pivot-table/)
 - [إضافة حقول الصفوف والأعمدة إلى الجدول المحوري](/cells/ar/net/pivot-table-add-row-and-column-fields/)
-- [تجميع حقول الجدول المحوري](/cells/ar/net/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/net/group-pivot-fields-in-the-pivot-table/)
 - [تحديث الجدول المحوري](/cells/ar/net/refresh-pivot-table/)
 - [إضافة حقل صفحة إلى الجدول المحوري](/cells/ar/net/add-page-field-in-pivot-table/)
 

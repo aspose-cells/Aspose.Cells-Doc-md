@@ -191,7 +191,7 @@ for (let i = 0; i < pivotTable.getConditionalFormats().getCount(); i++) {
 ## **Articles associés**
 - [Appliquer un style au tableau croisé dynamique](/cells/fr/nodejs-cpp/apply-style-to-pivot-table/)
 - [Formater une partie du tableau croisé dynamique](/cells/fr/nodejs-cpp/format-part-of-pivot-table/)
-- [Afficher ou filtrer le top 10 dans le tableau croisé dynamique](/cells/fr/nodejs-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/nodejs-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

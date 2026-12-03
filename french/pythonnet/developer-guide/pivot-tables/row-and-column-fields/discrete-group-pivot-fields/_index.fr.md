@@ -122,5 +122,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Appliquer un style à un tableau croisé dynamique](/cells/fr/python-net/apply-style-to-pivot-table/)
 - [Actualiser un tableau croisé dynamique](/cells/fr/python-net/refresh-pivot-table/)
+- [Développer et réduire les éléments de champ de tableau croisé dynamique](/cells/fr/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

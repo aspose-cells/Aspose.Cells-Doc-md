@@ -288,7 +288,7 @@ int main() {
 ## **Связанные статьи**
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Добавление полей строки и столбца в сводную таблицу](/cells/ru/cpp/pivot-table-add-row-and-column-fields/)
-- [Группировка полей в сводной таблице](/cells/ru/cpp/group-pivot-fields-in-the-pivot-table/)
+- [Группировка полей сводной таблицы](/cells/ru/cpp/group-pivot-fields-in-the-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/cpp/refresh-pivot-table/)
 - [Добавление поля страницы в сводную таблицу](/cells/ru/cpp/add-page-field-in-pivot-table/)
 

@@ -160,7 +160,7 @@ workbook.save("output-top10-filter.xlsx");
 ## **İlgili Makaleler**
 - [Özet Tablolarını Etikete veya Değere Göre Filtreleme](/cells/tr/java/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekleme](/cells/tr/java/pivot-table-add-row-and-column-fields/)
-- [Özet Tablosunda Özet Alanlarını Gruplandırma](/cells/tr/java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/java/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosunu Yenileme](/cells/tr/java/refresh-pivot-table/)
 - [Özet Tablosuna Sayfa Alanı Ekleme](/cells/tr/java/add-page-field-in-pivot-table/)
 

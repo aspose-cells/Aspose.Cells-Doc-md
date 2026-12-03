@@ -182,10 +182,11 @@ Aşağıdaki örnek, küçük bir satış listesi (ürün, tarih ve tutar) oluş
 {{% /alert %}}
 
 ## **İlgili Makaleler**
-- [Özet Tablodaki Özet Alanlarını Gruplandırma](/cells/tr/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tabloya Satır ve Sütun Alanları Ekleme](/cells/tr/javascript-cpp/pivot-table-add-row-and-column-fields/)
 - [Özet Tabloları Etikete veya Değere Göre Filtreleme](/cells/tr/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tabloya Biçim Uygulama](/cells/tr/javascript-cpp/apply-style-to-pivot-table/)
 - [Özet Tabloyu Yenileme](/cells/tr/javascript-cpp/refresh-pivot-table/)
+- [Pivot Alanı Öğelerini Genişletme ve Daraltma](/cells/tr/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

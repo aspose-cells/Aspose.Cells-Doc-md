@@ -28,7 +28,6 @@ Classez les éléments du champ de ligne en fonction d’un champ de valeurs cla
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Classement par le champ lui-même**
@@ -120,7 +118,6 @@ Les versions modernes d’Excel proposent le filtre des 10 premiers éléments d
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.COUNT, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}

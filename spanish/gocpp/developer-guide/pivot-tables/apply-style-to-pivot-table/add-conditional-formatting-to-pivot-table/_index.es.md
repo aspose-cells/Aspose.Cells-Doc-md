@@ -286,6 +286,6 @@ func main() {
 
 ## **Artículos Relacionados**
 - [Formato de una Parte de la Tabla Dinámica](/cells/es/go-cpp/format-part-of-pivot-table/)
-- [Top 10 Mostrar o Filtrar en Tabla Dinámica](/cells/es/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/go-cpp/top-10-show-or-filter-in-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

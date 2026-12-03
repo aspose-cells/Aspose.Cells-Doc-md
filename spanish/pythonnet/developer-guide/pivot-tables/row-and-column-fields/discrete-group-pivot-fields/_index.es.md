@@ -1,5 +1,5 @@
 ---
-title: Agrupación discreta de elementos de campos de tablas dinámicas
+title: Agrupación discreta de elementos de campos de tabla dinámica
 linktitle: Agrupación discreta
 description: Aprenda a agrupar elementos de campos de tablas dinámicas en grupos personalizados con nombre, como frutas y verduras, mediante DiscreteGroupItem y pivot_field_group_options.discrete_group_items en Aspose.Cells for Python via .NET.
 keywords: Aspose.Cells for Python via .NET, tabla dinámica, agrupación discreta, DiscreteGroupItem, PivotFieldGroupOptions, agrupar elementos de tablas dinámicas, grupos personalizados, PivotField.group, Python, tabla dinámica de Excel
@@ -122,5 +122,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Aplicar estilo a una tabla dinámica](/cells/es/python-net/apply-style-to-pivot-table/)
 - [Actualizar una tabla dinámica](/cells/es/python-net/refresh-pivot-table/)
+- [Expandir y contraer elementos de campos de tabla dinámica](/cells/es/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

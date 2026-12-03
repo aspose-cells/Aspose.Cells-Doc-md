@@ -187,7 +187,7 @@ for i in range(pivot_table.conditional_formats.count):
 ## **Articles connexes**
 - [Appliquer un style au tableau croisé dynamique](/cells/fr/python-net/apply-style-to-pivot-table/)
 - [Formater une partie du tableau croisé dynamique](/cells/fr/python-net/format-part-of-pivot-table/)
-- [Afficher ou filtrer le top 10 dans le tableau croisé dynamique](/cells/fr/python-net/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/python-net/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/python-net/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="python-net" >}}

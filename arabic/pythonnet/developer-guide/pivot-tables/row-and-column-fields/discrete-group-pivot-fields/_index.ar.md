@@ -117,10 +117,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 {{% /alert %}}
 
 ## **مقالات ذات صلة**
-- [تجميع حقول الجدول المحوري داخل الجدول المحوري](/cells/ar/python-net/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/python-net/group-pivot-fields-in-the-pivot-table/)
 - [إضافة حقول الصفوف والأعمدة إلى الجدول المحوري](/cells/ar/python-net/pivot-table-add-row-and-column-fields/)
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/python-net/filter-by-label-or-value-of-pivot-table/)
 - [تطبيق النمط على الجدول المحوري](/cells/ar/python-net/apply-style-to-pivot-table/)
 - [تحديث الجدول المحوري](/cells/ar/python-net/refresh-pivot-table/)
+- [توسيع عناصر حقول الجدول المحوري وطيها](/cells/ar/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

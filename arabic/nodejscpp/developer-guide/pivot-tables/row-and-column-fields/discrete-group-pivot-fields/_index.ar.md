@@ -130,10 +130,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **مقالات ذات صلة**
-- [تجميع حقول الجدول المحوري في جدول محوري](/cells/ar/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
 - [إضافة حقول الصف والعمود في جدول محوري](/cells/ar/nodejs-cpp/pivot-table-add-row-and-column-fields/)
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [تطبيق نمط على جدول محوري](/cells/ar/nodejs-cpp/apply-style-to-pivot-table/)
 - [تحديث جدول محوري](/cells/ar/nodejs-cpp/refresh-pivot-table/)
+- [توسيع عناصر حقول الجدول المحوري وطيها](/cells/ar/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

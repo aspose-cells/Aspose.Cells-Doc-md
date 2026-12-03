@@ -97,6 +97,7 @@ wb.Save("outputNumberGroupPivotField.xlsx");
 - [在数据透视表中添加页面字段](/cells/zh/net/add-page-field-in-pivot-table/)
 - [向数据透视表应用样式](/cells/zh/net/apply-style-to-pivot-table/)
 - [刷新数据透视表](/cells/zh/net/refresh-pivot-table/)
-- [数据透视表字段项目的离散分组](/cells/zh/net/discrete-group-pivot-fields/)
+- [数据透视字段项的离散分组](/cells/zh/net/discrete-group-pivot-fields/)
+- [展开和折叠数据透视字段项](/cells/zh/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

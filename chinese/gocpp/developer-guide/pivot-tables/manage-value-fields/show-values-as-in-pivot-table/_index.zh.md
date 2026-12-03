@@ -158,7 +158,7 @@ func main() {
 
 ## **相关文章**
 - [在数据透视表中对透视字段进行分组](/cells/zh/go-cpp/group-pivot-fields-in-the-pivot-table/)
-- [数据透视表中前 10 项的显示或过滤](/cells/zh/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [在数据透视表中显示或筛选前 10 项](/cells/zh/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [更新切片器](/cells/zh/go-cpp/updating-slicer/)
 
 {{< app/cells/assistant language="go" >}}

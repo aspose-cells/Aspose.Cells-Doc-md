@@ -288,7 +288,7 @@ int main() {
 ## **Verwandte Artikel**
 - [PivotTables nach Beschriftung oder Wert filtern](/cells/de/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Zeilen- und Spaltenfelder zur PivotTable hinzufügen](/cells/de/cpp/pivot-table-add-row-and-column-fields/)
-- [PivotTable-Felder in der PivotTable gruppieren](/cells/de/cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/cpp/group-pivot-fields-in-the-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/cpp/refresh-pivot-table/)
 - [Seitenfeld zur PivotTable hinzufügen](/cells/de/cpp/add-page-field-in-pivot-table/)
 

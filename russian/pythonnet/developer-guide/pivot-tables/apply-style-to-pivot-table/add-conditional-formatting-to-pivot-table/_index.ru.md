@@ -187,7 +187,7 @@ for i in range(pivot_table.conditional_formats.count):
 ## **Связанные статьи**
 - [Применение стиля к сводной таблице](/cells/ru/python-net/apply-style-to-pivot-table/)
 - [Форматирование части сводной таблицы](/cells/ru/python-net/format-part-of-pivot-table/)
-- [Показать топ‑10 или отфильтровать в сводной таблице](/cells/ru/python-net/top-10-show-or-filter-in-pivot-table/)
+- [Отображение или фильтрация топ-10 в сводной таблице](/cells/ru/python-net/top-10-show-or-filter-in-pivot-table/)
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/python-net/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="python-net" >}}

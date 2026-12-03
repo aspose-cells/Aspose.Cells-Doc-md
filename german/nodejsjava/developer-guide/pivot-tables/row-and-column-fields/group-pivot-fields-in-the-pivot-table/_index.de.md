@@ -1,5 +1,5 @@
 ---
-title: Gruppieren von Pivot-Feldern in der Pivot-Tabelle
+title: Pivot-Felder in der Pivot-Tabelle gruppieren
 linktitle: Pivot-Felder gruppieren
 description: Erfahren Sie, wie Sie Zeilen- und Spalten-Pivot-Felder in einer Pivot-Tabelle in Datumsperioden wie Monate und Quartale sowie in Zahlenbereiche gruppieren, indem Sie PivotField.group und PivotFieldGroupOptions in Aspose.Cells for Node.js via Java verwenden.
 keywords: Aspose.Cells, Pivot-Tabelle, Pivot-Feld gruppieren, PivotField.group, PivotFieldGroupOptions, Datumsgruppierung, Zahlengruppierung, Monate, Quartale, Zahlenbereich, Node.js

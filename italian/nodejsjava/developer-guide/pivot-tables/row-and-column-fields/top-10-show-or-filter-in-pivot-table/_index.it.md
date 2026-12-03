@@ -28,7 +28,6 @@ Classificare gli elementi del campo di riga in base a un normale campo di valore
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Classificare in base al campo stesso**
@@ -120,7 +118,6 @@ Le versioni moderne di Excel offrono il filtro Primi 10 tra i filtri sui valori 
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.COUNT, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}

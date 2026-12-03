@@ -126,10 +126,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/nodejs-java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/nodejs-java/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen- und Spaltenfelder in der PivotTable hinzufügen](/cells/de/nodejs-java/pivot-table-add-row-and-column-fields/)
 - [PivotTables nach Beschriftung oder Wert filtern](/cells/de/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 - [Stil auf die PivotTable anwenden](/cells/de/nodejs-java/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/nodejs-java/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/nodejs-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

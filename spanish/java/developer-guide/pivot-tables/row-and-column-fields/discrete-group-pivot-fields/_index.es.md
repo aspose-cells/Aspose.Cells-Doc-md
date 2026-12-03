@@ -115,5 +115,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/java/filter-by-label-or-value-of-pivot-table/)
 - [Aplicar estilo a una tabla dinámica](/cells/es/java/apply-style-to-pivot-table/)
 - [Actualizar una tabla dinámica](/cells/es/java/refresh-pivot-table/)
+- [Expandir y contraer elementos de campos de tabla dinámica](/cells/es/java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="java" >}}

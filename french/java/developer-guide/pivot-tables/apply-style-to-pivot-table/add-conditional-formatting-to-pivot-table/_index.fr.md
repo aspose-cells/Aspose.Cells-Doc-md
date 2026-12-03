@@ -184,7 +184,7 @@ for (int i = 0; i < pivotTable.getConditionalFormats().getCount(); i++)
 ## **Articles associés**
 - [Appliquer un style à un tableau croisé dynamique](/cells/fr/java/apply-style-to-pivot-table/)
 - [Formater une partie d'un tableau croisé dynamique](/cells/fr/java/format-part-of-pivot-table/)
-- [Top 10 afficher ou filtrer dans un tableau croisé dynamique](/cells/fr/java/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="java" >}}

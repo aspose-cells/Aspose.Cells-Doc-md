@@ -97,7 +97,7 @@ int main() {
 ```
 
 ### **Ranka efter fältet självt**
-Ett fält kan också rankas på grundval av sina egna värden – ange -1 som `rankBy`. För den här varianten behövs inget extra datafält; fältet behöver bara placeras i rad- eller kolumnområdet. Följande exempel visar de tre lägst rankade sporterna när de rankas på grundval av sina egna värden. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `GetTop10AutoShowSettings().GetRankBy()` returnerar -1.
+Ett fält kan också rankas efter sig självt – ange -1 som `rankBy`. För den här varianten behövs inget extra datafält; fältet behöver bara placeras i rad- eller kolumnområdet. Följande exempel visar de tre lägst rankade sporterna när de rankas efter fältet självt. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `GetTop10AutoShowSettings().GetRankBy()` returnerar -1.
 
 ```cpp
 #include "Aspose.Cells.h"

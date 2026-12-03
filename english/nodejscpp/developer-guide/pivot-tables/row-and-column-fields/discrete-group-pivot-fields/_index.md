@@ -135,5 +135,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtering Pivot Tables by Label or Value](/cells/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Apply Style to Pivot Table](/cells/nodejs-cpp/apply-style-to-pivot-table/)
 - [Refresh Pivot Table](/cells/nodejs-cpp/refresh-pivot-table/)
+- [Expand and Collapse Pivot Field Items](/cells/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

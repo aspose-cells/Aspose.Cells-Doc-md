@@ -128,10 +128,11 @@ int main() {
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブル内でピボットフィールドをグループ化する](/cells/ja/cpp/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/cpp/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルに行と列のフィールドを追加する](/cells/ja/cpp/pivot-table-add-row-and-column-fields/)
 - [ラベルまたは値によるピボットテーブルのフィルタリング](/cells/ja/cpp/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルにスタイルを適用する](/cells/ja/cpp/apply-style-to-pivot-table/)
 - [ピボットテーブルを更新する](/cells/ja/cpp/refresh-pivot-table/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

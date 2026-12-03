@@ -98,5 +98,6 @@ wb.Save("outputNumberGroupPivotField.xlsx");
 - [Применение стиля к сводной таблице](/cells/ru/net/apply-style-to-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/net/refresh-pivot-table/)
 - [Дискретная группировка элементов поля сводной таблицы](/cells/ru/net/discrete-group-pivot-fields/)
+- [Разворачивание и сворачивание элементов полей сводной таблицы](/cells/ru/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

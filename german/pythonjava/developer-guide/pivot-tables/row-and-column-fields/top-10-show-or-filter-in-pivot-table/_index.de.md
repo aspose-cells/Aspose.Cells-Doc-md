@@ -165,7 +165,7 @@ finally:
 ## **Verwandte Artikel**
 - [Pivot‑Tabellen nach Beschriftung oder Wert filtern](/cells/de/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Pivot‑Tabellen‑Zeilen‑ und Spaltenfelder hinzufügen](/cells/de/python-java/pivot-table-add-row-and-column-fields/)
-- [Pivot‑Felder in der Pivot‑Tabelle gruppieren](/cells/de/python-java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/python-java/group-pivot-fields-in-the-pivot-table/)
 - [Pivot‑Tabelle aktualisieren](/cells/de/python-java/refresh-pivot-table/)
 - [Seitenfeld in Pivot‑Tabelle hinzufügen](/cells/de/python-java/add-page-field-in-pivot-table/)
 

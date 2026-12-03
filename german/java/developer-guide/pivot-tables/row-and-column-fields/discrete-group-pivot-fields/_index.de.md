@@ -110,10 +110,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/java/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen- und Spaltenfelder in der PivotTable hinzufügen](/cells/de/java/pivot-table-add-row-and-column-fields/)
 - [PivotTables nach Bezeichnung oder Wert filtern](/cells/de/java/filter-by-label-or-value-of-pivot-table/)
 - [Stil auf eine PivotTable anwenden](/cells/de/java/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/java/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="java" >}}

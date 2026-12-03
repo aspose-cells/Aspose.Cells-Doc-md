@@ -157,7 +157,7 @@ func main() {
 ```
 
 ## **مقالات ذات صلة**
-- [تجميع حقول الجدول المحوري في جدول محوري](/cells/ar/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/go-cpp/group-pivot-fields-in-the-pivot-table/)
 - [أفضل 10 عرض أو تصفية في جدول محوري](/cells/ar/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [تحديث Slicer](/cells/ar/go-cpp/updating-slicer/)
 

@@ -244,7 +244,7 @@ jpype.shutdownJVM()
 ## **Articles connexes**
 - [Appliquer un style au tableau croisé dynamique](/cells/fr/python-java/apply-style-to-pivot-table/)
 - [Formater une partie du tableau croisé dynamique](/cells/fr/python-java/format-part-of-pivot-table/)
-- [Top 10 Afficher ou filtrer dans le tableau croisé dynamique](/cells/fr/python-java/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/python-java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/python-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="python" >}}

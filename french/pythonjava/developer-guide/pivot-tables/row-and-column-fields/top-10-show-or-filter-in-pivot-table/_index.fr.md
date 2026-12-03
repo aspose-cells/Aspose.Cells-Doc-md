@@ -1,6 +1,6 @@
 ---
-title: Affichage ou filtrage du Top 10 dans le Tableau Croisé Dynamique
-linktitle: Affichage ou filtrage du Top 10 dans le Tableau Croisé Dynamique
+title: Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique
+linktitle: Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique
 description: Apprenez comment n’afficher que les éléments les mieux ou les moins classés d’un champ de tableau croisé dynamique dans Aspose.Cells for Python via Java. Cet article couvre la méthode top10AutoShow d’Excel 97‑2003, la lecture des options avec Top10AutoShowSettings, et le filtre Top 10 d’Excel 2007‑365 via filterTop10.
 keywords: Aspose.Cells for Python via Java, tableau croisé dynamique, top 10, affichage automatique, top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, filterTop10, PivotFilterType, PivotField, Python
 type: docs

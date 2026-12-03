@@ -1,8 +1,8 @@
 ---
-title: 数据透视表字段项目的离散分组
-description: 了解如何使用 DiscreteGroupItem 和 PivotFieldGroupOptions.DiscreteGroupItems 在 Aspose.Cells for .NET 中将数据透视表字段项目划分为自定义命名组，例如水果和蔬菜。
+title: 数据透视字段项的离散分组
+description: 了解如何使用 DiscreteGroupItem 和 PivotFieldGroupOptions.DiscreteGroupItems 在 Aspose.Cells for .NET 中将数据透视字段项划分为自定义命名组，例如水果和蔬菜。
 linktitle: 离散分组
-keywords: Aspose.Cells, 数据透视表, 离散分组, DiscreteGroupItem, PivotFieldGroupOptions, 对数据透视表项目分组, 自定义组, PivotField.Group, C#, Excel 数据透视表
+keywords: Aspose.Cells, 数据透视表, 离散分组, DiscreteGroupItem, PivotFieldGroupOptions, 对数据透视字段项分组, 自定义组, PivotField.Group, C#, Excel 数据透视表
 type: docs
 weight: 90
 url: /zh/net/discrete-group-pivot-fields/
@@ -11,12 +11,12 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## **可能的适用场景**
-- 自动分组根据数据类型收集项目，例如将日期归入月份和季度，或将数字归入数值区间。离散分组解决的是相反的问题，它将特定的、互不相关的项目收集到自定义命名组中，例如将产品归入水果和蔬菜组、将商店归入区域组或将账户归入分区组。Aspose.Cells 通过 `DiscreteGroupItem` 类和 `PivotFieldGroupOptions.DiscreteGroupItems` 属性提供离散分组功能。
-- `DiscreteGroupItem` 由一个组名及属于该组的项目组成。可以通过两种方式标识这些项目：按名称（`new DiscreteGroupItem("fruit", new string[] { "grape", "cherry" })`），或按其在源数据中的从零开始的位置（`new DiscreteGroupItem("fruit", new int[] { 0, 3 })`）。两种形式会产生相同的结果。
+- 自动分组根据数据类型收集项，例如将日期归入月份和季度，或将数字归入数值区间。离散分组解决的是相反的问题，它将特定的、互不相关的项收集到自定义命名组中，例如将产品归入水果和蔬菜组、将商店归入区域组或将账户归入分区组。Aspose.Cells 通过 `DiscreteGroupItem` 类和 `PivotFieldGroupOptions.DiscreteGroupItems` 属性提供离散分组功能。
+- `DiscreteGroupItem` 由一个组名及属于该组的项组成。可以通过两种方式标识这些项：按名称（`new DiscreteGroupItem("fruit", new string[] { "grape", "cherry" })`），或按其在源数据中的从零开始的位置（`new DiscreteGroupItem("fruit", new int[] { 0, 3 })`）。两种形式会产生相同的结果。
 - 通过将选项传递给 `PivotField.Group(PivotFieldGroupOptions)`，可对数据透视表行区域或列区域中的字段应用离散分组。
 
-## **按项目名称对数据透视表字段项目进行分组**
-以下示例构建一个小型销售列表（产品、日期和金额），并基于该列表创建数据透视表：将 `product` 放在行区域，将 `date` 放在列区域，将 `amount` 放在数据区域；然后按项目名称定义两个自定义组，即水果（葡萄、樱桃）和蔬菜（胡萝卜、土豆）。结果采用两级行布局：组名位于外层级别，原始项目嵌套在其下，从而可以按自定义组和单个项目分别查看趋势。
+## **按项名称对数据透视字段项进行分组**
+以下示例构建一个小型销售列表（产品、日期和金额），并基于该列表创建数据透视表：将 `product` 放在行区域，将 `date` 放在列区域，将 `amount` 放在数据区域；然后按项名称定义两个自定义组，即水果（葡萄、樱桃）和蔬菜（胡萝卜、土豆）。结果采用两级行布局：组名位于外层级别，原始项嵌套在其下，从而可以按自定义组和单个项分别查看趋势。
 
 ```csharp
 using Aspose.Cells;
@@ -60,8 +60,8 @@ wb.Save("outputDiscreteGroupPivotField.xlsx");
 
 执行 `CalculateData()` 后，数据透视表的行区域显示水果（葡萄 50、樱桃 80）和蔬菜（胡萝卜 60、土豆 70），总计为 260；列标签仍保留四个日期（2/5/2021、3/8/2022、4/10/2023、5/16/2024）。
 
-## **按项目索引对数据透视表字段项目进行分组**
-当项目名称较长或已经本地化时，可以使用 `DiscreteGroupItem` 的第二个构造函数按索引标识项目。这些索引是项目在源数据中出现顺序下的从零开始的位置，而不是按字母顺序排列的位置。在上述示例数据中，葡萄是项目 0，胡萝卜是项目 1，土豆是项目 2，樱桃是项目 3，因此水果组为 `{ 0, 3 }`，蔬菜组为 `{ 1, 2 }`。结果与按名称分组的示例完全相同。
+## **按项索引对数据透视字段项进行分组**
+当项名称较长或已经本地化时，可以使用 `DiscreteGroupItem` 的第二个构造函数按索引标识项。这些索引是项在源数据中出现顺序下的从零开始的位置，而不是按字母顺序排列的位置。在上述示例数据中，葡萄是项 0，胡萝卜是项 1，土豆是项 2，樱桃是项 3，因此水果组为 `{ 0, 3 }`，蔬菜组为 `{ 1, 2 }`。结果与按名称分组的示例完全相同。
 
 ```csharp
 using Aspose.Cells;
@@ -107,7 +107,7 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 ## **注意**
 
 {{% alert color="primary" %}}
-- 未分配到任何自定义组的项目不会丢失。它们仍保留在数据透视表中，与自定义组处于同一级别，每个项目均作为独立的单项目条目存在。在上述示例中，仅定义水果组时，胡萝卜和土豆仍会作为独立条目保留在行区域中，并与水果组并列。
+- 未分配到任何自定义组的项不会丢失。它们仍保留在数据透视表中，与自定义组处于同一级别，每个项均作为独立的单项条目存在。在上述示例中，仅定义水果组时，胡萝卜和土豆仍会作为独立条目保留在行区域中，并与水果组并列。
 - `PivotFieldGroupOptions.NewPivotField` 属性控制离散分组的布局。其默认值为 true，此时会将分组后的字段作为新的外层字段添加到原字段旁边，从而产生上述两级布局（`RowFields` 增至 2）。将其设为 false 则会改为替换原字段，此时行区域仅显示一个级别，其中只包含组名及其汇总值，即水果 130（50 + 80）和蔬菜 130（60 + 70）。
 - `DiscreteGroupItem` 基于名称和基于索引的构造函数可以在同一个 `DiscreteGroupItems` 数组中混合使用。
 {{% /alert %}}
@@ -118,5 +118,6 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [按标签或值筛选数据透视表](/cells/zh/net/filter-by-label-or-value-of-pivot-table/)
 - [为数据透视表应用样式](/cells/zh/net/apply-style-to-pivot-table/)
 - [刷新数据透视表](/cells/zh/net/refresh-pivot-table/)
+- [展开和折叠数据透视字段项](/cells/zh/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

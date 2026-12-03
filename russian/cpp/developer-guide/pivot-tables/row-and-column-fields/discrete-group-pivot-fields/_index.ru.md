@@ -1,5 +1,5 @@
 ---
-title: Дискретная группировка элементов полей сводной таблицы
+title: Дискретная группировка элементов поля сводной таблицы
 linktitle: Дискретная группировка
 description: Узнайте, как группировать элементы полей сводной таблицы в пользовательские группы с заданными именами, например «фрукты» и «овощи», с помощью DiscreteGroupItem и PivotFieldGroupOptions.DiscreteGroupItems в Aspose.Cells for C++.
 keywords: Aspose.Cells for C++, сводная таблица, дискретная группировка, DiscreteGroupItem, PivotFieldGroupOptions, группировка элементов сводной таблицы, пользовательские группы, PivotField.Group, C++, сводная таблица Excel
@@ -133,5 +133,6 @@ int main() {
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Применение стиля к сводной таблице](/cells/ru/cpp/apply-style-to-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/cpp/refresh-pivot-table/)
+- [Разворачивание и сворачивание элементов полей сводной таблицы](/cells/ru/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

@@ -288,7 +288,7 @@ int main() {
 ## **İlgili Makaleler**
 - [Özet Tabloları Etiket veya Değere Göre Filtreleme](/cells/tr/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tabloya Satır ve Sütun Alanları Ekleme](/cells/tr/cpp/pivot-table-add-row-and-column-fields/)
-- [Özet Tablodaki Özet Alanlarını Gruplandırma](/cells/tr/cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/cpp/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tabloyu Yenileme](/cells/tr/cpp/refresh-pivot-table/)
 - [Özet Tabloya Sayfa Alanı Ekleme](/cells/tr/cpp/add-page-field-in-pivot-table/)
 

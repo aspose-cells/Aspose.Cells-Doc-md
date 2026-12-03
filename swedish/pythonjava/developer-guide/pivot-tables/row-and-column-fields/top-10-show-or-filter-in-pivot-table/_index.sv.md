@@ -24,7 +24,7 @@ Den klassiska AutoShow-funktionen konfigureras med ett enda anrop till `PivotFie
 Rangordningen kan utgå från ett värdefält eller från fältet självt. Det finns två naturliga varianter, som visas nedan.
 
 ### **Rangordna efter ett värdefält**
-Rangordna radfältets objekt efter ett vanligt värdefält, till exempel "Summa av försäljning". Följande exempel bygger en pivottabell med ett radfält (`Sport`) och ett datafält (`Sales`) och visar sedan de två sporten med högst försäljning. `rankBy` är 0 eftersom "Summa av försäljning" är datafältet med index 0.
+Rangordna radfältets objekt efter ett vanligt värdefält, till exempel "Summa av försäljning". Följande exempel bygger en pivottabell med ett radfält (`Sport`) och ett datafält (`Sales`) och visar sedan de två sporterna med högst försäljning. `rankBy` är 0 eftersom "Summa av försäljning" är datafältet med index 0.
 
 ```python
 import jpype
@@ -56,7 +56,7 @@ jpype.shutdownJVM()
 ```
 
 ### **Rangordna efter fältet självt**
-Ett fält kan också rangordna sina egna objekt – ange -1 som `rankBy`. För denna variant behövs inget extra datafält; fältet behöver bara finnas i rad- eller kolumnområdet. Följande exempel visar de tre lägst rankade sporten enligt fältet självt. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `Top10AutoShowSettings.getRankBy()` läser tillbaka -1.
+Ett fält kan också rangordnas efter sig självt – ange -1 som `rankBy`. För denna variant behövs inget extra datafält; fältet behöver bara finnas i rad- eller kolumnområdet. Följande exempel visar de tre lägst rankade sporterna enligt fältet självt. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `Top10AutoShowSettings.getRankBy()` läser tillbaka -1.
 
 ```python
 import jpype
@@ -113,7 +113,7 @@ De fyra egenskaperna motsvarar de klassiska AutoShow-attributen som skrivs till 
 
 {{% alert color="primary" %}}
 - De direkta `PivotField`-åtkomstmetoderna `isAutoShow()`, `isAscendShow()`, `getAutoShowCount()` och `getAutoShowField()` har markerats som föråldrade. Använd `Top10AutoShowSettings`-objektet i stället: `PivotField.isAutoShow()` blir `Top10AutoShowSettings.isAutoShow()`, `PivotField.isAscendShow()` blir `Top10AutoShowSettings.isTop()`, `PivotField.getAutoShowCount()` blir `Top10AutoShowSettings.getAutoShowCount()` och `PivotField.getAutoShowField()` blir `Top10AutoShowSettings.getRankBy()`. Det stödda sättet att ändra inställningarna är metoden `top10AutoShow()`.
-- `top10AutoShow` fungerar med rad- och kolumnfält. Ett fält som endast finns i sidområdet (filterområdet) kan inte rangordnas på detta sätt eftersom dess objekt inte placeras i pivottabellens brödtext.
+- `top10AutoShow` fungerar med rad- och kolumnfält. Ett fält som endast finns i sidområdet (filterområdet) kan inte rangordnas på detta sätt eftersom dess objekt inte placeras i pivottabellområdet.
 {{% /alert %}}
 
 ## **Excel 2007-365: topp 10-filter (filterTop10)**

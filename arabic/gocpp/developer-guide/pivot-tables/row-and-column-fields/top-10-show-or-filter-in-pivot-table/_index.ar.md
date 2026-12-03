@@ -218,6 +218,6 @@ func main() {
 {{% /alert %}}
 
 ## **مقالات ذات صلة**
-- [تجميع حقول Pivot في جدول محوري](/cells/ar/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/go-cpp/group-pivot-fields-in-the-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

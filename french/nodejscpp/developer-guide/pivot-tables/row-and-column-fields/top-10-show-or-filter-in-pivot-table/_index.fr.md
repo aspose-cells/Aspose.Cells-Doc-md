@@ -1,6 +1,6 @@
 ---
-title: Afficher ou filtrer le Top 10 dans un tableau croisé dynamique
-linktitle: Afficher ou filtrer le Top 10 dans un tableau croisé dynamique
+title: Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique
+linktitle: Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique
 description: Découvrez comment afficher uniquement les éléments les mieux ou les moins bien classés d'un champ de tableau croisé dynamique dans Aspose.Cells for Node.js via C++. Cet article présente la méthode Top10AutoShow d'Excel 97-2003, la lecture des options avec Top10AutoShowSettings et le filtre Top 10 d'Excel 2007-365 via FilterTop10.
 keywords: Aspose.Cells, Node.js via C++, tableau croisé dynamique, top 10, affichage automatique, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, Node.js
 type: docs
@@ -28,7 +28,6 @@ Classez les éléments du champ de ligne en fonction d'un champ de valeurs stand
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Classer selon le champ lui-même**
@@ -120,7 +118,6 @@ Dans les versions modernes d'Excel, Top 10 est disponible sous forme de filtre d
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}

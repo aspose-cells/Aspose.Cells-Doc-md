@@ -128,10 +128,11 @@ int main() {
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in einer PivotTable gruppieren](/cells/de/cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/cpp/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen- und Spaltenfelder zu einer PivotTable hinzufügen](/cells/de/cpp/pivot-table-add-row-and-column-fields/)
 - [PivotTables nach Bezeichnung oder Wert filtern](/cells/de/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Stil auf eine PivotTable anwenden](/cells/de/cpp/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/cpp/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

@@ -122,5 +122,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 - [Filtering Pivot Tables by Label or Value](/cells/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Apply Style to Pivot Table](/cells/python-net/apply-style-to-pivot-table/)
 - [Refresh Pivot Table](/cells/python-net/refresh-pivot-table/)
+- [Expand and Collapse Pivot Field Items](/cells/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

@@ -128,10 +128,11 @@ int main() {
 {{% /alert %}}
 
 ## **İlgili Makaleler**
-- [Özet Tablosunda Pivot Alanlarını Gruplandırma](/cells/tr/cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/cpp/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekleme](/cells/tr/cpp/pivot-table-add-row-and-column-fields/)
 - [Etiket veya Değere Göre Özet Tablolarını Filtreleme](/cells/tr/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Stil Uygulama](/cells/tr/cpp/apply-style-to-pivot-table/)
 - [Özet Tablosunu Yenileme](/cells/tr/cpp/refresh-pivot-table/)
+- [Pivot Alanı Öğelerini Genişletme ve Daraltma](/cells/tr/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

@@ -28,7 +28,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **フィールド自体によるランキング**
@@ -120,7 +118,6 @@ console.log("Ranking data field index: " + settings.getRankBy());
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}
@@ -158,7 +154,7 @@ workbook.save("output-top10-filter.xlsx");```
 ## **関連記事**
 - [ラベルまたは値によるピボットテーブルのフィルター](/cells/ja/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルに行と列のフィールドを追加](/cells/ja/nodejs-cpp/pivot-table-add-row-and-column-fields/)
-- [ピボットテーブルでピボットフィールドをグループ化](/cells/ja/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルの更新](/cells/ja/nodejs-cpp/refresh-pivot-table/)
 - [ピボットテーブルにページフィールドを追加](/cells/ja/nodejs-cpp/add-page-field-in-pivot-table/)
 

@@ -159,7 +159,7 @@ func main() {
 ```
 
 ## **İlgili Makaleler**
-- [Özet Tablo'da Özet Alanlarını Gruplandır](/cells/tr/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/go-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablo'da İlk 10 Göster veya Filtrele](/cells/tr/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Dilimi Güncelleme](/cells/tr/go-cpp/updating-slicer/)
 

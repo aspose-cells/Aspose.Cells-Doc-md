@@ -1,5 +1,5 @@
 ---
-title: Agrupación discreta de elementos de campos de tablas dinámicas
+title: Agrupación discreta de elementos de campos de tabla dinámica
 linktitle: Agrupación discreta
 description: Aprenda a agrupar elementos de campos de tablas dinámicas en grupos personalizados con nombres, como frutas y verduras, mediante DiscreteGroupItem y PivotFieldGroupOptions.discreteGroupItems en Aspose.Cells for JavaScript via C++.
 keywords: Aspose.Cells, tabla dinámica, agrupación discreta, DiscreteGroupItem, PivotFieldGroupOptions, agrupar elementos de campos de tablas dinámicas, grupos personalizados, PivotField.group, Aspose.Cells for JavaScript via C++, tabla dinámica de Excel
@@ -187,5 +187,6 @@ Cuando los nombres de los elementos son largos o están traducidos, el segundo c
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Aplicar estilo a la tabla dinámica](/cells/es/javascript-cpp/apply-style-to-pivot-table/)
 - [Actualizar la tabla dinámica](/cells/es/javascript-cpp/refresh-pivot-table/)
+- [Expandir y contraer elementos de campos de tabla dinámica](/cells/es/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## **可能的用途场景**
-- 对透视字段分组非常有用，当数据透视表的行或列字段包含许多不同的项目时，例如包含数百个日期的日期字段或包含许多分散值的数字字段。分组会将这些项目合并为有意义的分段：日期合并为月份、季度和年份，数字合并为诸如 0-1、2-3、4-5 的范围。这使得大型数据透视表更紧凑、更易于分析。Aspose.Cells 通过 `PivotField.Group()` 方法（按数据类型自动分组）和 `PivotField.Group(PivotFieldGroupOptions)`（自定义分组选项）提供此功能。
+- 对透视字段分组非常有用，当数据透视表的行或列字段包含许多不同的项时，例如包含数百个日期的日期字段或包含许多分散值的数字字段。分组会将这些项合并为有意义的分段：日期合并为月份、季度和年份，数字合并为诸如 0-1、2-3、4-5 的范围。这使得大型数据透视表更紧凑、更易于分析。Aspose.Cells 通过 `PivotField.Group()` 方法（按数据类型自动分组）和 `PivotField.Group(PivotFieldGroupOptions)`（自定义分组选项）提供此功能。
 - 日期分组会将单个日期汇总到更大的周期，例如天、月、季度和年，并构建时间层次结构（例如年、季度、月）。随时间变化的趋势可以一目了然，每个周期级别在数据透视表的行或列区域中成为其自己的透视字段。
 - 分组仅适用于放置在数据透视表行或列区域中的字段。数据（值）字段不能直接分组。要对这样的字段进行分组，必须先将其添加到数据透视表的行或列区域。
 
@@ -116,6 +116,6 @@ int main() {
 - [在数据透视表中添加页面字段](/cells/zh/cpp/add-page-field-in-pivot-table/)
 - [对数据透视表应用样式](/cells/zh/cpp/apply-style-to-pivot-table/)
 - [刷新数据透视表](/cells/zh/cpp/refresh-pivot-table/)
-- [数据透视表字段项目的离散分组](/cells/zh/cpp/discrete-group-pivot-fields/)
+- [数据透视字段项的离散分组](/cells/zh/cpp/discrete-group-pivot-fields/)
 
 {{< app/cells/assistant language="cpp" >}}

@@ -97,6 +97,7 @@ wb.Save("outputNumberGroupPivotField.xlsx");
 - [Lägg till sidfält i pivottabell](/cells/sv/net/add-page-field-in-pivot-table/)
 - [Tillämpa stil på pivottabell](/cells/sv/net/apply-style-to-pivot-table/)
 - [Uppdatera pivottabell](/cells/sv/net/refresh-pivot-table/)
-- [Diskret gruppering av poster i pivotfält](/cells/sv/net/discrete-group-pivot-fields/)
+- [Diskret gruppering av objekt i pivotfält](/cells/sv/net/discrete-group-pivot-fields/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

@@ -1,7 +1,7 @@
 ---
 title: Mostrar o filtrar los 10 principales en una tabla dinámica
 linktitle: Mostrar o filtrar top 10
-description: Aprenda a mostrar únicamente los elementos con la clasificación más alta o más baja de un campo de tabla dinámica en Aspose.Cells for .Net. Este artículo cubre el método Top10AutoShow de Excel 97-2003, la lectura de las opciones con Top10AutoShowSettings y el filtro de los 10 principales de Excel 2007-365 mediante FilterTop10.
+description: Aprenda a mostrar únicamente los elementos con la clasificación más alta o más baja de un campo de tabla dinámica en Aspose.Cells for .NET. Este artículo cubre el método Top10AutoShow de Excel 97-2003, la lectura de las opciones con Top10AutoShowSettings y el filtro de los 10 principales de Excel 2007-365 mediante FilterTop10.
 keywords: Aspose.Cells, .NET, tabla dinámica, 10 principales, mostrar automáticamente, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, C#
 type: docs
 weight: 20
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## **Posibles escenarios de uso**
-Una tabla dinámica que enumera todos los elementos de un campo de fila puede resultar difícil de leer cuando dicho campo contiene decenas de miembros. Un informe de los 10 principales conserva solo los elementos con la clasificación más alta o más baja, que es exactamente lo que necesitan los informes de clasificación, como «5 productos principales por ingresos» o «3 regiones con peor clasificación por número de ventas». Aspose.Cells admite dos mecanismos para esta operación, que corresponden a dos generaciones de Microsoft Excel.
+Una tabla dinámica que enumera todos los elementos de un campo de fila puede resultar difícil de leer cuando dicho campo contiene decenas de miembros. Un informe de los 10 principales conserva solo los elementos con la clasificación más alta o más baja, que es exactamente lo que necesitan los informes de clasificación, como «5 productos principales por ingresos» o «3 regiones con la clasificación más baja por número de ventas». Aspose.Cells admite dos mecanismos para esta operación, que corresponden a dos generaciones de Microsoft Excel.
 - **AutoShow de Excel 97-2003** — el método `PivotField.Top10AutoShow()`. Esta es la opción clásica «Mostrar los N elementos superiores/inferiores», almacenada directamente en el campo de la tabla dinámica. Funciona en todas las versiones de Excel, tanto antiguas como modernas, porque forma parte del formato original de las tablas dinámicas.
 - **Filtro de los 10 principales de Excel 2007-365** — el método `PivotField.FilterTop10()`. Este es el filtro moderno de los 10 principales por valor que se encuentra en «Filtros de valores, 10 principales...» del menú del campo. Se almacena como un objeto `PivotFilter` adjunto al campo y ofrece una clasificación basada en el número de elementos o en porcentajes.
 

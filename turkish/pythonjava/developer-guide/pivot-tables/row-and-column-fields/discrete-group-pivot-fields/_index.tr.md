@@ -144,10 +144,11 @@ jpype.shutdownJVM()
 {{% /alert %}}
 
 ## **İlgili Makaleler**
-- [Özet Tablosunda Özet Alanlarını Gruplandırma](/cells/tr/python-java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/python-java/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekleme](/cells/tr/python-java/pivot-table-add-row-and-column-fields/)
 - [Etikete veya Değere Göre Özet Tablolarını Filtreleme](/cells/tr/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Stil Uygulama](/cells/tr/python-java/apply-style-to-pivot-table/)
 - [Özet Tablosunu Yenileme](/cells/tr/python-java/refresh-pivot-table/)
+- [Pivot Alanı Öğelerini Genişletme ve Daraltma](/cells/tr/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

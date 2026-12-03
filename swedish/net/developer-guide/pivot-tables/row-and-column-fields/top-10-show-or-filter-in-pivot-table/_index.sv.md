@@ -12,19 +12,19 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 ## **Möjliga användningsscenarier**
 En pivottabell som listar alla objekt i ett radfält kan vara svårläst när fältet har dussintals medlemmar. En topp 10-rapport behåller endast de högst eller lägst rangordnade objekten, vilket är precis vad rapporter med rangordning behöver – "topp 5 produkter efter intäkt" eller "de tre lägsta regionerna efter antal försäljningar". Aspose.Cells stöder två mekanismer för detta, som motsvarar två generationer av Microsoft Excel.
-- **Automatisk visning i Excel 97-2003** – metoden `PivotField.Top10AutoShow()`. Detta är den klassiska inställningen "Visa de översta/understa N objekten" som lagras direkt i pivotfältet. Den fungerar i alla Excel-versioner, både äldre och nyare, eftersom den ingår i det ursprungliga pivottabellformatet.
+- **Excel 97-2003 AutoShow** – metoden `PivotField.Top10AutoShow()`. Detta är den klassiska inställningen "Visa de översta/understa N objekten" som lagras direkt i pivotfältet. Den fungerar i alla Excel-versioner, både äldre och nyare, eftersom den ingår i det ursprungliga pivottabellformatet.
 - **Topp 10-filter i Excel 2007-365** – metoden `PivotField.FilterTop10()`. Detta är det moderna värdefiltret för topp 10 som finns under fältmenyns värdefilter. Det lagras som ett `PivotFilter`-objekt som är kopplat till fältet och erbjuder rangordning baserad på antal objekt respektive procent.
 
 ## **Visa topp 10 i Excel 97-2003 (Top10AutoShow)**
-Den klassiska funktionen för automatisk visning konfigureras med ett enda anrop till `PivotField.Top10AutoShow(bool isAutoShow, bool isTop, int count, int rankBy)`:
-- `isAutoShow` – aktiverar eller inaktiverar inställningen för automatisk visning i fältet.
+Den klassika AutoShow-funktionen konfigureras med ett enda anrop till `PivotField.Top10AutoShow(bool isAutoShow, bool isTop, int count, int rankBy)`:
+- `isAutoShow` – aktiverar eller inaktiverar AutoShow-inställningen i fältet.
 - `isTop` – `true` behåller de högst rangordnade objekten (Topp), medan `false` behåller de lägst rangordnade objekten (Botten).
 - `count` – hur många objekt som ska behållas, till exempel 10 för en klassisk topp 10-rapport.
 - `rankBy` – det nollbaserade indexet för **datfältet** vars värden rangordnar objekten. Ange -1 för att rangordna objekten efter fältet självt.
 Rangordningen kan baseras på ett värdefält eller på fältet självt. Det finns två vanliga varianter, som visas nedan.
 
 ### **Rangordna efter ett värdefält**
-Rangordna radfältets objekt efter ett vanligt värdefält, till exempel "Sum of Sales". Följande exempel skapar en pivottabell med ett radfält (`Sport`) och ett datfält (`Sales`) och visar sedan de två högst rangordnade sportgrupperna efter försäljning. `rankBy` är 0 eftersom "Sum of Sales" är datfältet på index 0.
+Rangordna radfältets objekt efter ett vanligt värdefält, till exempel "Sum of Sales". Följande exempel skapar en pivottabell med ett radfält (`Sport`) och ett datfält (`Sales`) och visar sedan de två högst rangordnade sporterna efter försäljning. `rankBy` är 0 eftersom "Sum of Sales" är datfältet på index 0.
 
 ```csharp
 using System;
@@ -59,7 +59,7 @@ workbook.Save("output-top10-by-value-field.xlsx");
 ```
 
 ### **Rangordna efter fältet självt**
-Ett fält kan också rangordnas utifrån sina egna värden – ange -1 som `rankBy`. För denna variant behövs inget extra datfält; fältet behöver endast finnas i rad- eller kolumnområdet. Följande exempel visar de tre lägst rangordnade sportgrupperna, rangordnade efter fältet självt. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `Top10AutoShowSettings.RankBy` läser tillbaka värdet -1.
+Ett fält kan också rangordnas efter sig självt – ange -1 som `rankBy`. För denna variant behövs inget extra datfält; fältet behöver endast finnas i rad- eller kolumnområdet. Följande exempel visar de tre lägst rangordnade sporterna, rangordnade efter fältet självt. När inställningen sparas utelämnas attributet `rankBy` från pivottabellens XML eftersom -1 är formatets standardvärde, och `Top10AutoShowSettings.RankBy` läser tillbaka värdet -1.
 
 ```csharp
 using System;
@@ -94,7 +94,7 @@ workbook.Save("output-top10-by-field-itself.xlsx");
 ```
 
 ## **Läsa de aktuella inställningarna (Top10AutoShowSettings)**
-Egenskapen `PivotField.Top10AutoShowSettings` returnerar ett `PivotFieldTop10AutoShowSettings`-objekt som exponerar de inställningar för automatisk visning som för närvarande lagras i fältet. Använd den för att kontrollera hur objekt presenteras i en befintlig arbetsbok eller i en pivottabell som du nyss konfigurerat – även när arbetsboken har lästs in från en fil.
+Egenskapen `PivotField.Top10AutoShowSettings` returnerar ett `PivotFieldTop10AutoShowSettings`-objekt som exponerar de AutoShow-alternativ som för närvarande lagras i fältet. Använd den för att kontrollera hur objekt presenteras i en befintlig arbetsbok eller i en pivottabell som du nyss konfigurerat – även när arbetsboken har lästs in från en fil.
 
 ```csharp
 using System;
@@ -162,7 +162,7 @@ workbook.Save("output-top10-filter.xlsx");
 ```
 
 {{% alert color="primary" %}}
-`Top10AutoShow` och `FilterTop10` är två separata funktioner. Funktionen för automatisk visning skriver det klassiska attributet `autoShow` till pivotfältet och stöds av alla Excel-versioner från Excel 97 och framåt. `FilterTop10` skriver en modern `PivotFilter`-post, som kräver Excel 2007 eller senare. När en arbetsbok öppnas i en äldre Excel-version visar en pivottabell som använder det moderna filtret alla objekt. För dokument som måste överföras fram och tillbaka via äldre verktyg bör du använda `Top10AutoShow`; för moderna arbetsböcker bör du använda `FilterTop10` eftersom det kan kombineras med de andra värdefiltren.
+`Top10AutoShow` och `FilterTop10` är två separata funktioner. AutoShow skriver det klassiska attributet `autoShow` till pivotfältet och stöds av alla Excel-versioner från Excel 97 och framåt. `FilterTop10` skriver en modern `PivotFilter`-post, som kräver Excel 2007 eller senare. När en arbetsbok öppnas i en äldre Excel-version visar en pivottabell som använder det moderna filtret alla objekt. För dokument som måste överföras fram och tillbaka via äldre verktyg bör du använda `Top10AutoShow`; för moderna arbetsböcker bör du använda `FilterTop10` eftersom det kan kombineras med de andra värdefiltren.
 {{% /alert %}}
 
 ## **Relaterade artiklar**

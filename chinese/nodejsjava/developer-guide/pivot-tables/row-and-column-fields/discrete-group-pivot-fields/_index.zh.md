@@ -131,5 +131,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [按标签或值筛选数据透视表](/cells/zh/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 - [为数据透视表应用样式](/cells/zh/nodejs-java/apply-style-to-pivot-table/)
 - [刷新数据透视表](/cells/zh/nodejs-java/refresh-pivot-table/)
+- [展开和折叠数据透视字段项](/cells/zh/nodejs-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

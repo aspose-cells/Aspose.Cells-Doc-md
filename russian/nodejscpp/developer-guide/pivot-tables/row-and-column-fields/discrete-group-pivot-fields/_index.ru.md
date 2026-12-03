@@ -1,5 +1,5 @@
 ---
-title: Дискретная группировка элементов полей сводной таблицы
+title: Дискретная группировка элементов поля сводной таблицы
 linktitle: Дискретная группировка
 description: Узнайте, как группировать элементы полей сводной таблицы в пользовательские группы с именами, например фрукты и овощи, с помощью классов DiscreteGroupItem и свойства PivotFieldGroupOptions.DiscreteGroupItems в Aspose.Cells for Node.js via C++.
 keywords: Aspose.Cells, сводная таблица, дискретная группировка, DiscreteGroupItem, PivotFieldGroupOptions, группировать элементы сводной таблицы, пользовательские группы, PivotField.Group, Node.js, сводная таблица Excel
@@ -135,5 +135,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Применение стиля к сводной таблице](/cells/ru/nodejs-cpp/apply-style-to-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/nodejs-cpp/refresh-pivot-table/)
+- [Разворачивание и сворачивание элементов полей сводной таблицы](/cells/ru/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

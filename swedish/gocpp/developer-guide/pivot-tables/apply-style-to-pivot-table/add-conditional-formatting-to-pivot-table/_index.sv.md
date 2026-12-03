@@ -286,6 +286,6 @@ func main() {
 
 ## **Relaterade artiklar**
 - [Formatera del av en pivottabell](/cells/sv/go-cpp/format-part-of-pivot-table/)
-- [Topp 10 Visa eller filtrera i pivottabell](/cells/sv/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/go-cpp/top-10-show-or-filter-in-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

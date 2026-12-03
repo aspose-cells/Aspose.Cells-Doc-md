@@ -1,7 +1,7 @@
 ---
 title: Özet Tablosunda İlk 10 Öğeyi Gösterme veya Filtreleme
 linktitle: İlk 10 Öğeyi Göster veya Filtrele
-description: Aspose.Cells for .Net kullanarak bir özet tablo alanında yalnızca en yüksek veya en düşük sıralı öğelerin nasıl gösterileceğini öğrenin. Bu makale; Excel 97-2003 için Top10AutoShow yöntemini, Top10AutoShowSettings ile seçenekleri okumayı ve Excel 2007-365 için FilterTop10 aracılığıyla İlk 10 filtresini ele alır.
+description: Aspose.Cells for .NET kullanarak bir özet tablo alanında yalnızca en yüksek veya en düşük sıralı öğelerin nasıl gösterileceğini öğrenin. Bu makale; Excel 97-2003 için Top10AutoShow yöntemini, Top10AutoShowSettings ile seçenekleri okumayı ve Excel 2007-365 için FilterTop10 aracılığıyla İlk 10 filtresini ele alır.
 keywords: Aspose.Cells, .NET, özet tablo, ilk 10, otomatik göster, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, C#
 type: docs
 weight: 20
@@ -168,7 +168,7 @@ workbook.Save("output-top10-filter.xlsx");
 ## **İlgili Makaleler**
 - [Özet Tablolarını Etikete veya Değere Göre Filtreleme](/cells/tr/net/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekle](/cells/tr/net/pivot-table-add-row-and-column-fields/)
-- [Özet Tablosundaki Özet Alanlarını Gruplayın](/cells/tr/net/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/net/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosunu Yenileyin](/cells/tr/net/refresh-pivot-table/)
 - [Özet Tablosuna Sayfa Alanı Ekle](/cells/tr/net/add-page-field-in-pivot-table/)
 

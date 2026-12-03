@@ -117,10 +117,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/python-net/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/python-net/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen- und Spaltenfelder zur PivotTable hinzufügen](/cells/de/python-net/pivot-table-add-row-and-column-fields/)
 - [PivotTables nach Beschriftung oder Wert filtern](/cells/de/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Stil auf eine PivotTable anwenden](/cells/de/python-net/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/python-net/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

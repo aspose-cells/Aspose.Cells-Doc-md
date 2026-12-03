@@ -144,10 +144,11 @@ jpype.shutdownJVM()
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/python-java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/python-java/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen- und Spaltenfelder in einer PivotTable hinzufügen](/cells/de/python-java/pivot-table-add-row-and-column-fields/)
 - [PivotTables nach Beschriftung oder Wert filtern](/cells/de/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Stil auf eine PivotTable anwenden](/cells/de/python-java/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/python-java/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

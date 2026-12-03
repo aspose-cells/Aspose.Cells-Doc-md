@@ -1,6 +1,6 @@
 ---
-title: Pivot‑Felder in der Pivot‑Tabelle gruppieren
-linktitle: Pivot‑Felder in der Pivot‑Tabelle gruppieren
+title: Pivot-Felder in der Pivot-Tabelle gruppieren
+linktitle: Pivot-Felder in der Pivot-Tabelle gruppieren
 description: Erfahren Sie, wie Sie Zeilen‑ und Spalten‑Pivot‑Felder in einer Pivot‑Tabelle in Datumsperioden wie Monate und Quartale sowie numerische Bereiche mithilfe von PivotField.group und PivotFieldGroupOptions in Aspose.Cells for JavaScript via C++ gruppieren.
 keywords: Aspose.Cells, Pivot‑Tabelle, Pivot‑Feld gruppieren, PivotField.group, PivotFieldGroupOptions, Datengruppierung, Zahlengruppierung, Monate, Quartale, numerischer Bereich, JavaScript via C++
 type: docs

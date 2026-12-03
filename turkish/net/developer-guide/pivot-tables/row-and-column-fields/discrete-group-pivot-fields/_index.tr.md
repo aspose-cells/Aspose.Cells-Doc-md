@@ -113,10 +113,11 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **İlgili Makaleler**
-- [Özet Tablosunda Pivot Alanlarını Gruplama](/cells/tr/net/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/net/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekleme](/cells/tr/net/pivot-table-add-row-and-column-fields/)
 - [Özet Tablolarını Etikete veya Değere Göre Filtreleme](/cells/tr/net/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Stil Uygulama](/cells/tr/net/apply-style-to-pivot-table/)
 - [Özet Tablosunu Yenileme](/cells/tr/net/refresh-pivot-table/)
+- [Pivot Alanı Öğelerini Genişletme ve Daraltma](/cells/tr/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

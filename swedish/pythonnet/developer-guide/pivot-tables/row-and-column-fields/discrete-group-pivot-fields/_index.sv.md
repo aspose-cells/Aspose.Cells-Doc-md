@@ -1,5 +1,5 @@
 ---
-title: Diskret gruppering av pivotfältsobjekt
+title: Diskret gruppering av objekt i pivotfält
 linktitle: Diskret gruppering
 description: Lär dig hur du grupperar pivotfältsobjekt i anpassade grupper med egna namn, till exempel frukt och grönsaker, med DiscreteGroupItem och pivot_field_group_options.discrete_group_items i Aspose.Cells for Python via .NET.
 keywords: Aspose.Cells for Python via .NET, pivottabell, diskret gruppering, DiscreteGroupItem, PivotFieldGroupOptions, gruppering av pivotobjekt, anpassade grupper, PivotField.group, Python, Excel-pivottabell
@@ -122,5 +122,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Tillämpa format på pivottabell](/cells/sv/python-net/apply-style-to-pivot-table/)
 - [Uppdatera pivottabell](/cells/sv/python-net/refresh-pivot-table/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

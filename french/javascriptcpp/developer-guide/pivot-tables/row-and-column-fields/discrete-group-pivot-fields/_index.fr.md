@@ -1,5 +1,5 @@
 ---
-title: Regroupement discret des éléments des champs de tableau croisé dynamique
+title: Regroupement discret des éléments d’un champ de tableau croisé dynamique
 linktitle: Regroupement discret
 description: Découvrez comment regrouper les éléments des champs de tableau croisé dynamique dans des groupes personnalisés nommés, tels que « fruits » et « légumes », à l’aide de DiscreteGroupItem et PivotFieldGroupOptions.discreteGroupItems dans Aspose.Cells for JavaScript via C++.
 keywords: Aspose.Cells, tableau croisé dynamique, regroupement discret, DiscreteGroupItem, PivotFieldGroupOptions, regrouper les éléments des champs de tableau croisé dynamique, groupes personnalisés, PivotField.group, Aspose.Cells for JavaScript via C++, tableau croisé dynamique Excel
@@ -187,5 +187,6 @@ Lorsque les noms des éléments sont longs ou localisés, le second constructeur
 - [Filtrer les tableaux croisés dynamiques par libellé ou par valeur](/cells/fr/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Appliquer un style à un tableau croisé dynamique](/cells/fr/javascript-cpp/apply-style-to-pivot-table/)
 - [Actualiser un tableau croisé dynamique](/cells/fr/javascript-cpp/refresh-pivot-table/)
+- [Développer et réduire les éléments de champ de tableau croisé dynamique](/cells/fr/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

@@ -98,5 +98,6 @@ wb.Save("outputNumberGroupPivotField.xlsx");
 - [Formatvorlage auf Pivot-Tabelle anwenden](/cells/de/net/apply-style-to-pivot-table/)
 - [Pivot-Tabelle aktualisieren](/cells/de/net/refresh-pivot-table/)
 - [Diskrete Gruppierung von Pivot-Feldelementen](/cells/de/net/discrete-group-pivot-fields/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

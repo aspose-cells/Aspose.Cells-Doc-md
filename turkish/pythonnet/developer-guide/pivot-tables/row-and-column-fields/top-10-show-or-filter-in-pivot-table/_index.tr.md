@@ -150,7 +150,7 @@ workbook.save("output-top10-filter.xlsx")
 ## **İlgili Makaleler**
 - [Özet Tabloları Etikete veya Değere Göre Filtreleme](/cells/tr/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tablosuna Satır ve Sütun Alanları Ekleme](/cells/tr/python-net/pivot-table-add-row-and-column-fields/)
-- [Özet Tablosundaki Alanları Gruplandırma](/cells/tr/python-net/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/python-net/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tablosunu Yenileme](/cells/tr/python-net/refresh-pivot-table/)
 - [Özet Tablosuna Sayfa Alanı Ekleme](/cells/tr/python-net/add-page-field-in-pivot-table/)
 

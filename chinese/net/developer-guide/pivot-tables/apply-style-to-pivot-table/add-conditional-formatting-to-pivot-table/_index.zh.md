@@ -187,7 +187,7 @@ for (int i = 0; i < pivotTable.ConditionalFormats.Count; i++)
 ## **相关文章**
 - [向数据透视表应用样式](/cells/zh/net/apply-style-to-pivot-table/)
 - [格式化数据透视表的部分](/cells/zh/net/format-part-of-pivot-table/)
-- [在数据透视表中显示或筛选前 10](/cells/zh/net/top-10-show-or-filter-in-pivot-table/)
+- [在数据透视表中显示或筛选前 10 项](/cells/zh/net/top-10-show-or-filter-in-pivot-table/)
 - [按标签或数值筛选数据透视表](/cells/zh/net/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="csharp" >}}

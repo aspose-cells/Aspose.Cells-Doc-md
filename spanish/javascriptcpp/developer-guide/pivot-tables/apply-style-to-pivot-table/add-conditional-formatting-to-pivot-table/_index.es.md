@@ -207,7 +207,7 @@ AsposeCells.onReady().then(() => {
 ## **Artículos relacionados**
 - [Aplicar estilo a tabla dinámica](/cells/es/javascript-cpp/apply-style-to-pivot-table/)
 - [Formato de parte de una tabla dinámica](/cells/es/javascript-cpp/format-part-of-pivot-table/)
-- [Mostrar o filtrar los 10 principales en tabla dinámica](/cells/es/javascript-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/javascript-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

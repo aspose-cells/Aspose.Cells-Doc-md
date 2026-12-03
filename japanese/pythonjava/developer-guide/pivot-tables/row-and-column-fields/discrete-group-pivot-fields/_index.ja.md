@@ -144,10 +144,11 @@ jpype.shutdownJVM()
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブル内でピボットフィールドをグループ化する](/cells/ja/python-java/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/python-java/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルに行フィールドと列フィールドを追加する](/cells/ja/python-java/pivot-table-add-row-and-column-fields/)
 - [ラベルまたは値に基づいてピボットテーブルをフィルター処理する](/cells/ja/python-java/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルにスタイルを適用する](/cells/ja/python-java/apply-style-to-pivot-table/)
 - [ピボットテーブルを更新する](/cells/ja/python-java/refresh-pivot-table/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

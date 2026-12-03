@@ -182,10 +182,11 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 {{% /alert %}}
 
 ## **Связанные статьи**
-- [Группировка полей в сводной таблице](/cells/ru/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Группировка полей сводной таблицы](/cells/ru/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Добавление полей строк и столбцов в сводную таблицу](/cells/ru/javascript-cpp/pivot-table-add-row-and-column-fields/)
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Применение стиля к сводной таблице](/cells/ru/javascript-cpp/apply-style-to-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/javascript-cpp/refresh-pivot-table/)
+- [Разворачивание и сворачивание элементов полей сводной таблицы](/cells/ru/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

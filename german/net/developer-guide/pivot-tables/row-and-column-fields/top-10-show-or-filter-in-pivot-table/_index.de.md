@@ -1,7 +1,7 @@
 ---
 title: Top 10 in einer PivotTable anzeigen oder filtern
 linktitle: Top 10 anzeigen oder filtern
-description: Erfahren Sie, wie Sie in Aspose.Cells for .Net nur die am höchsten oder am niedrigsten rangierten Elemente eines Pivot-Felds in einer PivotTable anzeigen. Dieser Artikel behandelt die Methode Top10AutoShow in Excel 97-2003, das Lesen von Optionen mit Top10AutoShowSettings sowie den Top 10-Filter in Excel 2007-365 über FilterTop10.
+description: Erfahren Sie, wie Sie in Aspose.Cells for .NET nur die am höchsten oder am niedrigsten rangierten Elemente eines Pivot-Felds in einer PivotTable anzeigen. Dieser Artikel behandelt die Methode Top10AutoShow in Excel 97-2003, das Lesen von Optionen mit Top10AutoShowSettings sowie den Top 10-Filter in Excel 2007-365 über FilterTop10.
 keywords: Aspose.Cells, .NET, PivotTable, Top 10, automatische Anzeige, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, C#
 type: docs
 weight: 20
@@ -110,7 +110,7 @@ Console.WriteLine("Item count: " + settings.AutoShowCount);
 Console.WriteLine("Ranking data field index: " + settings.RankBy);
 ```
 
-Die vier Eigenschaften entsprechen den klassischen AutoShow-Attributen, die in das XML der PivotTable geschrieben werden (`autoShow`, `topAutoShow`, `itemPageCount`, `rankBy`). Daher entsprechen die zurückgelesenen Werte den Werten, die jede Excel-Version berücksichtigt.
+Die vier Eigenschaften entsprechen den klassischen AutoShow-Attributen, die in das XML der PivotTable geschrieben werden (`autoShow`, `topAutoShow`, `itemPageCount`, `rankBy`). Daher entsprechen die zurückgelesenen Werte den Werten, die von jeder Excel-Version berücksichtigt werden.
 
 ## **Hinweis**
 
@@ -168,7 +168,7 @@ workbook.Save("output-top10-filter.xlsx");
 ## **Verwandte Artikel**
 - [PivotTables nach Beschriftung oder Wert filtern](/cells/de/net/filter-by-label-or-value-of-pivot-table/)
 - [Zeilen- und Spaltenfelder zur PivotTable hinzufügen](/cells/de/net/pivot-table-add-row-and-column-fields/)
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/net/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/net/group-pivot-fields-in-the-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/net/refresh-pivot-table/)
 - [Seitenfeld zur PivotTable hinzufügen](/cells/de/net/add-page-field-in-pivot-table/)
 

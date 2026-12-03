@@ -1,6 +1,6 @@
 ---
-title: Özet Tablosunda Pivot Alanlarını Gruplandırma
-linktitle: Özet Tablosunda Pivot Alanlarını Gruplandırma
+title: Pivot Tablosunda Pivot Alanlarını Gruplama
+linktitle: Pivot Tablosunda Pivot Alanlarını Gruplama
 description: Aspose.Cells for JavaScript via C++ kullanarak PivotField.group ve PivotFieldGroupOptions ile bir özet tablosundaki satır ve sütun pivot alanlarının aylar ve çeyreklere gibi tarih dönemlerine ve sayısal aralıklara nasıl gruplandırılacağını öğrenin.
 keywords: Aspose.Cells, özet tablo, pivot alanını gruplandırma, PivotField.group, PivotFieldGroupOptions, tarih gruplandırma, sayısal gruplandırma, aylar, çeyrekler, sayısal aralık, JavaScript via C++
 type: docs

@@ -1,8 +1,8 @@
 ---
-title: Diskret gruppering av poster i pivotfält
+title: Diskret gruppering av objekt i pivotfält
 linktitle: Diskret gruppering
-description: Lär dig hur du grupperar poster i pivotfält till anpassade grupper med namn, till exempel frukt och grönsaker, med hjälp av DiscreteGroupItem och PivotFieldGroupOptions.DiscreteGroupItems i Aspose.Cells for .NET.
-keywords: Aspose.Cells, pivottabell, diskret gruppering, DiscreteGroupItem, PivotFieldGroupOptions, gruppera poster i pivotfält, anpassade grupper, PivotField.Group, C#, Excel-pivottabell
+description: Lär dig hur du grupperar objekt i pivotfält till anpassade grupper med namn, till exempel frukt och grönsaker, med hjälp av DiscreteGroupItem och PivotFieldGroupOptions.DiscreteGroupItems i Aspose.Cells for .NET.
+keywords: Aspose.Cells, pivottabell, diskret gruppering, DiscreteGroupItem, PivotFieldGroupOptions, gruppera objekt i pivotfält, anpassade grupper, PivotField.Group, C#, Excel-pivottabell
 type: docs
 weight: 90
 url: /sv/net/discrete-group-pivot-fields/
@@ -11,12 +11,12 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## **Möjliga användningsscenarier**
-- Automatisk gruppering samlar in poster efter datatyp, till exempel datum till månader och kvartal eller tal till intervall. Diskret gruppering löser det motsatta problemet genom att samla in specifika, orelaterade poster i anpassade grupper med namn, exempelvis produkter till frukt och grönsaker, butiker till regioner eller konton till zoner. Aspose.Cells erbjuder diskret gruppering med hjälp av klassen `DiscreteGroupItem` och egenskapen `PivotFieldGroupOptions.DiscreteGroupItems`.
-- En `DiscreteGroupItem` består av ett gruppnamn och de poster som tillhör det. Posterna kan identifieras på två sätt: antingen efter sina namn (`new DiscreteGroupItem("fruit", new string[] { "grape", "cherry" })`) eller efter sina nollbaserade positioner i källdatan (`new DiscreteGroupItem("fruit", new int[] { 0, 3 })`). Båda formerna ger samma resultat.
+- Automatisk gruppering samlar in objekt efter datatyp, till exempel datum till månader och kvartal eller tal till intervall. Diskret gruppering löser det motsatta problemet genom att samla in specifika, orelaterade objekt i anpassade grupper med namn, exempelvis produkter till frukt och grönsaker, butiker till regioner eller konton till zoner. Aspose.Cells erbjuder diskret gruppering med hjälp av klassen `DiscreteGroupItem` och egenskapen `PivotFieldGroupOptions.DiscreteGroupItems`.
+- En `DiscreteGroupItem` består av ett gruppnamn och de objekt som tillhör det. Objekten kan identifieras på två sätt: antingen efter sina namn (`new DiscreteGroupItem("fruit", new string[] { "grape", "cherry" })`) eller efter sina nollbaserade positioner i källdatan (`new DiscreteGroupItem("fruit", new int[] { 0, 3 })`). Båda formerna ger samma resultat.
 - Diskret gruppering tillämpas på ett fält i rad- eller kolumnområdet i pivottabellen genom att skicka grupperingsalternativet till `PivotField.Group(PivotFieldGroupOptions)`.
 
-## **Gruppera poster i pivotfält efter namn**
-Följande exempel bygger en liten försäljningslista (produkt, datum och belopp), skapar en pivottabell från den med `product` i radområdet, `date` i kolumnområdet och `amount` i dataområdet och definierar sedan två anpassade grupper efter namn: frukt (`grape`, `cherry`) och grönsaker (`carrot`, `potato`). Resultatet visar en layout med två nivåer i radområdet, där gruppnamnet utgör den yttre nivån och de ursprungliga posterna är nästlade under, så att trender kan utläsas för varje anpassad grupp och post.
+## **Gruppera objekt i pivotfält efter namn**
+Följande exempel bygger en liten försäljningslista (produkt, datum och belopp), skapar en pivottabell från den med `product` i radområdet, `date` i kolumnområdet och `amount` i dataområdet och definierar sedan två anpassade grupper efter namn: frukt (`grape`, `cherry`) och grönsaker (`carrot`, `potato`). Resultatet visar en layout med två nivåer i radområdet, där gruppnamnet utgör den yttre nivån och de ursprungliga objekten är nästlade under, så att trender kan utläsas för varje anpassad grupp och objekt.
 
 ```csharp
 using Aspose.Cells;
@@ -60,8 +60,8 @@ wb.Save("outputDiscreteGroupPivotField.xlsx");
 
 Efter `CalculateData()` visar pivottabellens radområde frukt (`grape` 50, `cherry` 80) och grönsak (`carrot` 60, `potato` 70) med totalsumman 260, och kolumnetiketterna behåller de fyra datumen (2/5/2021, 3/8/2022, 4/10/2023, 5/16/2024).
 
-## **Gruppera poster i pivotfält efter index**
-När postnamnen är långa eller lokaliserade identifierar den andra konstruktorvarianten av `DiscreteGroupItem` posterna efter index. Varje index är en nollbaserad position för en post i den ordning posterna förekommer i källdatan, inte i alfabetisk ordning. I dataexemplet ovan har `grape` index 0, `carrot` index 1, `potato` index 2 och `cherry` index 3, så fruktgruppen är `{ 0, 3 }` och grönsaksgruppen är `{ 1, 2 }`. Resultatet är identiskt med exemplet baserat på namn.
+## **Gruppera objekt i pivotfält efter index**
+När objektnamnen är långa eller lokaliserade identifierar den andra konstruktorvarianten av `DiscreteGroupItem` objekten efter index. Varje index är en nollbaserad position för ett objekt i den ordning objekten förekommer i källdatan, inte i alfabetisk ordning. I dataexemplet ovan har `grape` index 0, `carrot` index 1, `potato` index 2 och `cherry` index 3, så fruktgruppen är `{ 0, 3 }` och grönsaksgruppen är `{ 1, 2 }`. Resultatet är identiskt med exemplet baserat på namn.
 
 ```csharp
 using Aspose.Cells;
@@ -107,7 +107,7 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 ## **Obs!**
 
 {{% alert color="primary" %}}
-- Poster som inte tilldelas någon anpassad grupp försvinner inte. De stannar i pivottabellen på samma nivå som de anpassade grupperna och visas var för sig som enskilda poster. I exemplet ovan, där endast fruktgruppen definieras, visas `carrot` och `potato` som fristående poster i radområdet bredvid fruktgruppen.
+- Objekt som inte tilldelas någon anpassad grupp försvinner inte. De stannar i pivottabellen på samma nivå som de anpassade grupperna och visas var för sig som enskilda poster. I exemplet ovan, där endast fruktgruppen definieras, visas `carrot` och `potato` som fristående poster i radområdet bredvid fruktgruppen.
 - Egenskapen `PivotFieldGroupOptions.NewPivotField` styr layouten för diskret gruppering. Standardvärdet är `true`, vilket lägger till det grupperade fältet som ett nytt yttre fält bredvid det ursprungliga fältet och skapar den layout med två nivåer som visas ovan (`RowFields` växer till 2). Ställ in egenskapen på `false` för att i stället ersätta det ursprungliga fältet. Då visar radområdet en enda nivå med endast gruppnamnen och deras aggregerade värden: frukt 130 (50 + 80) och grönsak 130 (60 + 70).
 - De namn- och indexbaserade konstruktorvarianterna av `DiscreteGroupItem` kan kombineras inom samma `DiscreteGroupItems`-array.
 {{% /alert %}}
@@ -118,5 +118,6 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/net/filter-by-label-or-value-of-pivot-table/)
 - [Tillämpa format på pivottabellen](/cells/sv/net/apply-style-to-pivot-table/)
 - [Uppdatera pivottabellen](/cells/sv/net/refresh-pivot-table/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

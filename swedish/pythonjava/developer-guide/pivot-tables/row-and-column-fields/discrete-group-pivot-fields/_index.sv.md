@@ -149,5 +149,6 @@ jpype.shutdownJVM()
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Tillämpa formatering på pivottabellen](/cells/sv/python-java/apply-style-to-pivot-table/)
 - [Uppdatera pivottabell](/cells/sv/python-java/refresh-pivot-table/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

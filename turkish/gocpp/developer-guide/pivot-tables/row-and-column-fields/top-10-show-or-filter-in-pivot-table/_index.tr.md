@@ -218,6 +218,6 @@ Otomatik gösterim ayarları ile `FilterTop10` birbirinden ayrı iki özelliktir
 {{% /alert %}}
 
 ## **İlgili Makaleler**
-- [Özet Tablosunda Özet Alanlarını Gruplama](/cells/tr/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/go-cpp/group-pivot-fields-in-the-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

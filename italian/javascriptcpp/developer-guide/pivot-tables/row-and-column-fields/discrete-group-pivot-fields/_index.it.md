@@ -187,5 +187,6 @@ Quando i nomi degli elementi sono lunghi o localizzati, il secondo costruttore d
 - [Filtra le tabelle pivot in base all'etichetta o al valore](/cells/it/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Applica uno stile alla tabella pivot](/cells/it/javascript-cpp/apply-style-to-pivot-table/)
 - [Aggiorna la tabella pivot](/cells/it/javascript-cpp/refresh-pivot-table/)
+- [Espandere e comprimere gli elementi dei campi pivot](/cells/it/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

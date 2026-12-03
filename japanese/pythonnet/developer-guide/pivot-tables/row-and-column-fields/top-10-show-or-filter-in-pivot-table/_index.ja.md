@@ -150,7 +150,7 @@ workbook.save("output-top10-filter.xlsx")
 ## **関連記事**
 - [ラベルまたは値によるピボットテーブルのフィルター](/cells/ja/python-net/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルに行フィールドと列フィールドを追加](/cells/ja/python-net/pivot-table-add-row-and-column-fields/)
-- [ピボットテーブル内でピボットフィールドをグループ化](/cells/ja/python-net/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/python-net/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルの更新](/cells/ja/python-net/refresh-pivot-table/)
 - [ピボットテーブルにページフィールドを追加](/cells/ja/python-net/add-page-field-in-pivot-table/)
 

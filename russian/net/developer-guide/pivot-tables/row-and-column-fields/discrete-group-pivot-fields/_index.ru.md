@@ -118,5 +118,6 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/net/filter-by-label-or-value-of-pivot-table/)
 - [Применение стиля к сводной таблице](/cells/ru/net/apply-style-to-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/net/refresh-pivot-table/)
+- [Разворачивание и сворачивание элементов полей сводной таблицы](/cells/ru/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

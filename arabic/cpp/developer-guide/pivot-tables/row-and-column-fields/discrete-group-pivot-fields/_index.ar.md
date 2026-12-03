@@ -128,10 +128,11 @@ int main() {
 {{% /alert %}}
 
 ## **مقالات ذات صلة**
-- [تجميع حقول الجدول المحوري في الجدول المحوري](/cells/ar/cpp/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/cpp/group-pivot-fields-in-the-pivot-table/)
 - [إضافة حقول الصفوف والأعمدة في الجدول المحوري](/cells/ar/cpp/pivot-table-add-row-and-column-fields/)
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/cpp/filter-by-label-or-value-of-pivot-table/)
 - [تطبيق نمط على الجدول المحوري](/cells/ar/cpp/apply-style-to-pivot-table/)
 - [تحديث الجدول المحوري](/cells/ar/cpp/refresh-pivot-table/)
+- [توسيع عناصر حقول الجدول المحوري وطيها](/cells/ar/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

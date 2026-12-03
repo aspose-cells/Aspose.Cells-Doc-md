@@ -115,5 +115,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/java/filter-by-label-or-value-of-pivot-table/)
 - [Appliquer un style à un tableau croisé dynamique](/cells/fr/java/apply-style-to-pivot-table/)
 - [Actualiser le tableau croisé dynamique](/cells/fr/java/refresh-pivot-table/)
+- [Développer et réduire les éléments de champ de tableau croisé dynamique](/cells/fr/java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="java" >}}

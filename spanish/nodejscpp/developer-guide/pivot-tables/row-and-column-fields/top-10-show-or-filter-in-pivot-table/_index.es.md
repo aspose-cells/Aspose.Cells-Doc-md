@@ -1,5 +1,5 @@
 ---
-title: Mostrar o filtrar los 10 primeros en una tabla dinámica
+title: Mostrar o filtrar los 10 principales en una tabla dinámica
 linktitle: Mostrar o filtrar top 10
 description: Aprenda a mostrar únicamente los elementos con la clasificación más alta o más baja de un campo de tabla dinámica en Aspose.Cells for Node.js mediante C++. Este artículo explica el método Top10AutoShow de Excel 97-2003, cómo leer las opciones con Top10AutoShowSettings y el filtro de los 10 primeros de Excel 2007-365 mediante FilterTop10.
 keywords: Aspose.Cells, Node.js mediante C++, tabla dinámica, 10 primeros, visualización automática, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, Node.js
@@ -28,7 +28,6 @@ Clasifique los elementos de un campo de fila mediante un campo de valores conven
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Clasificar por el propio campo**
@@ -120,7 +118,6 @@ Las versiones modernas de Excel ofrecen un filtro de valores de los 10 primeros 
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}

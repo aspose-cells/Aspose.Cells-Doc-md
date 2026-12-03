@@ -216,6 +216,6 @@ Die AutoShow‑Einstellungen und `FilterTop10` sind zwei separate Funktionen. Au
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot‑Felder in der Pivot‑Tabelle gruppieren](/cells/de/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/go-cpp/group-pivot-fields-in-the-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

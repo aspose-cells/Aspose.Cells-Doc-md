@@ -155,8 +155,8 @@ func main() {
 ```
 
 ## **Relaterade artiklar**
-- [Gruppera pivottabellsfält i pivottabellen](/cells/sv/go-cpp/group-pivot-fields-in-the-pivot-table/)
-- [Topp 10 Visa eller filtrera i pivottabell](/cells/sv/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Gruppera pivotfält i pivottabellen](/cells/sv/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Uppdatera slicer](/cells/sv/go-cpp/updating-slicer/)
 
 {{< app/cells/assistant language="go" >}}

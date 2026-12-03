@@ -122,5 +122,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Применение стиля к сводной таблице](/cells/ru/python-net/apply-style-to-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/python-net/refresh-pivot-table/)
+- [Разворачивание и сворачивание элементов полей сводной таблицы](/cells/ru/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

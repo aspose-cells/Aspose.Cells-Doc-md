@@ -1,6 +1,6 @@
 ---
-title: تجميع حقول الجدول المحوري في الجدول المحوري
-linktitle: تجميع حقول الجدول المحوري في الجدول المحوري
+title: تجميع الحقول المحورية في الجدول المحوري
+linktitle: تجميع الحقول المحورية في الجدول المحوري
 description: تعلّم كيفية تجميع حقول الصفوف والأعمدة المحورية في جدول محوري إلى فترات زمنية مثل الأشهر والأرباع السنوية ونطاقات رقمية باستخدام PivotField.group و PivotFieldGroupOptions في Aspose.Cells for Python عبر Java.
 keywords: Aspose.Cells, جدول محوري, تجميع حقل محوري, PivotField.group, PivotFieldGroupOptions, تجميع التواريخ, تجميع الأرقام, أشهر, أرباع سنة, نطاق رقمي, Python
 type: docs

@@ -239,7 +239,7 @@ int main()
 ## **Articles associés**
 - [Appliquer un style à un tableau croisé dynamique](/cells/fr/cpp/apply-style-to-pivot-table/)
 - [Mettre en forme une partie d’un tableau croisé dynamique](/cells/fr/cpp/format-part-of-pivot-table/)
-- [Top 10 Afficher ou filtrer dans le tableau croisé dynamique](/cells/fr/cpp/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/cpp/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="cpp" >}}

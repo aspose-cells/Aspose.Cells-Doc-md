@@ -165,7 +165,7 @@ finally:
 ## **関連記事**
 - [ラベルまたは値によるピボットテーブルのフィルタリング](/cells/ja/python-java/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルの行および列フィールドの追加](/cells/ja/python-java/pivot-table-add-row-and-column-fields/)
-- [ピボットテーブル内でのピボットフィールドのグループ化](/cells/ja/python-java/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/python-java/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルの更新](/cells/ja/python-java/refresh-pivot-table/)
 - [ピボットテーブルにページフィールドを追加](/cells/ja/python-java/add-page-field-in-pivot-table/)
 

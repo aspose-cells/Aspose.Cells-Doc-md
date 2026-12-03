@@ -184,7 +184,7 @@ for (int i = 0; i < pivotTable.getConditionalFormats().getCount(); i++)
 ## **Artículos relacionados**
 - [Aplicar estilo a una tabla dinámica](/cells/es/java/apply-style-to-pivot-table/)
 - [Formatear parte de una tabla dinámica](/cells/es/java/format-part-of-pivot-table/)
-- [Top 10 mostrar o filtrar en tabla dinámica](/cells/es/java/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="java" >}}

@@ -182,10 +182,11 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブル内でピボットフィールドをグループ化](/cells/ja/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルに行フィールドと列フィールドを追加](/cells/ja/javascript-cpp/pivot-table-add-row-and-column-fields/)
 - [ラベルまたは値によるピボットテーブルのフィルター](/cells/ja/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルにスタイルを適用](/cells/ja/javascript-cpp/apply-style-to-pivot-table/)
 - [ピボットテーブルの更新](/cells/ja/javascript-cpp/refresh-pivot-table/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

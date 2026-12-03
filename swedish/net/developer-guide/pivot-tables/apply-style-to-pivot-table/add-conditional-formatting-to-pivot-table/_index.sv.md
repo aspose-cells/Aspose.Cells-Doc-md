@@ -187,7 +187,7 @@ for (int i = 0; i < pivotTable.ConditionalFormats.Count; i++)
 ## **Relaterade artiklar**
 - [Applicera stil på pivottabell](/cells/sv/net/apply-style-to-pivot-table/)
 - [Formatera del av en pivottabell](/cells/sv/net/format-part-of-pivot-table/)
-- [Topp 10 Visa eller filtrera i pivottabell](/cells/sv/net/top-10-show-or-filter-in-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/net/top-10-show-or-filter-in-pivot-table/)
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/net/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="csharp" >}}

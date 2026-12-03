@@ -166,7 +166,7 @@ finally:
 ## **مقالات ذات صلة**
 - [تصفية جداول محورية حسب التسمية أو القيمة](/cells/ar/python-java/filter-by-label-or-value-of-pivot-table/)
 - [إضافة حقول صف وعمود إلى جدول محوري](/cells/ar/python-java/pivot-table-add-row-and-column-fields/)
-- [تجميع حقول محورية في جدول محوري](/cells/ar/python-java/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/python-java/group-pivot-fields-in-the-pivot-table/)
 - [تحديث جدول محوري](/cells/ar/python-java/refresh-pivot-table/)
 - [إضافة حقل صفحة في جدول محوري](/cells/ar/python-java/add-page-field-in-pivot-table/)
 

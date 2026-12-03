@@ -1,5 +1,5 @@
 ---
-title: Diskret gruppering av pivotfältsobjekt
+title: Diskret gruppering av objekt i pivotfält
 linktitle: Diskret gruppering
 description: Lär dig hur du grupperar pivotfältsobjekt i anpassade grupper med egna namn, till exempel frukt och grönsaker, med DiscreteGroupItem och PivotFieldGroupOptions.getDiscreteGroupItems() i Aspose.Cells for Node.js via Java.
 keywords: Aspose.Cells, pivottabell, diskret gruppering, DiscreteGroupItem, PivotFieldGroupOptions, gruppera pivotfältsobjekt, anpassade grupper, PivotField.group, Aspose.Cells for Node.js via Java, Excel-pivottabell
@@ -131,5 +131,6 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 - [Tillämpa format på pivottabellen](/cells/sv/nodejs-java/apply-style-to-pivot-table/)
 - [Uppdatera pivottabellen](/cells/sv/nodejs-java/refresh-pivot-table/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/nodejs-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

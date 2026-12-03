@@ -193,7 +193,7 @@ for (let i = 0; i < conditionalFormats.getCount(); i++) {
 ## **Сопутствующие статьи**
 - [Применение стиля к сводной таблице](/cells/ru/nodejs-java/apply-style-to-pivot-table/)
 - [Форматирование части сводной таблицы](/cells/ru/nodejs-java/format-part-of-pivot-table/)
-- [Топ‑10 отображение или фильтрация в сводной таблице](/cells/ru/nodejs-java/top-10-show-or-filter-in-pivot-table/)
+- [Отображение или фильтрация топ-10 в сводной таблице](/cells/ru/nodejs-java/top-10-show-or-filter-in-pivot-table/)
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

@@ -244,7 +244,7 @@ jpype.shutdownJVM()
 ## **Relaterade artiklar**
 - [Applicera stil på pivottabell](/cells/sv/python-java/apply-style-to-pivot-table/)
 - [Formatera del av pivottabell](/cells/sv/python-java/format-part-of-pivot-table/)
-- [Top 10 visa eller filtrera i pivottabell](/cells/sv/python-java/top-10-show-or-filter-in-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/python-java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/python-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="python" >}}

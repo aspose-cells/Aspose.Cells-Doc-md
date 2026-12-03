@@ -182,10 +182,11 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 {{% /alert %}}
 
 ## **مقالات ذات صلة**
-- [تجميع الحقول في الجدول المحوري](/cells/ar/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
 - [إضافة حقول الصفوف والأعمدة إلى الجدول المحوري](/cells/ar/javascript-cpp/pivot-table-add-row-and-column-fields/)
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [تطبيق نمط على الجدول المحوري](/cells/ar/javascript-cpp/apply-style-to-pivot-table/)
 - [تحديث الجدول المحوري](/cells/ar/javascript-cpp/refresh-pivot-table/)
+- [توسيع عناصر حقول الجدول المحوري وطيها](/cells/ar/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

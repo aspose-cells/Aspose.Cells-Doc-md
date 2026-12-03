@@ -187,7 +187,7 @@ for (int i = 0; i < pivotTable.ConditionalFormats.Count; i++)
 ## **Artículos relacionados**
 - [Aplicar estilo a la tabla dinámica](/cells/es/net/apply-style-to-pivot-table/)
 - [Formatear parte de la tabla dinámica](/cells/es/net/format-part-of-pivot-table/)
-- [Top 10 mostrar o filtrar en tabla dinámica](/cells/es/net/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/net/top-10-show-or-filter-in-pivot-table/)
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/net/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="csharp" >}}

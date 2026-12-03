@@ -113,10 +113,11 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **مقالات ذات صلة**
-- [تجميع حقول الجدول المحوري في جدول محوري](/cells/ar/net/group-pivot-fields-in-the-pivot-table/)
+- [تجميع الحقول المحورية في الجدول المحوري](/cells/ar/net/group-pivot-fields-in-the-pivot-table/)
 - [إضافة حقول الصفوف والأعمدة إلى الجدول المحوري](/cells/ar/net/pivot-table-add-row-and-column-fields/)
 - [تصفية الجداول المحورية حسب التسمية أو القيمة](/cells/ar/net/filter-by-label-or-value-of-pivot-table/)
 - [تطبيق نمط على الجدول المحوري](/cells/ar/net/apply-style-to-pivot-table/)
 - [تحديث الجدول المحوري](/cells/ar/net/refresh-pivot-table/)
+- [توسيع عناصر حقول الجدول المحوري وطيها](/cells/ar/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

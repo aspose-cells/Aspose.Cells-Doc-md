@@ -189,7 +189,7 @@ for (let i = 0; i < pivotTable.getConditionalFormats().getCount(); i++) {
 ## **相关文档**
 - [为数据透视表应用样式](/cells/zh/nodejs-cpp/apply-style-to-pivot-table/)
 - [格式化数据透视表的部分](/cells/zh/nodejs-cpp/format-part-of-pivot-table/)
-- [数据透视表中的前 10 项显示或筛选](/cells/zh/nodejs-cpp/top-10-show-or-filter-in-pivot-table/)
+- [在数据透视表中显示或筛选前 10 项](/cells/zh/nodejs-cpp/top-10-show-or-filter-in-pivot-table/)
 - [按标签或数值筛选数据透视表](/cells/zh/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

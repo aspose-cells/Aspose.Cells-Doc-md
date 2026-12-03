@@ -1,5 +1,5 @@
 ---
-title: 在数据透视表中显示或筛选前 10 名
+title: 在数据透视表中显示或筛选前 10 项
 linktitle: 前10项显示/筛选
 description: 了解如何使用 Aspose.Cells for Node.js via C++，在数据透视字段中仅显示排名最高或最低的项目。本文介绍 Excel 97-2003 的 Top10AutoShow 方法、如何通过 Top10AutoShowSettings 读取选项，以及如何使用 FilterTop10 实现 Excel 2007-365 的前 10 名筛选。
 keywords: Aspose.Cells, Node.js via C++, 数据透视表, 前 10 名, 自动显示, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, Node.js
@@ -28,7 +28,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **按字段自身排名**
@@ -120,7 +118,6 @@ console.log("Ranking data field index: " + settings.getRankBy());
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}

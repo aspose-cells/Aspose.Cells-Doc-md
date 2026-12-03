@@ -1,6 +1,6 @@
 ---
-title: Afficher ou filtrer le Top 10 dans un tableau croisé dynamique
-linktitle: Afficher ou filtrer le Top 10 dans un tableau croisé dynamique
+title: Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique
+linktitle: Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique
 description: Découvrez comment afficher uniquement les éléments les mieux classés ou les moins bien classés d’un champ de tableau croisé dynamique dans Aspose.Cells for Java. Cet article couvre la méthode Top10AutoShow d’Excel 97-2003, la lecture des options avec Top10AutoShowSettings et le filtre Top 10 d’Excel 2007-365 via FilterTop10.
 keywords: Aspose.Cells, Java, tableau croisé dynamique, 10 premiers éléments, affichage automatique, top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, filterTop10, PivotFilterType, PivotField
 type: docs

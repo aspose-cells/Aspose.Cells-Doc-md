@@ -28,7 +28,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Ранжирование по самому полю**
@@ -120,7 +118,6 @@ console.log("Ranking data field index: " + settings.getRankBy());
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.COUNT, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}
@@ -158,7 +154,7 @@ workbook.save("output-top10-filter.xlsx");```
 ## **Связанные статьи**
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 - [Добавление полей строки и столбца в сводную таблицу](/cells/ru/nodejs-java/pivot-table-add-row-and-column-fields/)
-- [Группировка полей в сводной таблице](/cells/ru/nodejs-java/group-pivot-fields-in-the-pivot-table/)
+- [Группировка полей сводной таблицы](/cells/ru/nodejs-java/group-pivot-fields-in-the-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/nodejs-java/refresh-pivot-table/)
 - [Добавление поля страницы в сводную таблицу](/cells/ru/nodejs-java/add-page-field-in-pivot-table/)
 

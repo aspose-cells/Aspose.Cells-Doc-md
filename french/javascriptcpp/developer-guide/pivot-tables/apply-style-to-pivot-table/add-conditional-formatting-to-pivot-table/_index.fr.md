@@ -206,7 +206,7 @@ AsposeCells.onReady().then(() => {
 ## **Articles associés**
 - [Appliquer un style au tableau croisé dynamique](/cells/fr/javascript-cpp/apply-style-to-pivot-table/)
 - [Formater une partie du tableau croisé dynamique](/cells/fr/javascript-cpp/format-part-of-pivot-table/)
-- [Afficher ou filtrer le Top 10 dans le tableau croisé dynamique](/cells/fr/javascript-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/javascript-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

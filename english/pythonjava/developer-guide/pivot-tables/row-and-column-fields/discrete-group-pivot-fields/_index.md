@@ -149,5 +149,6 @@ jpype.shutdownJVM()
 - [Filtering Pivot Tables by Label or Value](/cells/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Apply Style to Pivot Table](/cells/python-java/apply-style-to-pivot-table/)
 - [Refresh Pivot Table](/cells/python-java/refresh-pivot-table/)
+- [Expand and Collapse Pivot Field Items](/cells/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

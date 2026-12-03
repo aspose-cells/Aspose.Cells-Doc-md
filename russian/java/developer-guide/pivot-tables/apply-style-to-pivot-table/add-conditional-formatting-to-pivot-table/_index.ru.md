@@ -184,7 +184,7 @@ for (int i = 0; i < pivotTable.getConditionalFormats().getCount(); i++)
 ## **Связанные статьи**
 - [Применение стиля к сводной таблице](/cells/ru/java/apply-style-to-pivot-table/)
 - [Форматировать часть сводной таблицы](/cells/ru/java/format-part-of-pivot-table/)
-- [Топ‑10 показывать или фильтровать в сводной таблице](/cells/ru/java/top-10-show-or-filter-in-pivot-table/)
+- [Отображение или фильтрация топ-10 в сводной таблице](/cells/ru/java/top-10-show-or-filter-in-pivot-table/)
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="java" >}}

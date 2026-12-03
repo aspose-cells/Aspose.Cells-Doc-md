@@ -133,5 +133,6 @@ int main() {
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/cpp/filter-by-label-or-value-of-pivot-table/)
 - [Appliquer un style au tableau croisé dynamique](/cells/fr/cpp/apply-style-to-pivot-table/)
 - [Actualiser le tableau croisé dynamique](/cells/fr/cpp/refresh-pivot-table/)
+- [Développer et réduire les éléments de champ de tableau croisé dynamique](/cells/fr/cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="cpp" >}}

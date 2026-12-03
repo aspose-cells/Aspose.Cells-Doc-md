@@ -149,5 +149,6 @@ jpype.shutdownJVM()
 - [Filtrer les tableaux croisés dynamiques par libellé ou par valeur](/cells/fr/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Appliquer un style à un tableau croisé dynamique](/cells/fr/python-java/apply-style-to-pivot-table/)
 - [Actualiser un tableau croisé dynamique](/cells/fr/python-java/refresh-pivot-table/)
+- [Développer et réduire les éléments de champ de tableau croisé dynamique](/cells/fr/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

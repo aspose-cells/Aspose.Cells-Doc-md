@@ -1,5 +1,5 @@
 ---
-title: Raggruppamento discreto degli elementi del campo pivot
+title: Raggruppamento discreto degli elementi dei campi pivot
 linktitle: Raggruppamento discreto
 description: Scopri come raggruppare gli elementi del campo pivot in gruppi personalizzati con nome, come frutta e verdura, usando DiscreteGroupItem e PivotFieldGroupOptions.DiscreteGroupItems in Aspose.Cells for Node.js via C++.
 keywords: Aspose.Cells, tabella pivot, raggruppamento discreto, DiscreteGroupItem, PivotFieldGroupOptions, raggruppare elementi pivot, gruppi personalizzati, PivotField.Group, Node.js, tabella pivot di Excel
@@ -130,10 +130,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **Articoli correlati**
-- [Raggruppa i campi pivot nella tabella pivot](/it/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
-- [Aggiungi campi riga e colonna nella tabella pivot](/it/nodejs-cpp/pivot-table-add-row-and-column-fields/)
-- [Filtraggio delle tabelle pivot per etichetta o valore](/it/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
-- [Applica stile alla tabella pivot](/it/nodejs-cpp/apply-style-to-pivot-table/)
-- [Aggiorna tabella pivot](/it/nodejs-cpp/refresh-pivot-table/)
+- [Raggruppa i campi pivot nella tabella pivot](/cells/it/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Aggiungi campi riga e colonna nella tabella pivot](/cells/it/nodejs-cpp/pivot-table-add-row-and-column-fields/)
+- [Filtraggio delle tabelle pivot per etichetta o valore](/cells/it/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
+- [Applica stile alla tabella pivot](/cells/it/nodejs-cpp/apply-style-to-pivot-table/)
+- [Aggiorna tabella pivot](/cells/it/nodejs-cpp/refresh-pivot-table/)
+- [Espandere e comprimere gli elementi dei campi pivot](/cells/it/nodejs-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

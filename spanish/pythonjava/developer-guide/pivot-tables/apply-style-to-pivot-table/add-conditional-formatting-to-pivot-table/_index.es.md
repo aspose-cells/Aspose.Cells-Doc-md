@@ -245,7 +245,7 @@ jpype.shutdownJVM()
 ## **Artículos relacionados**
 - [Aplicar estilo a tabla dinámica](/cells/es/python-java/apply-style-to-pivot-table/)
 - [Formato de parte de una tabla dinámica](/cells/es/python-java/format-part-of-pivot-table/)
-- [Top 10 mostrar o filtrar en tabla dinámica](/cells/es/python-java/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/python-java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/python-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="python" >}}

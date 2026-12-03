@@ -286,6 +286,6 @@ func main() {
 
 ## **Related Articles**
 - [Форматировать часть сводной таблицы](/cells/ru/go-cpp/format-part-of-pivot-table/)
-- [Топ‑10 отображения или фильтрации в сводной таблице](/cells/ru/go-cpp/top-10-show-or-filter-in-pivot-table/)
+- [Отображение или фильтрация топ-10 в сводной таблице](/cells/ru/go-cpp/top-10-show-or-filter-in-pivot-table/)
 
 {{< app/cells/assistant language="go" >}}

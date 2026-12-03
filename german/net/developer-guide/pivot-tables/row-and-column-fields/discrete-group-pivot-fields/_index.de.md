@@ -113,10 +113,11 @@ wb.Save("outputDiscreteGroupPivotFieldByIndex.xlsx");
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/net/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/net/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen- und Spaltenfelder zur PivotTable hinzufügen](/cells/de/net/pivot-table-add-row-and-column-fields/)
 - [PivotTable nach Bezeichnung oder Wert filtern](/cells/de/net/filter-by-label-or-value-of-pivot-table/)
 - [Formatierung auf eine PivotTable anwenden](/cells/de/net/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/net/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

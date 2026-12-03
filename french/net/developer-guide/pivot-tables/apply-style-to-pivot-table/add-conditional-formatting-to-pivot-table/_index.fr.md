@@ -187,7 +187,7 @@ for (int i = 0; i < pivotTable.ConditionalFormats.Count; i++)
 ## **Articles associés**
 - [Appliquer un style à un tableau croisé dynamique](/cells/fr/net/apply-style-to-pivot-table/)
 - [Formater une partie d’un tableau croisé dynamique](/cells/fr/net/format-part-of-pivot-table/)
-- [Top 10 afficher ou filtrer dans un tableau croisé dynamique](/cells/fr/net/top-10-show-or-filter-in-pivot-table/)
+- [Afficher ou filtrer les 10 premiers éléments dans un tableau croisé dynamique](/cells/fr/net/top-10-show-or-filter-in-pivot-table/)
 - [Filtrer les tableaux croisés dynamiques par libellé ou valeur](/cells/fr/net/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="csharp" >}}

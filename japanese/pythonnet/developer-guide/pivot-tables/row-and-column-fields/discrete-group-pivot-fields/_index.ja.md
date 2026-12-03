@@ -117,10 +117,11 @@ wb.save("outputDiscreteGroupPivotFieldByIndex.xlsx")
 {{% /alert %}}
 
 ## **関連記事**
-- [ピボットテーブル内でピボットフィールドをグループ化](/cells/ja/python-net/group-pivot-fields-in-the-pivot-table/)
+- [ピボットテーブルでピボットフィールドをグループ化する](/cells/ja/python-net/group-pivot-fields-in-the-pivot-table/)
 - [ピボットテーブルに行と列のフィールドを追加](/cells/ja/python-net/pivot-table-add-row-and-column-fields/)
 - [ラベルまたは値でピボットテーブルをフィルタリング](/cells/ja/python-net/filter-by-label-or-value-of-pivot-table/)
 - [ピボットテーブルにスタイルを適用](/cells/ja/python-net/apply-style-to-pivot-table/)
 - [ピボットテーブルを更新](/cells/ja/python-net/refresh-pivot-table/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/python-net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python-net" >}}

@@ -150,7 +150,7 @@ workbook.save("output-top10-filter.xlsx")
 ## **Verwandte Artikel**
 - [PivotTables nach Beschriftung oder Wert filtern](/cells/de/python-net/filter-by-label-or-value-of-pivot-table/)
 - [Zeilen- und Spaltenfelder zu PivotTables hinzufügen](/cells/de/python-net/pivot-table-add-row-and-column-fields/)
-- [PivotTable-Felder in der PivotTable gruppieren](/cells/de/python-net/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/python-net/group-pivot-fields-in-the-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/python-net/refresh-pivot-table/)
 - [Seitenfeld zur PivotTable hinzufügen](/cells/de/python-net/add-page-field-in-pivot-table/)
 

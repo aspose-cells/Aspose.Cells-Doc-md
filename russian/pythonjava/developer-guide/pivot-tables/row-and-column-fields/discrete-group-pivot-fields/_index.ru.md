@@ -144,10 +144,11 @@ jpype.shutdownJVM()
 {{% /alert %}}
 
 ## **Связанные статьи**
-- [Группировка полей в сводной таблице](/cells/ru/python-java/group-pivot-fields-in-the-pivot-table/)
+- [Группировка полей сводной таблицы](/cells/ru/python-java/group-pivot-fields-in-the-pivot-table/)
 - [Добавление полей строк и столбцов в сводную таблицу](/cells/ru/python-java/pivot-table-add-row-and-column-fields/)
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/python-java/filter-by-label-or-value-of-pivot-table/)
 - [Применение стиля к сводной таблице](/cells/ru/python-java/apply-style-to-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/python-java/refresh-pivot-table/)
+- [Разворачивание и сворачивание элементов полей сводной таблицы](/cells/ru/python-java/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="python" >}}

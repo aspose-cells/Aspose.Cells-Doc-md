@@ -159,7 +159,7 @@ func main() {
 ```
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der Pivot‑Tabelle gruppieren](/cells/de/go-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/go-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Top‑10-Anzeigen oder -Filter in Pivot‑Tabelle](/cells/de/go-cpp/top-10-show-or-filter-in-pivot-table/)
 - [Slicer aktualisieren](/cells/de/go-cpp/updating-slicer/)
 

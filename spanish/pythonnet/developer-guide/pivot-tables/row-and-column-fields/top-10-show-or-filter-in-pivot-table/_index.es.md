@@ -1,5 +1,5 @@
 ---
-title: Mostrar o filtrar los 10 elementos principales o inferiores en una tabla dinámica
+title: Mostrar o filtrar los 10 principales en una tabla dinámica
 linktitle: Mostrar o filtrar top 10
 description: Aprenda a mostrar únicamente los elementos con mayor o menor clasificación de un campo pivote en Aspose.Cells for Python via .NET. Este artículo explica el método top_10_auto_show de Excel 97-2003, cómo leer las opciones con top_10_auto_show_settings y cómo utilizar el filtro de los 10 principales de Excel 2007-365 mediante filter_top10.
 keywords: Aspose.Cells, Python mediante .NET, tabla dinámica, 10 principales, visualización automática, top_10_auto_show, top_10_auto_show_settings, PivotFieldTop10AutoShowSettings, filter_top10, PivotFilterType, PivotField, Python

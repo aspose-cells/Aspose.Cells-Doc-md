@@ -187,5 +187,6 @@ When the item names are long or localized, the second constructor of `DiscreteGr
 - [Filtering Pivot Tables by Label or Value](/cells/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Apply Style to Pivot Table](/cells/javascript-cpp/apply-style-to-pivot-table/)
 - [Refresh Pivot Table](/cells/javascript-cpp/refresh-pivot-table/)
+- [Expand and Collapse Pivot Field Items](/cells/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

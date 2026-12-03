@@ -98,5 +98,6 @@ wb.Save("outputNumberGroupPivotField.xlsx");
 - [Aplicar estilo a la tabla dinámica](/cells/es/net/apply-style-to-pivot-table/)
 - [Actualizar tabla dinámica](/cells/es/net/refresh-pivot-table/)
 - [Agrupación discreta de elementos de campos de tabla dinámica](/cells/es/net/discrete-group-pivot-fields/)
+- [Expandir y contraer elementos de campos de tabla dinámica](/cells/es/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}

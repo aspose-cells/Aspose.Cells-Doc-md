@@ -28,7 +28,6 @@ Satır alanının öğelerini, `Sum of Sales` gibi olağan bir değer alanına g
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Alanın Kendisine Göre Sıralama**
@@ -120,7 +118,6 @@ Modern Excel sürümleri, alan menüsünde İlk 10 filtresini değer filtresi ol
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.COUNT, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}
@@ -158,7 +154,7 @@ workbook.save("output-top10-filter.xlsx");```
 ## **İlgili Makaleler**
 - [Özet Tabloları Etikete veya Değere Göre Filtreleme](/cells/tr/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 - [Özet Tabloya Satır ve Sütun Alanları Ekleme](/cells/tr/nodejs-java/pivot-table-add-row-and-column-fields/)
-- [Özet Tablosundaki Özet Alanlarını Gruplama](/cells/tr/nodejs-java/group-pivot-fields-in-the-pivot-table/)
+- [Pivot Tablosunda Pivot Alanlarını Gruplama](/cells/tr/nodejs-java/group-pivot-fields-in-the-pivot-table/)
 - [Özet Tabloyu Yenileme](/cells/tr/nodejs-java/refresh-pivot-table/)
 - [Özet Tabloya Sayfa Alanı Ekleme](/cells/tr/nodejs-java/add-page-field-in-pivot-table/)
 

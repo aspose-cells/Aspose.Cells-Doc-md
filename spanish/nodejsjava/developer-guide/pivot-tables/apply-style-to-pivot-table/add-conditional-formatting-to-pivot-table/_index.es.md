@@ -193,7 +193,7 @@ for (let i = 0; i < conditionalFormats.getCount(); i++) {
 ## **Artículos relacionados**
 - [Aplicar estilo a una tabla dinámica](/cells/es/nodejs-java/apply-style-to-pivot-table/)
 - [Formatear parte de una tabla dinámica](/cells/es/nodejs-java/format-part-of-pivot-table/)
-- [Top 10 Mostrar o filtrar en tabla dinámica](/cells/es/nodejs-java/top-10-show-or-filter-in-pivot-table/)
+- [Mostrar o filtrar los 10 principales en una tabla dinámica](/cells/es/nodejs-java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrar tablas dinámicas por etiqueta o valor](/cells/es/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

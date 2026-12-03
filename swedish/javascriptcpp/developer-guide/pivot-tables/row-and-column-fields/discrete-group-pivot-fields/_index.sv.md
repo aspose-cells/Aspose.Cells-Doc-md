@@ -187,5 +187,6 @@ När objektnamnen är långa eller lokaliserade används den andra konstruktöre
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Tillämpa format på pivottabell](/cells/sv/javascript-cpp/apply-style-to-pivot-table/)
 - [Uppdatera pivottabell](/cells/sv/javascript-cpp/refresh-pivot-table/)
+- [Expandera och komprimera objekt i pivotfält](/cells/sv/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

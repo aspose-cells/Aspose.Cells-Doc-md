@@ -1,6 +1,6 @@
 ---
-title: Отображение или фильтрация топ-10 элементов в сводной таблице
-linktitle: Отображение или фильтрация топ-10 элементов в сводной таблице
+title: Отображение или фильтрация топ-10 в сводной таблице
+linktitle: Отображение или фильтрация топ-10 в сводной таблице
 description: Узнайте, как отображать только элементы с самыми высокими или самыми низкими значениями в поле сводной таблицы с помощью Aspose.Cells for Node.js через C++. В этой статье рассматриваются метод Top10AutoShow для Excel 97-2003, чтение параметров с помощью Top10AutoShowSettings и фильтр «Топ-10» для Excel 2007-365 с помощью FilterTop10.
 keywords: Aspose.Cells, Node.js через C++, сводная таблица, топ-10, автопоказ, Top10AutoShow, Top10AutoShowSettings, PivotFieldTop10AutoShowSettings, FilterTop10, PivotFilterType, PivotField, Node.js
 type: docs
@@ -28,7 +28,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -53,7 +52,6 @@ const sportField = pivotTable.getRowFields().get(0);
 sportField.top10AutoShow(true, true, 2, 0);
 pivotTable.calculateData();
 workbook.save("output-top10-by-value-field.xlsx");```
-
 ```
 
 ### **Ранжирование по самому полю**
@@ -120,7 +118,6 @@ console.log("Ranking data field index: " + settings.getRankBy());
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get(0, 0).putValue("Sport");
@@ -148,7 +145,6 @@ const filter = sportField.filterTop10(0, AsposeCells.PivotFilterType.Count, true
 pivotTable.getPivotCache().refresh();
 pivotTable.calculateData();
 workbook.save("output-top10-filter.xlsx");```
-
 ```
 
 {{% alert color="primary" %}}
@@ -158,7 +154,7 @@ workbook.save("output-top10-filter.xlsx");```
 ## **Связанные статьи**
 - [Фильтрация сводных таблиц по метке или значению](/cells/ru/nodejs-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Добавление полей строк и столбцов в сводную таблицу](/cells/ru/nodejs-cpp/pivot-table-add-row-and-column-fields/)
-- [Группировка полей в сводной таблице](/cells/ru/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Группировка полей сводной таблицы](/cells/ru/nodejs-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Обновление сводной таблицы](/cells/ru/nodejs-cpp/refresh-pivot-table/)
 - [Добавление поля страницы в сводную таблицу](/cells/ru/nodejs-cpp/add-page-field-in-pivot-table/)
 

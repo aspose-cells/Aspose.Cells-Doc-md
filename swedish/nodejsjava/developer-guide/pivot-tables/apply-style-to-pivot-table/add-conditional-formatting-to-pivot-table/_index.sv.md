@@ -195,7 +195,7 @@ for (let i = 0; i < conditionalFormats.getCount(); i++) {
 ## **Relaterade artiklar**
 - [Applicera stil på pivottabell](/cells/sv/nodejs-java/apply-style-to-pivot-table/)
 - [Formatera del av en pivottabell](/cells/sv/nodejs-java/format-part-of-pivot-table/)
-- [Topp 10 visa eller filtrera i pivottabell](/cells/sv/nodejs-java/top-10-show-or-filter-in-pivot-table/)
+- [Visa eller filtrera topp 10 i pivottabell](/cells/sv/nodejs-java/top-10-show-or-filter-in-pivot-table/)
 - [Filtrera pivottabeller efter etikett eller värde](/cells/sv/nodejs-java/filter-by-label-or-value-of-pivot-table/)
 
 {{< app/cells/assistant language="nodejs-java" >}}

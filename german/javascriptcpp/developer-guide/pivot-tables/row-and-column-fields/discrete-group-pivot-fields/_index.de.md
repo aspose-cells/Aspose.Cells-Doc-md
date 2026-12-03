@@ -182,10 +182,11 @@ Wenn die Elementnamen lang oder lokalisiert sind, identifiziert der zweite Konst
 {{% /alert %}}
 
 ## **Verwandte Artikel**
-- [Pivot-Felder in der PivotTable gruppieren](/cells/de/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
+- [Pivot-Felder in der Pivot-Tabelle gruppieren](/cells/de/javascript-cpp/group-pivot-fields-in-the-pivot-table/)
 - [Zeilen- und Spaltenfelder zur PivotTable hinzufügen](/cells/de/javascript-cpp/pivot-table-add-row-and-column-fields/)
 - [PivotTables nach Bezeichnung oder Wert filtern](/cells/de/javascript-cpp/filter-by-label-or-value-of-pivot-table/)
 - [Formatierung auf eine PivotTable anwenden](/cells/de/javascript-cpp/apply-style-to-pivot-table/)
 - [PivotTable aktualisieren](/cells/de/javascript-cpp/refresh-pivot-table/)
+- [Pivot-Feldelemente erweitern und reduzieren](/cells/de/javascript-cpp/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="javascript-cpp" >}}

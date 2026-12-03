@@ -98,5 +98,6 @@ wb.Save("outputNumberGroupPivotField.xlsx");
 - [ピボットテーブルにスタイルを適用する](/cells/ja/net/apply-style-to-pivot-table/)
 - [ピボットテーブルを更新する](/cells/ja/net/refresh-pivot-table/)
 - [ピボットフィールド項目の個別グループ化](/cells/ja/net/discrete-group-pivot-fields/)
+- [ピボットフィールド項目の展開と折りたたみ](/cells/ja/net/expand-and-collapse-pivot-field-items/)
 
 {{< app/cells/assistant language="csharp" >}}
