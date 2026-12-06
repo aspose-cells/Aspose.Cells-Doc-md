@@ -194,4 +194,5 @@ To create a line chart with data markers, the [**ChartType**](https://reference.
 - [Manage Titles of Excel Charts](/cells/net/chart-and-axis-titles/)
 - [Chart Rendering](/cells/net/chart-rendering/)
 - [Get Equation Text of Chart Trendline](/cells/net/get-equation-text-of-chart-trendline/)
+- [Map Chart Color Scale](/cells/net/map-chart-color-scale/)
 {{< app/cells/assistant language="csharp" >}}
