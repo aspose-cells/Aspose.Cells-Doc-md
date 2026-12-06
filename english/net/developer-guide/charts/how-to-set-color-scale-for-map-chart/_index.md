@@ -127,8 +127,6 @@ workbook.Save(path + "output_2Color.xlsx");
 ## **Related Topics**
 - [Charts Overview](/net/charts/)
 - [Chart Types](/net/chart-types/)
-- [Customizing Chart Appearance](/net/setting-chart-appearance/)
-- [Conversion and Rendering](/net/conversion-and-rendering/)
 
 ---
 

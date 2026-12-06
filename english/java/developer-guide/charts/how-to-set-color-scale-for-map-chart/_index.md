@@ -121,8 +121,6 @@ workbook.save(path + "output_2Color.xlsx");
 ## Related Topics
 - [Charts Overview](/java/charts/)
 - [Chart Types](/java/chart-types/)
-- [Customizing Chart Appearance](/java/setting-chart-appearance/)
-- [Conversion and Rendering](/java/conversion-and-rendering/)
 
 ---
 
