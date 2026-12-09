@@ -75,3 +75,4 @@ This section provides practical guides for common GridJs operations such as form
 - [How to handle cell validation in semantic automation](/cells/python-net/aspose-cells-gridjs/user-guide/how-to-handle-cell-validation-in-semantic-automation/)
 - [How to track semantic operations and retry safely](/cells/python-net/aspose-cells-gridjs/user-guide/how-to-track-semantic-operations-and-retry-safely/)
 - [How to monitor semantic changes and manage workbook sessions](/cells/python-net/aspose-cells-gridjs/user-guide/how-to-monitor-semantic-changes-and-manage-workbook-sessions/)
+- [How to configure and use AI Chat in GridJS](/cells/python-net/aspose-cells-gridjs/user-guide/how-to-configure-and-use-ai-chat-in-gridjs/)
