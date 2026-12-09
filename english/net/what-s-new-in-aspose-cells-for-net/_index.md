@@ -10,6 +10,13 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 This page describes the most interesting new Aspose.Cells features introduced in recent releases.
 
+## Aspose.Cells for .NET 26.12
+* Support converting HTML ruby elements to Excel phonetic guides
+* Support setting color scales for the Map chart
+* Support exporting image of header or footer to docx
+* Support fully omitting hidden rows in DOCX export
+* Enhancement for processing html header footer smart marker
+
 ## Aspose.Cells for .NET 26.11
 * Supports the "Follow Path" effect for WordArt
 * Upgrade referenced Bouncy Castle to v2.7.0 for CVE-2026-15999
