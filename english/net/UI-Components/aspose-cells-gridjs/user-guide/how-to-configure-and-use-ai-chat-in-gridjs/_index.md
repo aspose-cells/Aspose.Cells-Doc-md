@@ -35,7 +35,9 @@ url: /net/aspose-cells-gridjs/user-guide/how-to-configure-and-use-ai-chat-in-gri
 
 ## For developers: JavaScript API
 
-**Configure the .NET host.** The GridJS AI Chat .NET example reads the `GridJsChat` section from ASP.NET Core configuration. In the example's `appsettings.json`, or its `appsettings.Development.json` override when running the development profile, replace the example URL and model ID below with those supplied by your model service. Use a Chat Completions endpoint that supports tool calls.
+To download the complete .NET AI Chat demo, select **Code** > **Download ZIP** in the official GitHub repository. Extract the archive, open `Examples_GridJs_AIChat`, and follow its README to configure your model and run the demo. [GitHub repository](https://github.com/aspose-cells/Aspose.Cells.Grid-for-.NET) · [AI Chat demo](https://github.com/aspose-cells/Aspose.Cells.Grid-for-.NET/tree/main/Examples_GridJs_AIChat)
+
+**Configure the .NET host.** AI Chat requires the GridJS server library and the client files `xspreadsheet.js` and `xspreadsheet.css` from release 26.12 or later. The .NET example reads the `GridJsChat` section from ASP.NET Core configuration. In the example's `appsettings.json`, or its `appsettings.Development.json` override when running the development profile, replace the example URL and model ID below with those supplied by your model service. Use a Chat Completions endpoint that supports tool calls.
 
 ```json
 {
@@ -50,7 +52,9 @@ url: /net/aspose-cells-gridjs/user-guide/how-to-configure-and-use-ai-chat-in-gri
 
 `ModelUrl` is the full URL that receives the model request. If the provider requires a bearer key, supply `GridJsChat:ApiKey` in the server configuration. For image questions, set `EnableImageUnderstanding` to `true` and choose a model that accepts images. Set `VisionModel` to use another model ID at the same endpoint. An empty `VisionModel` uses `Model`.
 
-**Connect the grid to your application.** The example already registers its chat services with `services.AddExcelChat(Configuration)` and exposes `/api/excel/chat` through its `ExcelChatController`. In your own host, provide a route backed by `GridJsChatControllerBase`, implement `CanAccessWorkbook` for the signed-in user's workbook access, and return your `IGridJsChatModel` from `ResolveChatModel`. For images, also return a vision-capable adapter from `ResolveVisionModel`.
+**Connect the grid to your application.** The demo registers its chat services in `Startup.ConfigureServices()` and exposes `/api/excel/chat` through its `ExcelChatController`. In your own host, provide a route backed by `GridJsChatControllerBase`, implement `CanAccessWorkbook` for the signed-in user's workbook access, and return your `IGridJsChatModel` from `ResolveChatModel`. For images, also return a vision-capable adapter from `ResolveVisionModel`.
+
+For the complete C# implementation, workbook authorization, and connection checks, see [How to connect GridJS AI Chat to a model in .NET](/cells/net/aspose-cells-gridjs/user-guide/how-to-connect-gridjs-ai-chat-to-a-model-in-net/).
 
 In the workbook page, enable semantic automation and set `aiChat.endpoint` to that **application route**. The browser uses it to request completions and check image support. The following example uses the .NET sample's workbook response, `jsondata`, and its existing update route for editable sheets.
 
