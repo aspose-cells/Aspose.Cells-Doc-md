@@ -10,6 +10,13 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 This page describes the most interesting new Aspose.Cells features introduced in recent releases.
 
+## Aspose.Cells for Java 26.12
+* Support converting HTML ruby elements to Excel phonetic guides
+* Support setting color scales for the Map chart
+* Support exporting image of header or footer to docx
+* Support fully omitting hidden rows in DOCX export
+* Enhancement for processing html header footer smart marker
+
 ## Aspose.Cells for Java 26.11
 * Supports the "Follow Path" effect for WordArt
 * Preprocessing JSON data before processing smart markers
