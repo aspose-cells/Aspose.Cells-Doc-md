@@ -22,7 +22,7 @@ This article will explain the use of [**Shape.Geometry.ShapeAdjustValues**](http
 
 ## **Change Adjustment Values**
 
-The code sample below shows how to change the adjustment values of a shape.
+The code sample below shows how to change the adjustment values of a shape. Example file:[source.xlsx](source.xlsx)
 
 {{< gist "aspose-cells-gists" "eb9faad10b8effdcfe82e35b25d5a3c0" "Examples-Articles-ManageChartsAndShapes-ChangeShapesAdjustmentValues-1.js" >}}
 
