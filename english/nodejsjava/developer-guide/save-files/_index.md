@@ -94,9 +94,9 @@ Aspose.Cells supports saving files to JSON or XML.
 
 {{< gist "aspose-cells-gists" "eb9faad10b8effdcfe82e35b25d5a3c0" "Convert-Excel-to-JSON.js" >}}
 
-<!--
+
 ## **Advanced topics**
 - [Adjust workbook compression level](/cells/nodejs-java/adjust-workbook-compression-level/)
 - [Save Workbook to Strict Open XML Spreadsheet Format](/cells/nodejs-java/save-workbook-to-strict-open-xml-spreadsheet-format/)
-- [Saving File to Response Object](/cells/nodejs-java/saving-file-to-response-object/)
+<!--- [Saving File to Response Object](/cells/nodejs-java/saving-file-to-response-object/)
 <!--{{< app/cells/assistant language="csharp" >}}-->
