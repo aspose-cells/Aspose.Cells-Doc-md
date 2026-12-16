@@ -15,9 +15,44 @@ Aspose.Cells поддерживает создание спарклайнов в
 {{% /alert %}}
 
 ## **Введение**
-Спарклайны — это крошечные внутриклеточные диаграммы, которые полезны, когда нужно отобразить кратковременную тенденцию рядом со строкой или столбцом данных, не занимая места полноценной диаграммы. Excel поддерживает три вида спарклайнов: **линейные**, **столбцовые** и **победа/поражение**. Aspose.Cells дублирует эту возможность через API `SparklineGroup` и `SparklineGroupCollection`, которые находятся в пространстве имён `aspose.cells.charts`.
-В Aspose.Cells каждый добавляемый спарклайн создаётся через `worksheet.sparkline_groups.add(...)`, который возвращает объект `SparklineGroup`. Затем с помощью этого объекта можно задать тип спарклайна, диапазон данных, ячейку назначения и визуальные свойства, такие как цвет линии, толщина линии, маркеры и индикаторы точек максимума/минимума.
-В этой статье рассматриваются все три типа спарклайнов, поддерживаемые Aspose.Cells — **Line**, **Column** и **Win/Loss** — и показано, как их добавлять, настраивать их цвета и сохранять полученную рабочую книгу.
+Спарклайны — это крошечные диаграммы внутри ячеек, которые полезны, когда нужно отобразить кратковременную тенденцию рядом со строкой или столбцом данных, не занимая места полноценной диаграммы. Excel поддерживает три вида спарклайнов: **линейные**, **столбцовые** и **победа/поражение**. Aspose.Cells дублирует эту возможность через API `SparklineGroup` и `SparklineGroupCollection`, которые находятся в пространстве имён `aspose.cells.charts`.
+В Aspose.Cells каждый добавляемый спарклайн создаётся через `worksheet.sparkline_groups.add(...)`, который возвращает индекс только что добавленной группы. Сама группа получается через `worksheet.sparkline_groups[index]`. Затем с помощью этого объекта можно задать тип спарклайна, диапазон данных, ячейку назначения и визуальные свойства, такие как цвет линии, толщина линии, маркеры и индикаторы точек максимума/минимума.
+В этой статье рассматриваются все три типа спарклайнов, поддерживаемые Aspose.Cells — **Линейный**, **Столбцовый** и **Победа/Поражение** — и показано, как их добавлять, настраивать их цвета и сохранять полученную рабочую книгу.
+
+```python
+import aspose.cells as ac
+from aspose.cells.charts import SparklineType
+from aspose.pydrawing import Color
+# Step 1: Create a Workbook and get the first worksheet
+workbook = ac.Workbook()
+worksheet = workbook.worksheets[0]
+cells = worksheet.cells
+# Step 2: Write sample values 5, -3, 8, -2, 6 into cells A1:E1
+cells.get("A1").put_value(5)
+cells.get("B1").put_value(-3)
+cells.get("C1").put_value(8)
+cells.get("D1").put_value(-2)
+cells.get("E1").put_value(6)
+# Step 3: Build a CellArea pointing to destination cell F1
+dest = ac.CellArea()
+dest.start_column = 5   # column F (0-indexed)
+dest.end_column = 5
+dest.start_row = 0      # row 1 (0-indexed)
+dest.end_row = 0
+# Step 4: Add a Line sparkline from A1:E1 into F1
+# sparkline_groups.add returns the index of the newly added group
+index = worksheet.sparkline_groups.add(SparklineType.LINE, "A1:E1", False, dest)
+group = worksheet.sparkline_groups[index]
+# Step 5: Create a red CellsColor and assign it to the sparkline line color
+red = workbook.create_cells_color()
+red.color = Color.red
+group.series_color = red
+# Step 6: Enable high-point and low-point markers
+group.show_high_point = True
+group.show_low_point = True
+# Step 7: Save the workbook
+workbook.save("output_line.xlsx")
+```
 
 ## **Линейные спарклайны**
 Линейный спарклайн проводит непрерывную линию через точки данных в ряде, что делает его наиболее естественным выбором для отображения тенденций во времени. В Aspose.Cells линейный спарклайн создаётся путём передачи `SparklineType.LINE` методу `sparkline_groups.add`.
@@ -25,20 +60,9 @@ Aspose.Cells поддерживает создание спарклайнов в
 2. Заполните строку исходных данных (например, строка 1, столбцы A–E) значениями, которые вы хотите визуализировать.
 3. Сформируйте `CellArea`, описывающую ячейку назначения, в которой будет отрисован спарклайн.
 4. Вызовите `worksheet.sparkline_groups.add(SparklineType.LINE, "A1:E1", False, dest)`. Третий аргумент — `False` — указывает Aspose.Cells, что диапазон данных горизонтальный (строка), а не вертикальный (столбец).
-5. При необходимости настройте возвращённый `SparklineGroup`. Для линейного спарклайна можно задать цвет линии с помощью `group.line.color` (который ожидает `CellsColor` из `aspose.cells.drawing`), отрегулировать толщину линии и включить маркеры точек максимума/минимума.
+5. При необходимости настройте возвращённый `SparklineGroup`. Для линейного спарклайна можно задать цвет линии с помощью `group.series_color` (который ожидает `CellsColor`, созданный с помощью `workbook.create_cells_color()`), настроить толщину линии с помощью `group.line_weight` и включить/отключить маркеры верхних/нижних точек.
 6. Сохраните рабочую книгу.
 Следующий пример создаёт рабочую книгу, записывает значения 5, -3, 8, -2, 6 в ячейки A1–E1 и добавляет линейный спарклайн в ячейку F1, который отслеживает эти значения. Также настраивается красный цвет линии и включаются маркеры для точек максимума и минимума.
-
-## **Столбцовые спарклайны**
-Столбцовый спарклайн отображает каждую точку данных в виде вертикальной полосы. Это делает его хорошо подходящим для данных, величина которых имеет значение — например, ежемесячных показателей продаж или количественных значений. В Aspose.Cells столбцовый спарклайн создаётся путём передачи `SparklineType.COLUMN` методу `sparkline_groups.add`.
-Процедура аналогична примеру с линейным спарклайном:
-1. Создайте новую `Workbook` и откройте первый рабочий лист.
-2. Заполните строку исходных данных (например, строка 1, столбцы A–E) значениями, которые вы хотите визуализировать.
-3. Сформируйте `CellArea`, описывающую ячейку назначения.
-4. Вызовите `worksheet.sparkline_groups.add(SparklineType.COLUMN, "A1:E1", False, dest)`.
-5. При необходимости настройте полученный `SparklineGroup` — например, задав `group.type` для подтверждения типа или скорректировав цвет полос.
-6. Сохраните рабочую книгу в отдельный выходной файл, чтобы не перезаписать пример с линейным спарклайном.
-В примере ниже значения 5, -3, 8, -2, 6 записываются в A1:E1 и отрисовывается столбцовый спарклайн в F1. Отрицательные значения отображаются в виде полос, направленных вниз, а положительные — в виде полос, направленных вверх, что позволяет легко увидеть положительный и отрицательный вклад.
 
 ```python
 import aspose.cells as ac
@@ -60,11 +84,75 @@ dest.end_row = 0
 idx = worksheet.sparkline_groups.add(
     SparklineType.COLUMN, "A1:E1", False, dest)
 group = worksheet.sparkline_groups[idx]
-# Step 5: Confirm the sparkline type by reading group.Type
+# Step 5: Confirm the sparkline type by reading group.type
 print("Sparkline Type added: " + str(group.type))
 # Step 6: Save the workbook
 workbook.save("output_column.xlsx")
 print("Workbook saved as output_column.xlsx")
+```
+
+## **Столбцовые спарклайны**
+Столбцовый спарклайн отображает каждую точку данных в виде вертикальной полосы. Это делает его хорошо подходящим для данных, величина которых имеет значение — например, ежемесячных показателей продаж или количественных значений. В Aspose.Cells столбцовый спарклайн создаётся путём передачи `SparklineType.COLUMN` методу `sparkline_groups.add`.
+Процедура аналогична примеру с линейным спарклайном:
+1. Создайте новую `Workbook` и откройте первый рабочий лист.
+2. Заполните строку исходных данных (например, строка 1, столбцы A–E) значениями, которые вы хотите визуализировать.
+3. Сформируйте `CellArea`, описывающую ячейку назначения.
+4. Вызовите `worksheet.sparkline_groups.add(SparklineType.COLUMN, "A1:E1", False, dest)`.
+5. При необходимости настройте полученный `SparklineGroup` — например, задав `group.type` для подтверждения типа или скорректировав цвет полос.
+6. Сохраните рабочую книгу в отдельный выходной файл, чтобы не перезаписать пример с линейным спарклайном.
+В примере ниже значения 5, -3, 8, -2, 6 записываются в A1:E1 и отрисовывается столбцовый спарклайн в F1. Отрицательные значения отображаются в виде полос, направленных вниз, а положительные — в виде полос, направленных вверх, что позволяет легко увидеть положительный и отрицательный вклад.
+
+```python
+import aspose.cells as ac
+from aspose.cells.charts import SparklineType
+from aspose.pydrawing import Color
+# Step 1: Create a Workbook and get the first worksheet
+workbook = ac.Workbook()
+worksheet = workbook.worksheets[0]
+worksheet.name = "WinLoss"
+# Step 2: Populate sample data in row 1: A1=5, B1=-3, C1=8, D1=-2, E1=6
+worksheet.cells.get("A1").put_value(5)
+worksheet.cells.get("B1").put_value(-3)
+worksheet.cells.get("C1").put_value(8)
+worksheet.cells.get("D1").put_value(-2)
+worksheet.cells.get("E1").put_value(6)
+# Step 3: Build a CellArea pointing to F1 (column 5, row 0)
+dest = ac.CellArea()
+dest.start_column = 5   # F
+dest.end_column = 5
+dest.start_row = 0      # row 1
+dest.end_row = 0
+# Step 4: Add a Win/Loss sparkline (SparklineType.STACKED)
+group_index = worksheet.sparkline_groups.add(
+    SparklineType.STACKED,
+    "A1:E1",
+    False,
+    dest)
+group = worksheet.sparkline_groups[group_index]
+# Step 5: Customize the sparkline group
+# Enable high-point and low-point markers
+group.show_high_point = True
+group.show_low_point = True
+group.show_negative_points = True
+# Set the high-point color to green
+high_color = workbook.create_cells_color()
+high_color.color = Color.green
+group.high_point_color = high_color
+# Set the low-point color to red
+low_color = workbook.create_cells_color()
+low_color.color = Color.red
+group.low_point_color = low_color
+# Set the negative-point color to orange
+neg_color = workbook.create_cells_color()
+neg_color.color = Color.orange
+group.negative_points_color = neg_color
+# Set the default series color (used for positive bars)
+series_color = workbook.create_cells_color()
+series_color.color = Color.steel_blue
+group.series_color = series_color
+# Step 6: Save the workbook
+workbook.save("output_winloss.xlsx")
+print("Workbook saved successfully: output_winloss.xlsx")
 ```
 
 ## **Спарклайны победа/поражение**
@@ -76,9 +164,6 @@ print("Workbook saved as output_column.xlsx")
 4. Вызовите `worksheet.sparkline_groups.add(SparklineType.STACKED, "A1:E1", False, dest)`.
 5. При необходимости настройте возвращённый `SparklineGroup`, например задав акцентные цвета для полос победы и поражения.
 6. Сохраните рабочую книгу под уникальным именем файла, чтобы все три примера могли сосуществовать на диске.
-
-## **Объединение всех трёх типов спарклайнов**
-В комбинированном примере ниже создаётся одна рабочая книга, строка 1 заполняется значениями 5, -3, 8, -2, 6, а затем в ячейки F1, F2 и F3 добавляются три группы спарклайнов — по одной каждого типа — так что полученный файл демонстрирует все три стиля спарклайнов одновременно.
 
 ```python
 import aspose.cells as ac
@@ -133,101 +218,16 @@ stacked_group.series_color = stacked_color
 workbook.save("output_all.xlsx")
 ```
 
+## **Объединение всех трёх типов спарклайнов**
+В комбинированном примере ниже создаётся одна рабочая книга, строка 1 заполняется значениями 5, -3, 8, -2, 6, а затем в ячейки F1, F2 и F3 добавляются три группы спарклайнов — по одной каждого типа — так что полученный файл демонстрирует все три стиля спарклайнов одновременно.
+
 ## **Настройка внешнего вида спарклайнов**
 После создания и добавления `SparklineGroup` в `worksheet.sparkline_groups` можно прочитать или изменить несколько его визуальных свойств перед сохранением рабочей книги. Наиболее часто настраиваемые свойства:
 - **`group.type`** — тип `SparklineType` (Line, Column или Stacked). Задаётся при добавлении группы, но можно прочитать его обратно для подтверждения.
-- **`group.line.color`** — цвет линии, представленный как `CellsColor`, созданный с помощью `workbook.create_cells_color()`. Это свойство используется для цвета обводки линейного спарклайна.
-- **`group.line.weight`** — толщина линии в пунктах. Большие значения дают более толстые линии.
+- **`group.series_color`** — цвет серии, представленный как `CellsColor`, созданный с помощью `workbook.create_cells_color()`. Это свойство используется для цвета обводки линейного спарклайна.
+- **`group.line_weight`** — толщина линии в пунктах. Большие значения дают более толстые линии.
 - **Маркеры точек максимума/минимума** — флаги, включающие небольшие маркеры на самых высоких и самых низких точках данных, полезные для выделения экстремумов.
 - **Маркеры первой/последней/отрицательной точек** — флаги, переключающие маркеры на первой, последней и отрицательной точках данных.
-Чтобы изменить цвет, всегда создавайте экземпляр `CellsColor` и присваивайте его соответствующему свойству. Свойства цвета спарклайна ожидают тип `CellsColor` из `aspose.cells.drawing` — не присваивайте им непосредственно значение цвета. Сам метод `sparkline_groups.add` возвращает полностью типизированный объект `SparklineGroup`, поэтому можно либо сразу присваивать свойства возвращаемому значению, либо сохранить его в локальной переменной и настроить перед сохранением.
-
-```python
-import aspose.cells as ac
-from aspose.cells.charts import SparklineType
-from aspose.pydrawing import Color
-# Step 1: Create a Workbook and get the first worksheet
-workbook = ac.Workbook()
-worksheet = workbook.worksheets[0]
-cells = worksheet.cells
-# Step 2: Write sample values 5, -3, 8, -2, 6 into cells A1:E1
-cells.get("A1").put_value(5)
-cells.get("B1").put_value(-3)
-cells.get("C1").put_value(8)
-cells.get("D1").put_value(-2)
-cells.get("E1").put_value(6)
-# Step 3: Build a CellArea pointing to destination cell F1
-dest = ac.CellArea()
-dest.start_column = 5   # column F (0-indexed)
-dest.end_column = 5
-dest.start_row = 0      # row 1 (0-indexed)
-dest.end_row = 0
-# Step 4: Add a Line sparkline from A1:E1 into F1
-# SparklineGroups.Add returns the index of the newly added group
-index = worksheet.sparkline_groups.add(SparklineType.LINE, "A1:E1", False, dest)
-group = worksheet.sparkline_groups[index]
-# Step 5: Create a red CellsColor and assign it to the sparkline line color
-red = workbook.create_cells_color()
-red.color = Color.red
-group.series_color = red
-# Step 6: Enable high-point and low-point markers
-group.show_high_point = True
-group.show_low_point = True
-# Step 7: Save the workbook
-workbook.save("output_line.xlsx")
-```
-
-```python
-import aspose.cells as ac
-from aspose.cells.charts import SparklineType
-from aspose.pydrawing import Color
-# Step 1: Create a Workbook and get the first worksheet
-workbook = ac.Workbook()
-worksheet = workbook.worksheets[0]
-worksheet.name = "WinLoss"
-# Step 2: Populate sample data in row 1: A1=5, B1=-3, C1=8, D1=-2, E1=6
-worksheet.cells.get("A1").put_value(5)
-worksheet.cells.get("B1").put_value(-3)
-worksheet.cells.get("C1").put_value(8)
-worksheet.cells.get("D1").put_value(-2)
-worksheet.cells.get("E1").put_value(6)
-# Step 3: Build a CellArea pointing to F1 (column 5, row 0)
-dest = ac.CellArea()
-dest.start_column = 5   # F
-dest.end_column = 5
-dest.start_row = 0      # row 1
-dest.end_row = 0
-# Step 4: Add a Win/Loss sparkline (SparklineType.STACKED)
-group_index = worksheet.sparkline_groups.add(
-    SparklineType.STACKED,
-    "A1:E1",
-    False,
-    dest)
-group = worksheet.sparkline_groups[group_index]
-# Step 5: Customize the sparkline group
-# Enable high-point and low-point markers
-group.show_high_point = True
-group.show_low_point = True
-group.show_negative_points = True
-# Set the high-point color to green
-high_color = workbook.create_cells_color()
-high_color.color = Color.green
-group.high_point_color = high_color
-# Set the low-point color to red
-low_color = workbook.create_cells_color()
-low_color.color = Color.red
-group.low_point_color = low_color
-# Set the negative-point color to orange
-neg_color = workbook.create_cells_color()
-neg_color.color = Color.orange
-group.negative_points_color = neg_color
-# Set the default series color (used for positive bars)
-series_color = workbook.create_cells_color()
-series_color.color = Color.steel_blue
-group.series_color = series_color
-# Step 6: Save the workbook
-workbook.save("output_winloss.xlsx")
-print("Workbook saved successfully: output_winloss.xlsx")
-```
+Чтобы изменить цвет, всегда создавайте экземпляр `CellsColor` и присваивайте его соответствующему свойству. Свойства цвета спарклайна ожидают тип `CellsColor` из `aspose.cells` — не присваивайте им непосредственно значение цвета. Метод `sparkline_groups.add` возвращает индекс только что добавленной группы, поэтому перед настройкой получите группу через `worksheet.sparkline_groups[index]`.
 
 {{< app/cells/assistant language="python-net" >}}

@@ -88,14 +88,12 @@ Le flux de travail suivant explique comment effectuer le rendu d’un tableau da
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Product
     {
         public string[] Tags { get; set; }
     }
-
     static void Main()
     {
         Product product = new Product
@@ -128,14 +126,12 @@ C#,Aspose,SmartMarker,Excel
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Student
     {
         public int[] Scores { get; set; }
     }
-
     static void Main()
     {
         Student student = new Student
@@ -168,14 +164,12 @@ Les tableaux numériques sont concaténés exactement comme les tableaux de cha�
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Order
     {
         public string[] Items { get; set; }
     }
-
     static void Main()
     {
         Order order = new Order

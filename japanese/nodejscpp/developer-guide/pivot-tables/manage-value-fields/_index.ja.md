@@ -1,6 +1,6 @@
 ---
 title: Aspose.Cells for Node.js via C++ でピボットテーブルの値フィールドを管理する
-linktitle: Aspose.Cells for Node.js via C++ でピボットテーブルの値フィールドを管理する
+linktitle: 値フィールド
 description: Aspose.Cells for Node.js via C++ で、ピボットテーブルのデータ領域に基本フィールドを追加し、PivotField.Function で集計関数を変更し、値フィールドを行軸または列軸に表示する方法を説明します。
 keywords: Aspose.Cells, Node.js via C++, ピボットテーブル, 値フィールド, PivotField, PivotField.Function, データフィールド, PivotTable.ValuesField, Sum, Average
 type: docs

@@ -35,7 +35,6 @@ Se hai bisogno solo del codice più breve possibile che aggiorni ogni pivot nell
 ```python
 import jpype
 from asposecells.api import Workbook
-
 workbook = Workbook("input.xlsx")
 workbook.refreshAll()
 workbook.save("output.xlsx")

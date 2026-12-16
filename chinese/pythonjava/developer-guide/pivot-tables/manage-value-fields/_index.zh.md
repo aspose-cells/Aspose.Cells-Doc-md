@@ -1,6 +1,6 @@
 ---
-title: Aspose.Cells for Python via Java 中的值字段
-description: 了解如何向数据透视表的数据区域添加基础字段，使用 PivotField.Function 更改汇总函数，以及将值字段绘制到 Aspose.Cells for Python via Java 中的行或列轴。
+title: 在 Aspose.Cells for Python via Java 中管理数据透视表的值字段
+description: 了解如何使用 Aspose.Cells for Python via Java 将基础字段添加到数据透视表的数据区域、通过 PivotField.Function 更改汇总函数，以及将值字段置于行轴或列轴上。
 linktitle: 值字段
 keywords: Aspose.Cells, Python via Java, 数据透视表, 值字段, PivotField, PivotField.Function, 数据字段, PivotTable.ValuesField, Sum, Average
 type: docs
@@ -10,8 +10,8 @@ ai_search_scope: cells_pythonjava
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## 向数据区域添加字段
-将基础字段添加到数据（值）区域是塑造数据透视表如何聚合源数据的第一步。Aspose.Cells 公开 `PivotTable.addFieldToArea(PivotFieldType, string)`，这是一个接受常量 `PivotFieldType.DATA` 和源列名称的重载。一旦字段被添加到数据区域，API 会通过 `PivotTable.DataFields` 集合按字段添加顺序公开它们。默认情况下，数值型源列使用 `ConsolidationFunction.SUM` 进行汇总，而非数值列默认为 `COUNT`。
+## 将字段添加到数据区域
+将基础字段添加到数据（值）区域，是设置数据透视表聚合源数据方式的第一步。Aspose.Cells 提供 `PivotTable.addFieldToArea(PivotFieldType, str)` 重载，该重载接受常量 `PivotFieldType.DATA` 和源列名称。字段添加到数据区域后，API 会通过 `PivotTable.getDataFields()` 集合公开该字段，集合中的字段顺序与添加顺序一致。默认情况下，数值型源列使用 `ConsolidationFunction.SUM` 进行汇总，而非数值型列则默认使用 `COUNT`。
 
 ```python
 import jpype
@@ -48,11 +48,10 @@ jpype.shutdownJVM()
 ```
 
 ## 更改汇总函数
-放置在数据区域中的每个字段在内部都会被包装为 `PivotField` 实例，其 `Function` 属性返回 `ConsolidationFunction` 枚举中的一个值。同一个 `Function` setter 可用于在可用的聚合之间切换，包括 `SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STDDEV`、`STDDEVP`、`VAR` 和 `VARP`。
+字段添加到数据区域后，Aspose.Cells 会通过 `PivotTable.getDataFields()` 集合中的 `PivotField` 对象公开该字段。每个 `PivotField` 都有一个类型为 `ConsolidationFunction` 的 `Function` 设置，可使用 `getFunction()` 读取，并使用 `setFunction(...)` 写入；该设置控制应用于字段基础值的聚合运算。`ConsolidationFunction` 是一个枚举，包含 `SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STD_DEV`、`STD_DEVP`、`VAR` 和 `VARP` 成员。前六个成员涵盖绝大多数实际使用场景，后四个成员则提供适用于方差分析的统计聚合函数。
 
 {{% alert color="primary" %}}
-更改 `Function` 仅影响聚合，源列不会更改。
-因此，您可以让一个数据字段保持为 `SUM`，同时添加另一个针对同一源列但使用 `COUNT` 或 `AVERAGE` 的数据字段，所有这些都可以在同一个透视表中完成。
+更改 `Function` 只会影响聚合运算；源列和数据透视表的行/列结构不会发生变化。要更改现有数据字段的聚合函数，请调用 `pivot_table.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)`，然后调用 `pivot_table.calculateData()` 重新呈现数据透视表。
 {{% /alert %}}
 
 ```python
@@ -91,12 +90,11 @@ workbook.save("output_function.xlsx")
 jpype.shutdownJVM()
 ```
 
-## 将值字段绘制到行或列轴
-当数据透视表包含两个或更多数据字段时，Aspose.Cells 会公开一个名为 `PivotTable.ValuesField` 的额外虚拟字段。该虚拟字段表示数据区域中每个数据字段的聚合。您可以将其作为基础透视字段拖动到行或列区域，这对于并排排列多个度量值非常有用。
+## 将值字段置于行轴或列轴
+当数据透视表包含两个或更多数据字段时，Aspose.Cells 会公开另一个名为 `PivotTable.getValuesField()` 的虚拟字段。该虚拟字段表示数据区域中所有数据字段的聚合值。可以将其作为基础数据透视字段拖入行区域或列区域，以便并排布局多个度量值。
 
 {{% alert color="primary" %}}
-`PivotTable.ValuesField` 在没有或仅有一个值字段时不起作用。
-下面的场景演练了三个端到端示例，针对相同的数据透视结构演示上述每个功能。
+如果值字段不存在或仅有一个值字段，`PivotTable.getValuesField()` 将不起作用。
 {{% /alert %}}
 
 ```python

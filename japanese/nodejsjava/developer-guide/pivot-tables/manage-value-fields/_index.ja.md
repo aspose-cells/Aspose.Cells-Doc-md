@@ -1,7 +1,7 @@
 ---
-title: Aspose.Cells for Node.js via Java における値フィールド
-description: Aspose.Cells for Node.js via Java における、ピボットテーブルのデータ領域へのベースフィールドの追加、PivotField.Function による集計関数の変更、行または列の軸への値フィールドのプロット方法について学びます。
-linktitle: Aspose.Cells for Node.js via Java における値フィールド
+title: Aspose.Cells for Node.js via Java でピボットテーブルの値フィールドを管理する
+description: Aspose.Cells for Node.js via Java において、ピボットテーブルのデータ領域にベースフィールドを追加する方法、PivotField.Function を使用して集計関数を変更する方法、および値フィールドを行または列の軸に配置する方法を学びます。
+linktitle: 値フィールド
 keywords: Aspose.Cells, Node.js via Java, ピボットテーブル, 値フィールド, PivotField, PivotField.Function, データフィールド, PivotTable.ValuesField, 合計, 平均
 type: docs
 weight: 230
@@ -10,10 +10,9 @@ ai_search_scope: cells_nodejsjava
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-値フィールドは、すべてのピボットテーブルの中核をなす存在であり、ソースデータを集計する数値的な集計値です。Aspose.Cells for Node.js via Java では、`PivotTable.addFieldToArea` を使ってベースフィールドを追加することでピボットテーブルのデータ領域が構成され、その領域に配置された各フィールドは独自の集計関数を持つことができます。2 つ以上のデータフィールドが存在する場合、Aspose.Cells は特別な集計フィールド `PivotTable.getValuesField()` を公開し、これをベースフィールドとして行または列の軸にプロットすることで、レイアウト内での値フィールドの表示方法をより細かく制御できます。
-
 ## データ領域へのフィールドの追加
-ベースフィールドをデータ（値）領域に追加することは、ピボットテーブルがソースデータを集計する方法を形作るための最初のステップです。Aspose.Cells は `PivotTable.addFieldToArea(PivotFieldType, string)` を提供しており、定数 `PivotFieldType.DATA` とソース列名を受け取るオーバーロードになっています。フィールドがデータ領域に追加されると、API はそのフィールドを `PivotTable.getDataFields()` コレクションに追加順に公開します。デフォルトでは、数値型のソース列は `ConsolidationFunction.SUM` で集計され、非数値型の列は `COUNT` が既定値となります。
+
+データ（値）領域にベースフィールドを追加することは、ピボットテーブルでソースデータを集計する方法を定義する最初のステップです。Aspose.Cells では `PivotTable.addFieldToArea(PivotFieldType, string)` を利用できます。これは、定数 `PivotFieldType.DATA` とソース列名を受け取るオーバーロードです。フィールドをデータ領域に追加すると、API から `PivotTable.getDataFields()` コレクション内のフィールドを追加した順序で取得できます。デフォルトでは、数値型のソース列は `ConsolidationFunction.SUM` で集計され、数値型でないソース列は `COUNT` で集計されます。
 
 ```javascript
 const AsposeCells = require("aspose.cells");
@@ -49,11 +48,11 @@ workbook.save("output_drag.xlsx");
 ```
 
 ## 集計関数の変更
-データ領域に配置された各フィールドは内部的に `PivotField` インスタンスとしてラップされており、その `getFunction()` プロパティは `ConsolidationFunction` 列挙体の値を返します。同じ `setFunction()` セッターを使用すると、利用可能な集計関数（`SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STD_DEV`、`STD_DEVP`、`VAR`、`VARP` など）を切り替えることができます。
+
+データ領域にフィールドを追加すると、`PivotTable.getDataFields()` コレクション内の `PivotField` オブジェクトとしてそのフィールドにアクセスできます。各 `PivotField` の `Function` は `ConsolidationFunction` 型で、`getFunction()` で取得し、`setFunction(...)` で設定できます。これにより、そのフィールドの基となる値に適用される集計方法を制御できます。`ConsolidationFunction` は列挙型であり、`SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STD_DEV`、`STD_DEVP`、`VAR`、`VARP` が定義されています。最初の6つは実際の使用例のほとんどをカバーしますが、最後の4つは分散分析に有効な統計集計です。
 
 {{% alert color="primary" %}}
-`Function` を変更しても影響するのは集計のみであり、ソース列は変更されません。
-したがって、一方のデータフィールドを `SUM` のままにして、同じソース列を対象とするものの `COUNT` や `AVERAGE` を使用する 2 つ目のデータフィールドを、1 つのピボット内で追加することができます。
+変更されるのは集計方法のみで、ソース列およびピボットの行または列の構成は変更されません。既存のデータフィールドの集計を変更するには、`pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` を呼び出してから、`pivotTable.calculateData()` を呼び出してピボットを再描画します。
 {{% /alert %}}
 
 ```javascript
@@ -91,12 +90,12 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## 行または列の軸への値フィールドのプロット
-ピボットテーブルに 2 つ以上のデータフィールドが含まれる場合、Aspose.Cells は `PivotTable.getValuesField()` という追加の仮想フィールドを公開します。この仮想フィールドは、データ領域に存在するすべてのデータフィールドの集計を表します。ベースピボットフィールドとして行領域または列領域にドラッグすることができ、複数のメジャーを並べて配置する場合に便利です。
+## 値フィールドを行軸または列軸に配置する
+
+ピボットテーブルに2つ以上のデータフィールドがある場合、Aspose.Cells は `PivotTable.getValuesField()` という追加の仮想フィールドを公開します。この仮想フィールドは、データ領域にあるすべてのデータフィールドの集計結果を表します。ベースピボットフィールドとして行領域または列領域にドラッグでき、複数の指標を並べて表示するのに便利です。
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` は、値フィールドが 0 個または 1 個しかない場合は機能しません。
-以下のシナリオでは、上記の各機能を同じピボット構造に対して段階的に示す 3 つのエンドツーエンドの例を紹介します。
+`PivotTable.getValuesField()` は、値フィールドがない場合、または1つしかない場合は機能しません。
 {{% /alert %}}
 
 ```javascript

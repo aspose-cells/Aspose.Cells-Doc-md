@@ -1,6 +1,6 @@
 ---
 title: Aspose.Cells for .NET でピボットテーブルの値フィールドを管理する
-linktitle: Aspose.Cells for .NET でピボットテーブルの値フィールドを管理する
+linktitle: 値フィールド
 description: Aspose.Cells for .NET で、ピボットテーブルのデータ領域に基本フィールドを追加する方法、PivotField.Function で集計関数を変更する方法、値フィールドを行軸または列軸に配置する方法を学びます。
 keywords: Aspose.Cells, .NET, ピボットテーブル, 値フィールド, PivotField, PivotField.Function, データフィールド, PivotTable.ValuesField, Sum, Average
 type: docs

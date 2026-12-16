@@ -21,7 +21,7 @@ No llame a `formatConditions.add(cellArea, type, operatorType, formula1, formula
 {{% /alert %}}
 
 ## **Aplicar una regla con un alcance (como en la UI de Excel)**
-La primera forma posiciona la regla de la misma manera que lo hace la interfaz de usuario de Excel. Una celda de la tabla dinámica se nombra mediante sus coordenadas de hoja de cálculo basadas en cero, y un alcance `PivotConditionFormatScopeType` indica an Aspose.Cells qué tan lejos debe llegar la regla desde esa celda:
+La primera forma posiciona la regla de la misma manera que lo hace la interfaz de usuario de Excel. Una celda de la tabla dinámica se nombra mediante sus coordenadas de hoja de cálculo basadas en cero, y un alcance `PivotConditionFormatScopeType` indica a Aspose.Cells qué tan lejos debe llegar la regla desde esa celda:
 - `PivotConditionFormatScopeType.DATA` – todas las celdas de valores que produce la tabla dinámica, incluidos los totales generales.
 - `PivotConditionFormatScopeType.FIELD` – las celdas de valores que pertenecen al campo que identifica la celda, excluyendo los totales generales. La celda debe ser una celda de campo, como una etiqueta de fila de campo; pasar una celda de valor genera una excepción.
 - `PivotConditionFormatScopeType.SELECTION` – solo las celdas de valor en la intersección que la celda selecciona, típicamente una única celda de valor.

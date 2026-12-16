@@ -1,8 +1,8 @@
 ---
-title: Värdefält i Aspose.Cells for Java
-description: Lär dig hur du lägger till basfält i dataområdet i en pivottabell, ändrar sammanfattningsfunktionen med PivotField.Function och placerar värdefältet på Rad- eller Kolumn-axeln i Aspose.Cells for Java.
+title: Hantera värdefält i pivottabeller i Aspose.Cells for Java
+description: Lär dig hur du lägger till basfält i en pivottabells dataområde, ändrar sammanfattningsfunktionen med PivotField.Function och placerar värdefältet på rad- eller kolumnaxeln i Aspose.Cells for Java.
 linktitle: Värdefält
-keywords: Aspose.Cells, Java, pivottabell, värdefält, PivotField, PivotField.Function, datafält, PivotTable.ValuesField, Summa, Medel
+keywords: Aspose.Cells, Java, pivottabell, värdefält, PivotField, PivotField.Function, datafält, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /sv/java/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Lägga till ett fält i dataområdet
-Att lägga till ett basfält i data- (värde-) området är det första steget i att forma hur en pivottabell aggregerar din källdata. Aspose.Cells exponerar `PivotTable.addFieldToArea(PivotFieldType, String)`, en överlagring som accepterar konstanten `PivotFieldType.DATA` och namnet på källkolumnen. När ett fält har lagts till i dataområdet exponeras det via samlingen `PivotTable.getDataFields()`, i den ordning som fälten lades till. Som standard sammanfattas en numerisk källkolumn med `ConsolidationFunction.SUM`, medan en icke-numerisk kolumn som standard blir `COUNT`.
+Att lägga till ett basfält i dataområdet (värdeområdet) är det första steget för att styra hur pivottabellen aggregerar källdatan. Aspose.Cells exponerar `PivotTable.addFieldToArea(PivotFieldType, String)`, en överbelastning som accepterar konstanten `PivotFieldType.DATA` och källkolumnens namn. När ett fält har lagts till i dataområdet är det tillgängligt via samlingen `PivotTable.getDataFields()`. Fälten returneras i den ordning i vilken de lades till. Som standard aggregeras numeriska källkolumner med `ConsolidationFunction.SUM`, medan `COUNT` används som standard för icke-numeriska kolumner.
 
 ```java
 import com.aspose.cells.*;
@@ -67,11 +67,10 @@ workbook.save("output_drag.xlsx");
 ```
 
 ## Ändra sammanfattningsfunktionen
-Varje fält som placeras i dataområdet är internt inpackat som en `PivotField`-instans, och dess `getFunction()`-egenskap returnerar ett värde från `ConsolidationFunction`-uppräkningen. Samma `setFunction(...)`-setter låter dig växla mellan de tillgängliga aggregeringarna, inklusive `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` och `VARP`.
+När ett fält finns i dataområdet är det tillgängligt som ett `PivotField`-objekt i samlingen `PivotTable.getDataFields()`. Varje `PivotField` har en `Function`-egenskap av typen `ConsolidationFunction`, som läses med `getFunction()` och sätts med `setFunction(...)`. Egenskapen styr den aggregering som tillämpas på fältets underliggande värden. `ConsolidationFunction` är en enum med medlemmarna `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` och `VARP`. De sex första täcker de allra flesta användningsfallen i praktiken, medan de fyra sista är statistiska aggregeringar som är användbara för variansanalys.
 
 {{% alert color="primary" %}}
-Att ändra `Function` påverkar bara aggregeringen, källkolumnen ändras inte.
-Du kan därför låta ett datafält vara `SUM` medan du lägger till ett andra datafält som riktar sig mot samma källkolumn men använder `COUNT` eller `AVERAGE`, allt i en enda pivot.
+Att ändra `Function` påverkar endast aggregeringen; källkolumnen och pivottabellens rad- och kolumnstruktur ändras inte. Om du vill ändra aggregeringsfunktionen för ett befintligt datafält, anropa `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` och anropa sedan `pivotTable.calculateData()` för att rendera om pivottabellen.
 {{% /alert %}}
 
 ```java
@@ -110,12 +109,11 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## Placera värdefält på Rad- eller Kolumn-axeln
-När en pivottabell innehåller två eller flera datafält, exponerar Aspose.Cells ett ytterligare virtuellt fält som heter `PivotTable.getValuesField()`. Detta virtuella fält representerar aggregeringen av varje datafält som finns i dataområdet. Du kan dra det till Rad- eller Kolumn-området som ett pivotbasfält, vilket är användbart för att lägga ut flera mått sida vid sida.
+## Placera värdefält på rad- eller kolumnaxeln
+När en pivottabell innehåller två eller flera datafält exponerar Aspose.Cells ett ytterligare virtuellt fält som kallas `PivotTable.getValuesField()`. Det virtuella fältet representerar aggregeringen av varje datafält som finns i dataområdet. Du kan dra det till rad- eller kolumnområdet och använda det som ett basfält i pivottabellen. Det är användbart för att ordna flera mått sida vid sida.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` fungerar inte om det inte finns något eller bara ett värdefält.
-Scenarierna nedan går igenom tre kompletta exempel som demonstrerar varje funktion som beskrivs ovan mot samma pivotstruktur.
+`PivotTable.getValuesField()` fungerar inte om pivottabellen har färre än två värdefält.
 {{% /alert %}}
 
 ```java

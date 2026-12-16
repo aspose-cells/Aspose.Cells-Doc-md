@@ -1,6 +1,6 @@
 ---
 title: Gestire i campi valore di una tabella pivot in Aspose.Cells for .NET
-linktitle: Gestire i campi valore di una tabella pivot
+linktitle: Campi valore
 description: Impara ad aggiungere campi base all'area dati di una tabella pivot, a modificare la funzione di riepilogo con PivotField.Function e a posizionare il campo valore sull'asse Riga o Colonna in Aspose.Cells for .NET.
 keywords: Aspose.Cells, .NET, tabella pivot, campo valore, PivotField, PivotField.Function, campo dati, PivotTable.ValuesField, Sum, Average
 type: docs

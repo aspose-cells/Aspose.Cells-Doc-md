@@ -1,7 +1,7 @@
 ---
-title: Champs de valeurs dans Aspose.Cells for Python via Java
-description: Apprenez à ajouter des champs de base à la zone des données d'un tableau croisé dynamique, à modifier la fonction de synthèse avec PivotField.Function, et à placer le champ de valeur sur l'axe Ligne ou Colonne dans Aspose.Cells for Python via Java.
-linktitle: Champs de valeurs dans Aspose.Cells for Python via Java
+title: Gérer les champs de valeur d’un tableau croisé dynamique dans Aspose.Cells for Python via Java
+description: Découvrez comment ajouter des champs de base à la région des données d’un tableau croisé dynamique, modifier la fonction de synthèse à l’aide de PivotField.Function et placer un champ de valeur sur l’axe des lignes ou des colonnes avec Aspose.Cells for Python via Java.
+linktitle: Champs de valeur
 keywords: Aspose.Cells, Python via Java, tableau croisé dynamique, champ de valeur, PivotField, PivotField.Function, champ de données, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
@@ -10,8 +10,8 @@ ai_search_scope: cells_pythonjava
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## Ajouter un champ à la zone des données
-L'ajout d'un champ de base à la zone des données (valeurs) est la première étape pour façonner la manière dont un tableau croisé dynamique agrège vos données sources. Aspose.Cells expose `PivotTable.addFieldToArea(PivotFieldType, string)`, une surcharge qui accepte la constante `PivotFieldType.DATA` et le nom de la colonne source. Une fois qu'un champ est ajouté à la zone des données, l'API l'expose via la collection `PivotTable.DataFields`, dans l'ordre dans lequel les champs ont été ajoutés. Par défaut, une colonne source numérique est synthétisée avec `ConsolidationFunction.SUM`, tandis qu'une colonne non numérique est définie par défaut sur `COUNT`.
+## Ajout d’un champ à la région des données
+L’ajout d’un champ de base à la région des données (valeurs) constitue la première étape pour définir la manière dont le tableau croisé dynamique agrège les données source. Aspose.Cells expose `PivotTable.addFieldToArea(PivotFieldType, str)`, une surcharge qui accepte la constante `PivotFieldType.DATA` et le nom de la colonne source. Une fois le champ ajouté à la région des données, l’API l’expose via la collection `PivotTable.getDataFields()`, dans l’ordre d’ajout des champs. Par défaut, les données d’une colonne source numérique sont agrégées à l’aide de `ConsolidationFunction.SUM`, tandis que celles d’une colonne non numérique sont comptées par défaut à l’aide de `COUNT`.
 
 ```python
 import jpype
@@ -47,12 +47,11 @@ workbook.save("output_drag.xlsx")
 jpype.shutdownJVM()
 ```
 
-## Modifier la fonction de synthèse
-Chaque champ placé dans la zone des données est encapsulé en interne en tant qu'instance de `PivotField`, et sa propriété `Function` renvoie une valeur de l'énumération `ConsolidationFunction`. Le même setter `Function` vous permet de basculer entre les agrégats disponibles, notamment `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STDDEV`, `STDDEVP`, `VAR` et `VARP`.
+## Modification de la fonction de synthèse
+Une fois le champ ajouté à la région des données, Aspose.Cells l’expose dans la collection `PivotTable.getDataFields()` sous la forme d’un objet `PivotField`. Chaque `PivotField` possède une propriété `Function` de type `ConsolidationFunction` — lue avec `getFunction()` et définie avec `setFunction(...)` — qui contrôle l’agrégat appliqué aux valeurs sous-jacentes du champ. `ConsolidationFunction` est une énumération dont les membres sont `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` et `VARP`. Les six premiers couvrent la grande majorité des cas d’utilisation concrets, tandis que les quatre derniers constituent des agrégats statistiques utiles pour l’analyse de la variance.
 
 {{% alert color="primary" %}}
-La modification de `Function` n'affecte que l'agrégat, la colonne source ne change pas.
-Vous pouvez donc laisser un champ de données en tant que `SUM` tout en ajoutant un second champ de données qui cible la même colonne source mais utilise `COUNT` ou `AVERAGE`, le tout dans un seul tableau croisé dynamique.
+La modification de `Function` affecte uniquement l’agrégat ; la colonne source et la structure des lignes et des colonnes du tableau croisé dynamique ne sont pas modifiées. Pour changer l’agrégat d’un champ de données existant, appelez `pivot_table.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)`, puis appelez `pivot_table.calculateData()` pour recalculer le tableau croisé dynamique.
 {{% /alert %}}
 
 ```python
@@ -91,12 +90,11 @@ workbook.save("output_function.xlsx")
 jpype.shutdownJVM()
 ```
 
-## Placer les champs de valeurs sur l'axe Ligne ou Colonne
-Lorsqu'un tableau croisé dynamique contient deux champs de données ou plus, Aspose.Cells expose un champ virtuel supplémentaire appelé `PivotTable.ValuesField`. Ce champ virtuel représente l'agrégat de chaque champ de données présent dans la zone des données. Vous pouvez le faire glisser dans la zone Ligne ou Colonne en tant que champ de base du tableau croisé dynamique, ce qui est utile pour disposer plusieurs mesures côte à côte.
+## Placement des champs de valeur sur l’axe des lignes ou des colonnes
+Lorsqu’un tableau croisé dynamique contient au moins deux champs de données, Aspose.Cells expose un champ virtuel supplémentaire appelé `PivotTable.getValuesField()`. Ce champ virtuel représente l’agrégat de tous les champs de données présents dans la région des données. Vous pouvez le glisser dans la région des lignes ou des colonnes en tant que champ de base du tableau croisé dynamique, ce qui permet d’organiser plusieurs mesures côte à côte.
 
 {{% alert color="primary" %}}
-`PivotTable.ValuesField` ne fonctionne pas s'il n'y a aucun champ de valeur ou seulement un.
-Les scénarios ci-dessous présentent trois exemples de bout en bout qui démontrent chaque capacité décrite ci-dessus sur la même structure de tableau croisé dynamique.
+`PivotTable.getValuesField()` ne fonctionne pas si le tableau croisé dynamique ne contient aucun champ de valeur ou n’en contient qu’un seul.
 {{% /alert %}}
 
 ```python

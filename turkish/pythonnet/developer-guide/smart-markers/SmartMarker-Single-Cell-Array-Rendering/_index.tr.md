@@ -86,7 +86,6 @@ Aşağıdaki iş akışı, Akıllı İşaretçiler kullanılarak bir dizinin tek
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.cells.get("A1").put_value("Tags")
@@ -111,7 +110,6 @@ C#,Aspose,SmartMarker,Excel
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.cells.get("A1").put_value("Scores")
@@ -136,7 +134,6 @@ JSON sayıları, tıpkı dizeler gibi birleştirilir — her öğe kendi düz sa
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 cells = workbook.worksheets[0].cells
 # Column B: default marker — values spread vertically down the column

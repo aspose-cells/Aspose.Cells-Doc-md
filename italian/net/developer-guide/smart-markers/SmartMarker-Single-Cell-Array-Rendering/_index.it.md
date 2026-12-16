@@ -88,14 +88,12 @@ Il flusso di lavoro seguente descrive come eseguire il rendering di un array in 
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Product
     {
         public string[] Tags { get; set; }
     }
-
     static void Main()
     {
         Product product = new Product
@@ -128,14 +126,12 @@ C#,Aspose,SmartMarker,Excel
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Student
     {
         public int[] Scores { get; set; }
     }
-
     static void Main()
     {
         Student student = new Student
@@ -168,14 +164,12 @@ Gli array numerici vengono concatenati esattamente come quelli di stringhe — o
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Order
     {
         public string[] Items { get; set; }
     }
-
     static void Main()
     {
         Order order = new Order

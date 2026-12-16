@@ -1,8 +1,8 @@
 ---
-title: Hantera värdefält i en pivottabell i Aspose.Cells för .NET
-description: Lär dig hur du lägger till basfält i dataregionen i en pivottabell, ändrar summeringsfunktionen med PivotField.Function och placerar värdefältet på rad- eller kolumnaxeln i Aspose.Cells for Node.js via C++.
+title: Hantera värdefält i pivottabeller i Aspose.Cells for Node.js via C++
+description: Lär dig hur du lägger till basfält i en pivottabells dataområde, ändrar sammanfattningsfunktionen med PivotField.Function och placerar värdefältet på rad- eller kolumnaxeln i Aspose.Cells for Node.js via C++.
 linktitle: Värdefält
-keywords: Aspose.Cells, Node.js via C++, pivottabell, värdefält, PivotField, PivotField.Function, datafält, PivotTable.ValuesField, Summa, Medelvärde
+keywords: Aspose.Cells, Node.js via C++, pivottabell, värdefält, PivotField, PivotField.Function, datafält, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /sv/nodejs-cpp/manage-value-fields/
@@ -10,8 +10,9 @@ ai_search_scope: cells_nodejscpp
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## Lägga till ett fält i dataregionen
-Att lägga till ett basfält i data-(värde)regionen är det första steget i att forma hur en pivottabell aggregerar din källdata. Aspose.Cells exponerar `PivotTable.addFieldToArea(PivotFieldType, string)`, en överlagring som accepterar konstanten `PivotFieldType.Data` och källkolumnens namn. När ett fält har lagts till i dataregionen, exponeras det via samlingen `PivotTable.getDataFields()`, i den ordning som fälten lades till. Som standard sammanfattas en numerisk källkolumn med `ConsolidationFunction.Sum`, medan en icke-numerisk kolumn som standard blir `Count`.
+## Lägga till ett fält i dataområdet
+
+Att lägga till ett basfält i dataområdet (värdeområdet) är det första steget för att styra hur en pivottabell aggregerar källdatan. Aspose.Cells tillhandahåller metoden `PivotTable.addFieldToArea(PivotFieldType, string)`, en överlagring som tar emot konstanten `PivotFieldType.Data` och namnet på källokolumnen. När ett fält har lagts till i dataområdet är det tillgängligt via samlingen `PivotTable.getDataFields()`, i den ordning fälten lades till. Som standard aggregeras en numerisk källkolumn med `ConsolidationFunction.Sum`, medan `Count` används som standard för en icke-numerisk kolumn.
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
@@ -42,19 +43,16 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_plot.xlsx");
+workbook.save("output_drag.xlsx");
 ```
 
-## Ändra summeringsfunktionen
-Varje fält som placeras i dataregionen är internt inpackat som en `PivotField`-instans, och dess `getFunction()`-egenskap returnerar ett värde från enumerationen `ConsolidationFunction`. Samma `setFunction()`-setter låter dig växla mellan de tillgängliga aggregaten, inklusive `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` och `Varp`.
+## Ändra sammanfattningsfunktionen
+
+När ett fält finns i dataområdet exponerar Aspose.Cells det via `PivotField`-objektet i `PivotTable.getDataFields()`. Varje `PivotField` har en `Function`-inställning av typen `ConsolidationFunction` – läses med `getFunction()` och skrivs med `setFunction(...)` – som styr den aggregering som tillämpas på fältets underliggande värden. `ConsolidationFunction` är en enum med medlemmarna `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` och `Varp` – de första sex täcker de allra flesta användningsfallen i praktiken, medan de fyra sista är statistiska aggregeringar som är användbara för variansanalys.
 
 {{% alert color="primary" %}}
-Att ändra summeringsfunktionen påverkar bara aggregatet, källkolumnen ändras inte.
-Du kan alltså lämna ett datafält som `Sum` medan du lägger till ett andra datafält som riktar sig mot samma källkolumn men använder `Count` eller `Average`, allt i en enda pivot.
+Att ändra `Function` påverkar endast aggregeringen; källokolumnen och pivottabellens rad-/kolumnstruktur ändras inte. För att byta aggregering för ett befintligt datafält anropar du `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` och sedan `pivotTable.calculateData()` för att rendera om pivottabellen.
 {{% /alert %}}
 
 ```javascript
@@ -93,11 +91,11 @@ workbook.save("output_function.xlsx");
 ```
 
 ## Placera värdefält på rad- eller kolumnaxeln
-När en pivottabell innehåller två eller flera datafält, exponerar Aspose.Cells ytterligare ett virtuellt fält kallat `PivotTable.getValuesField`. Detta virtuella fält representerar aggregatet av varje datafält som finns i dataregionen. Du kan dra in det i rad- eller kolumnregionen som ett baspivotfält, vilket är användbart för att lägga ut flera mått sida vid sida.
+
+När en pivottabell innehåller två eller flera datafält exponerar Aspose.Cells ett ytterligare virtuellt fält, `PivotTable.getValuesField()`. Det virtuella fältet representerar aggregeringen av alla datafält som finns i dataområdet. Du kan dra det till rad- eller kolumnområdet för att använda det som ett basfält i pivottabellen, vilket är användbart för att ordna flera mått bredvid varandra.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` fungerar inte om det inte finns något eller endast ett värdefält.
-Scenarierna nedan går igenom tre kompletta exempel som demonstrerar varje funktion som beskrivs ovan mot samma pivotstruktur.
+`PivotTable.getValuesField()` fungerar inte om det inte finns något värdefält eller om det bara finns ett värdefält.
 {{% /alert %}}
 
 ```javascript
@@ -129,8 +127,11 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_drag.xlsx");
+workbook.save("output_plot.xlsx");
 ```
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

@@ -45,14 +45,11 @@ workbook = ac.Workbook(data_dir + "book1.xls")
 for i in range(len(workbook.worksheets)):
     source_sheet = workbook.worksheets[i]
     sheet_name = source_sheet.name
-
     dest_workbook = ac.Workbook()
     dest_index = dest_workbook.worksheets.add()
     dest_sheet = dest_workbook.worksheets[dest_index]
     dest_sheet.name = sheet_name
-
     dest_sheet.copy(source_sheet)
-
     dest_file = data_dir + sheet_name + ".xls"
     dest_workbook.save(dest_file, ac.SaveFormat.EXCEL_97_TO_2003)
 ```

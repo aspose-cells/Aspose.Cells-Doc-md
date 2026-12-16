@@ -34,7 +34,6 @@ Si solo necesita el código más breve posible que actualice cada tabla dinámic
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook("input.xlsx")
 workbook.refresh_all()
 workbook.save("output.xlsx")

@@ -34,7 +34,6 @@ Si vous avez uniquement besoin du plus court code possible pour actualiser tous 
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook("input.xlsx")
 workbook.refresh_all()
 workbook.save("output.xlsx")

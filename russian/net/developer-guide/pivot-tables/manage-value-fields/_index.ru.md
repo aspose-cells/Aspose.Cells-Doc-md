@@ -1,6 +1,6 @@
 ---
 title: Управление полями значений сводной таблицы в Aspose.Cells for .NET
-linktitle: Управление полями значений сводной таблицы в Aspose.Cells for .NET
+linktitle: Поля значений
 description: Узнайте, как добавлять базовые поля в область данных сводной таблицы, менять итоговую функцию с помощью PivotField.Function и размещать поле значения на оси строк или столбцов в Aspose.Cells for .NET.
 keywords: Aspose.Cells, .NET, сводная таблица, поле значения, PivotField, PivotField.Function, поле данных, PivotTable.ValuesField, Sum, Average
 type: docs

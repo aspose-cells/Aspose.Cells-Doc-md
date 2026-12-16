@@ -1,5 +1,5 @@
 ---
-title: 在 Aspose.Cells for Python via .NET 中管理数据透视表值字段
+title: 在 Aspose.Cells for Python via .NET 中管理数据透视表的值字段
 linktitle: 值字段
 description: 学习如何向数据透视表的值区域添加基础字段，使用 PivotField.function 更改汇总函数，以及将值字段绘制到行或列轴，适用于 Aspose.Cells for Python via .NET。
 keywords: Aspose.Cells, Python via .NET, 数据透视表, 值字段, PivotField, PivotField.function, 数据字段, PivotTable.values_field, 求和, 平均值

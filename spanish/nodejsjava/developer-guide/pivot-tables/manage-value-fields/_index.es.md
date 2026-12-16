@@ -1,8 +1,8 @@
 ---
-title: Campos de Valor en Aspose.Cells for Node.js via Java
-description: Aprenda a añadir campos base a la región de datos de una tabla dinámica, cambie la función de resumen con PivotField.Function y coloque el campo de valor en el eje de fila o columna en Aspose.Cells for Node.js via Java.
+title: Administrar los campos de valor de tablas dinámicas en Aspose.Cells for Node.js via Java
+description: Aprenda a agregar campos base a la región de datos de una tabla dinámica, cambiar la función de resumen con PivotField.Function y asignar el campo de valor al eje de filas o columnas en Aspose.Cells for Node.js via Java.
 linktitle: Campos de valor
-keywords: Aspose.Cells, Node.js via Java, tabla dinámica, campo de valor, PivotField, PivotField.Function, campo de datos, PivotTable.ValuesField, Suma, Promedio
+keywords: Aspose.Cells, Node.js via Java, tabla dinámica, campo de valor, PivotField, PivotField.Function, campo de datos, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /es/nodejs-java/manage-value-fields/
@@ -10,10 +10,9 @@ ai_search_scope: cells_nodejsjava
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-Los campos de valor son el corazón de toda tabla dinámica, los agregados numéricos que resumen los datos de origen. En Aspose.Cells for Node.js via Java, la región de datos de una tabla dinámica se completa añadiendo campos base a ella mediante `PivotTable.addFieldToArea`, y cada campo colocado en esa región puede tener su propia función de resumen. Cuando existen dos o más campos de datos, Aspose.Cells expone un campo agregado especial, `PivotTable.getValuesField()`, que puede colocarse en el eje de fila o columna como un campo base, brindándole un control más preciso sobre cómo aparecen los campos de valor en el diseño.
+## Agregar un campo a el área de datos
 
-## Agregar un Campo a la Región de Datos
-Añadir un campo base a la región de datos (valor) es el primer paso para dar forma a cómo una tabla dinámica agrega los datos de origen. Aspose.Cells expone `PivotTable.addFieldToArea(PivotFieldType, string)`, una sobrecarga que acepta la constante `PivotFieldType.DATA` y el nombre de la columna de origen. Una vez que se añade un campo a la región de datos, la API lo expone a través de la colección `PivotTable.getDataFields()`, en el orden en que se añadieron los campos. Por defecto, una columna de origen numérica se resume con `ConsolidationFunction.SUM`, mientras que una columna no numérica toma como valor predeterminado `COUNT`.
+Agregar un campo base a el área de datos (valor) es el primer paso para definir cómo una tabla dinámica agrega los datos de origen. Aspose.Cells expone `PivotTable.addFieldToArea(PivotFieldType, string)`, una sobrecarga que acepta la constante `PivotFieldType.DATA` y el nombre de la columna de origen. Una vez agregado un campo a el área de datos, la API lo expone a través de la colección `PivotTable.getDataFields()`, en el orden en que se agregaron los campos. De forma predeterminada, una columna numérica de origen se resume con `ConsolidationFunction.SUM`, mientras que una columna no numérica tiene `COUNT` como función predeterminada.
 
 ```javascript
 const AsposeCells = require("aspose.cells");
@@ -48,12 +47,12 @@ pivotTable.calculateData();
 workbook.save("output_drag.xlsx");
 ```
 
-## Cambiar la Función de Resumen
-Cada campo colocado en la región de datos se envuelve internamente como una instancia de `PivotField`, y su propiedad `getFunction()` devuelve un valor de la enumeración `ConsolidationFunction`. El mismo setter `setFunction()` le permite cambiar entre los agregados disponibles, incluyendo `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` y `VARP`.
+## Cambiar la función de resumen
+
+Una vez que un campo se encuentra en el área de datos, Aspose.Cells lo expone como un objeto `PivotField` en la colección `PivotTable.getDataFields()`. Cada `PivotField` tiene una propiedad `Function` de tipo `ConsolidationFunction` — se lee con `getFunction()` y se escribe con `setFunction(...)` — que controla la función de agregación aplicada a los valores subyacentes de ese campo. `ConsolidationFunction` es una enumeración con los miembros `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` y `VARP`; los primeros seis cubren la gran mayoría de los casos de uso reales, mientras que los últimos cuatro son funciones de agregación estadísticas útiles para el análisis de varianza.
 
 {{% alert color="primary" %}}
-Cambiar `Function` solo afecta al agregado; la columna de origen no cambia.
-Por lo tanto, puede dejar un campo de datos como `SUM` mientras añade un segundo campo de datos que tenga como destino la misma columna de origen pero que use `COUNT` o `AVERAGE`, todo en una sola tabla dinámica.
+Cambiar `Function` solo afecta al cálculo de agregación; la columna de origen y la estructura de filas y columnas de la tabla dinámica no se modifican. Para cambiar el cálculo de agregación de un campo de datos existente, llame a `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` y, a continuación, llame a `pivotTable.calculateData()` para volver a renderizar la tabla dinámica.
 {{% /alert %}}
 
 ```javascript
@@ -91,12 +90,12 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## Trazar Campos de Valor en el Eje de Filas o Columnas
-Cuando una tabla dinámica contiene dos o más campos de datos, Aspose.Cells expone un campo virtual adicional llamado `PivotTable.getValuesField()`. Este campo virtual representa el agregado de cada campo de datos que reside en la región de datos. Puede arrastrarlo a la región de Filas o Columnas como un campo dinámico base, lo cual resulta útil para disponer varias medidas una al lado de la otra.
+## Asignar campos de valor al eje de filas o columnas
+
+Cuando una tabla dinámica contiene dos o más campos de datos, Aspose.Cells expone un campo virtual adicional denominado `PivotTable.getValuesField()`. Este campo virtual representa el cálculo de agregación de todos los campos de datos que se encuentran en el área de datos. Puede arrastrarlo a la región de filas o columnas como campo base de la tabla dinámica, lo que resulta útil para colocar varias medidas una al lado de la otra.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` no funciona si no hay ningún campo de valor o si solo hay uno.
-Los escenarios siguientes recorren tres ejemplos de extremo a extremo que demuestran cada capacidad descrita anteriormente contra la misma estructura dinámica.
+`PivotTable.getValuesField()` no funciona si no hay campos de valor o si solo hay uno.
 {{% /alert %}}
 
 ```javascript

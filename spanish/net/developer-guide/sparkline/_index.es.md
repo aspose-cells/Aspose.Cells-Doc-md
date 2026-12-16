@@ -1,8 +1,8 @@
 ---
-title: Sparklines en Aspose.Cells for .NET
-description: Aspose.Cells es una biblioteca .NET para trabajar con archivos de hojas de cálculo que admite la creación de sparklines,gráficos en miniatura colocados dentro de celdas de la hoja de cálculo. Este artículo explica cómo añadir y personalizar sparklines de línea, columna y ganancia/pérdida usando la biblioteca Aspose.Cells.
-linktitle: Sparklines
-keywords: Aspose.Cells, biblioteca .NET, hoja de cálculo, sparklines, sparkline de línea, sparkline de columna, sparkline de ganancia/pérdida, SparklineGroup, SparklineType
+title: Minigráficos en Aspose.Cells for .NET
+description: Aspose.Cells es una biblioteca .NET para trabajar con archivos de hojas de cálculo que admite la creación de minigráficos, gráficos en miniatura colocados dentro de celdas de la hoja de cálculo. Este artículo explica cómo añadir y personalizar minigráficos de línea, columna y ganar/perder usando la biblioteca Aspose.Cells.
+linktitle: Minigráficos
+keywords: Aspose.Cells, biblioteca .NET, hoja de cálculo, minigráficos, minigráfico de línea, minigráfico de columna, minigráfico de ganar/perder, SparklineGroup, SparklineType
 type: docs
 weight: 195
 url: /es/net/creating-sparklines/
@@ -10,56 +10,24 @@ ai_search_scope: cells_net
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-Original: "Aspose.Cells is a .NET library for working with spreadsheet files that supports creating sparklines — miniature charts placed inside worksheet cells. This article explains how to add and customize line, column, and win/loss sparklines using the Aspose.Cells library."
-"Introduction" - "Introducción"
-"Sparklines are tiny in-cell charts that are useful when you want to display a quick trend next to a row or column of data without taking up the space of a full chart. Excel supports three kinds of sparklines: line, column, and win/loss. Aspose.Cells mirrors this capability through the SparklineGroup and SparklineGroupCollection APIs found in the Aspose.Cells.Charts namespace."
-"Line Sparklines" - "Sparklines de línea"
-"Column Sparklines" - "Sparklines de columna"
-"Win/Loss Sparklines" - "Sparklines de ganancia/pérdida"
-"Combining All Three Sparkline Types" - "Combinar los tres tipos de sparklines"
-"Customizing Sparkline Appearance" - "Personalizar la apariencia de los sparklines"
-1. Create a new Workbook and access the first worksheet.
-2. Populate a row of source data (for example, row 1, columns A through E) with the values you want to visualize.
-3. Build a CellArea describing the destination cell where the sparkline will be drawn.
-4. Call worksheet.SparklineGroups.Add(...). The third argument — false — tells Aspose.Cells that the data range is horizontal (a row), not vertical (a column).
-5. Optionally customize the returned SparklineGroup. For a line sparkline you can set the line color using group.Line.Color (which expects a CellsColor from Aspose.Cells.Drawing), adjust the line weight, and toggle high/low point markers.
-6. Save the workbook.
-That's 1-6 sequential, good.
-Column sparklines:
-1. Create a new Workbook and access the first worksheet.
-3. Build a CellArea describing the destination cell.
-4. Call worksheet.SparklineGroups.Add(SparklineType.Column, "A1:E1", false, dest).
-5. Optionally customize the resulting SparklineGroup — for example, by setting group.Type to confirm the type, or by tweaking the bar color.
-6. Save the workbook to a separate output file so it does not overwrite the line sparkline example.
-That's 1, 3, 4, 5, 6. I'll renumber to 1, 2, 3, 4, 5.
-Win/Loss:
-1. Create a new Workbook and access the first worksheet.
-2. Populate the source range...
-3. Build a CellArea...
-4. Call worksheet.SparklineGroups.Add(SparklineType.Stacked, "A1:E1", false, dest).
-5. Optionally customize the returned SparklineGroup...
-6. Save the workbook under a distinct filename so all three examples can coexist on disk.
-That's 1-6 sequential, good.
-Related Articles - I need to translate the titles.
-
 {{% alert color="primary" %}}
-Aspose.Cells admite la creación de sparklines dentro de celdas de la hoja de cálculo. Los sparklines son gráficos en miniatura que caben dentro de una sola celda, proporcionando una rápida representación visual de las tendencias de los datos. Aspose.Cells admite sparklines de línea, columna y ganancia/pérdida, y cada uno se puede personalizar en cuanto a color, grosor de línea, puntos altos/bajos y marcadores.
+Aspose.Cells admite la creación de minigráficos dentro de celdas de la hoja de cálculo. Los minigráficos son gráficos en miniatura que caben dentro de una sola celda, proporcionando una rápida representación visual de las tendencias de los datos. Aspose.Cells admite minigráficos de línea, columna y ganar/perder, y cada uno se puede personalizar en cuanto a color, grosor de línea, puntos altos/bajos y marcadores.
 {{% /alert %}}
 
 ## **Introducción**
-Los sparklines son pequeños gráficos dentro de celda que son útiles cuando se desea mostrar una tendencia rápida junto a una fila o columna de datos sin ocupar el espacio de un gráfico completo. Excel admite tres tipos de sparklines: **línea**, **columna** y **ganancia/pérdida**. Aspose.Cells refleja esta capacidad a través de las API `SparklineGroup` y `SparklineGroupCollection` que se encuentran en el espacio de nombres `Aspose.Cells.Charts`.
-En Aspose.Cells, cada sparkline que añada se crea mediante `worksheet.SparklineGroups.Add(...)`, que devuelve un objeto `SparklineGroup`. A continuación, puede usar ese objeto para establecer el tipo de sparkline, el rango de datos, la celda de destino y las propiedades visuales como el color de la línea, el grosor de la línea, los marcadores y los indicadores de puntos altos/bajos.
-Este artículo recorre los tres tipos de sparklines admitidos por Aspose.Cells — **Línea**, **Columna** y **Ganancia/Pérdida** — y muestra cómo añadirlos, personalizar sus colores y guardar el libro resultante.
+Los minigráficos son pequeños gráficos dentro de celda que son útiles cuando se desea mostrar una tendencia rápida junto a una fila o columna de datos sin ocupar el espacio de un gráfico completo. Excel admite tres tipos de minigráficos: **línea**, **columna** y **ganar/perder**. Aspose.Cells refleja esta capacidad a través de las API `SparklineGroup` y `SparklineGroupCollection` que se encuentran en el espacio de nombres `Aspose.Cells.Charts`.
+En Aspose.Cells, cada minigráfico que añada se crea mediante `worksheet.SparklineGroups.Add(...)`, que devuelve el índice del grupo recién añadido. El grupo se obtiene con `worksheet.SparklineGroups[index]`. A continuación, puede usar ese objeto para establecer el tipo de minigráfico, el rango de datos, la celda de destino y las propiedades visuales como el color de la línea, el grosor de la línea, los marcadores y los indicadores de puntos altos/bajos.
+Este artículo recorre los tres tipos de minigráficos admitidos por Aspose.Cells — **Línea**, **Columna** y **Ganar/Perder** — y muestra cómo añadirlos, personalizar sus colores y guardar el libro resultante.
 
-## **Sparklines de línea**
-Un sparkline de línea dibuja una línea continua a través de los puntos de datos de una serie, lo que lo convierte en la elección más natural para mostrar tendencias a lo largo del tiempo. En Aspose.Cells, un sparkline de línea se crea pasando `SparklineType.Line` al método `SparklineGroups.Add`.
+## **Minigráficos de línea**
+Un minigráfico de línea dibuja una línea continua a través de los puntos de datos de una serie, lo que lo convierte en la elección más natural para mostrar tendencias a lo largo del tiempo. En Aspose.Cells, un minigráfico de línea se crea pasando `SparklineType.Line` al método `SparklineGroups.Add`.
 1. Cree un nuevo `Workbook` y acceda a la primera hoja de cálculo.
 2. Rellene una fila de datos de origen (por ejemplo, fila 1, columnas A a E) con los valores que desea visualizar.
-3. Construya un `CellArea` que describa la celda de destino donde se dibujará el sparkline.
-4. Llame a `worksheet.SparklineGroups.Add(SparklineType.Line, "A1:E1", false, dest)`. El tercer argumento — `false` — indica an Aspose.Cells que el rango de datos es horizontal (una fila), no vertical (una columna).
-5. Opcionalmente, personalice el `SparklineGroup` devuelto. Para un sparkline de línea puede establecer el color de la línea usando `group.Line.Color` (que espera un `CellsColor` de `Aspose.Cells.Drawing`), ajustar el grosor de la línea y activar los marcadores de puntos altos/bajos.
+3. Construya un `CellArea` que describa la celda de destino donde se dibujará el minigráfico.
+4. Llame a `worksheet.SparklineGroups.Add(SparklineType.Line, "A1:E1", false, dest)`. El tercer argumento — `false` — indica a Aspose.Cells que el rango de datos es horizontal (una fila), no vertical (una columna).
+5. Opcionalmente, personalice el `SparklineGroup` devuelto. Para un minigráfico de línea puede establecer el color de la línea usando `group.SeriesColor` (que espera un `CellsColor` creado mediante `workbook.CreateCellsColor()`), ajustar el grosor de la línea con `group.LineWeight` y activar los marcadores de puntos altos/bajos.
 6. Guarde el libro.
-El siguiente ejemplo crea un libro, escribe los valores 5, -3, 8, -2, 6 en las celdas A1 a E1, y añade un sparkline de línea en la celda F1 que traza esos valores. También personaliza el color de la línea a rojo y activa los marcadores para los puntos altos y bajos.
+El siguiente ejemplo crea un libro, escribe los valores 5, -3, 8, -2, 6 en las celdas A1 a E1, y añade un minigráfico de línea en la celda F1 que traza esos valores. También personaliza el color de la línea a rojo y activa los marcadores para los puntos altos y bajos.
 
 ```csharp
 using System;
@@ -106,16 +74,16 @@ namespace SparklineDemo
 }
 ```
 
-## **Sparklines de columna**
-Un sparkline de columna representa cada punto de datos como una barra vertical. Esto lo hace muy adecuado para datos cuya magnitud es significativa — por ejemplo, cifras de ventas mensuales o recuentos. En Aspose.Cells, puede crear un sparkline de columna pasando `SparklineType.Column` al método `SparklineGroups.Add`.
-El procedimiento refleja el ejemplo del sparkline de línea:
+## **Minigráficos de columna**
+Un minigráfico de columna representa cada punto de datos como una barra vertical. Esto lo hace muy adecuado para datos cuya magnitud es significativa — por ejemplo, cifras de ventas mensuales o recuentos. En Aspose.Cells, puede crear un minigráfico de columna pasando `SparklineType.Column` al método `SparklineGroups.Add`.
+El procedimiento refleja el ejemplo del minigráfico de línea:
 1. Cree un nuevo `Workbook` y acceda a la primera hoja de cálculo.
 2. Rellene una fila de datos de origen (por ejemplo, fila 1, columnas A a E) con los valores que desea visualizar.
 3. Construya un `CellArea` que describa la celda de destino.
 4. Llame a `worksheet.SparklineGroups.Add(SparklineType.Column, "A1:E1", false, dest)`.
 5. Opcionalmente, personalice el `SparklineGroup` resultante — por ejemplo, estableciendo `group.Type` para confirmar el tipo, o ajustando el color de la barra.
-6. Guarde el libro en un archivo de salida independiente para que no sobrescriba el ejemplo del sparkline de línea.
-El siguiente ejemplo escribe los valores 5, -3, 8, -2, 6 en A1:E1 y renderiza un sparkline de columna en F1. Los valores negativos se dibujan como barras hacia abajo y los valores positivos como barras hacia arriba, lo que facilita detectar de un vistazo las contribuciones positivas y negativas.
+6. Guarde el libro en un archivo de salida independiente para que no sobrescriba el ejemplo del minigráfico de línea.
+El siguiente ejemplo escribe los valores 5, -3, 8, -2, 6 en A1:E1 y renderiza un minigráfico de columna en F1. Los valores negativos se dibujan como barras hacia abajo y los valores positivos como barras hacia arriba, lo que facilita detectar de un vistazo las contribuciones positivas y negativas.
 
 ```csharp
 using System;
@@ -157,14 +125,14 @@ namespace SparklineDemo
 }
 ```
 
-## **Sparklines de ganancia/pérdida**
-Un sparkline de ganancia/pérdida es una variante especial del sparkline de columna diseñada para mostrar solo dos resultados: un valor positivo se dibuja como una barra "hacia arriba" (una ganancia) y un valor cero o negativo se dibuja como una barra "hacia abajo" (una pérdida). Los sparklines de ganancia/pérdida se usan comúnmente para visualizar secuencias de victorias y derrotas, resultados de aprobado/desaprobado, o cualquier resultado binario a lo largo del tiempo.
-En Aspose.Cells, un sparkline de ganancia/pérdida se crea pasando `SparklineType.Stacked` al método `SparklineGroups.Add`. (A pesar del nombre, `SparklineType.Stacked` es el valor de enumeración usado para solicitar el renderizado de ganancia/pérdida.)
+## **Minigráficos de ganar/perder**
+Un minigráfico de ganar/perder es una variante especial del minigráfico de columna diseñada para mostrar solo dos resultados: un valor positivo se dibuja como una barra "hacia arriba" (una victoria) y un valor cero o negativo se dibuja como una barra "hacia abajo" (una pérdida). Los minigráficos de ganar/perder se usan comúnmente para visualizar secuencias de victorias y derrotas, resultados de aprobado/desaprobado, o cualquier resultado binario a lo largo del tiempo.
+En Aspose.Cells, un minigráfico de ganar/perder se crea pasando `SparklineType.Stacked` al método `SparklineGroups.Add`. (A pesar del nombre, `SparklineType.Stacked` es el valor de enumeración usado para solicitar el renderizado de ganar/perder.)
 1. Cree un nuevo `Workbook` y acceda a la primera hoja de cálculo.
-2. Rellene el rango de origen. Dado que los sparklines de ganancia/pérdida tratan cada valor como una ganancia o una pérdida, la magnitud del valor no importa — solo su signo. Los valores positivos se convierten en barras hacia arriba y los valores no positivos en barras hacia abajo.
+2. Rellene el rango de origen. Dado que los minigráficos de ganar/perder tratan cada valor como una victoria o una derrota, la magnitud del valor no importa — solo su signo. Los valores positivos se convierten en barras hacia arriba y los valores no positivos en barras hacia abajo.
 3. Construya un `CellArea` que describa la celda de destino.
 4. Llame a `worksheet.SparklineGroups.Add(SparklineType.Stacked, "A1:E1", false, dest)`.
-5. Opcionalmente, personalice el `SparklineGroup` devuelto, por ejemplo, estableciendo colores de acento para las barras de ganancia y pérdida.
+5. Opcionalmente, personalice el `SparklineGroup` devuelto, por ejemplo, estableciendo colores de acento para las barras de victoria y derrota.
 6. Guarde el libro con un nombre de archivo distinto para que los tres ejemplos puedan coexistir en disco.
 
 ```csharp
@@ -230,8 +198,8 @@ namespace SparklineDemo
 }
 ```
 
-## **Combinar los tres tipos de sparklines**
-El siguiente ejemplo combinado crea un único libro, rellena la fila 1 con los valores 5, -3, 8, -2, 6, y luego añade tres grupos de sparklines en las celdas F1, F2 y F3 — uno de cada tipo — para que el archivo resultante muestre los tres estilos de sparklines a la vez.
+## **Combinación de los tres tipos de minigráficos**
+El siguiente ejemplo combinado crea un único libro, rellena la fila 1 con los valores 5, -3, 8, -2, 6, y luego añade tres grupos de minigráficos en las celdas F1, F2 y F3 — uno de cada tipo — para que el archivo resultante muestre los tres estilos de minigráficos a la vez.
 
 ```csharp
 using System;
@@ -286,17 +254,17 @@ stackedGroup.SeriesColor = stackedColor;
 workbook.Save("output_all.xlsx");
 ```
 
-## **Personalizar la apariencia de los sparklines**
+## **Personalización de la apariencia de los minigráficos**
 Una vez que se ha creado y añadido un `SparklineGroup` a `worksheet.SparklineGroups`, puede leer o modificar varias de sus propiedades visuales antes de guardar el libro. Las propiedades personalizadas con mayor frecuencia son:
 - **`group.Type`** — el `SparklineType` (Line, Column o Stacked). Se establece cuando se añade el grupo, pero puede leerlo de nuevo para confirmarlo.
-- **`group.Line.Color`** — el color de la línea, expresado como un `CellsColor` creado mediante `workbook.CreateCellsColor()`. Esta es la propiedad que se debe usar para el color del trazo del sparkline de línea.
-- **`group.Line.Weight`** — el grosor de la línea en puntos. Los valores más altos producen líneas más gruesas.
-- **Marcadores de puntos altos/bajos** — flags que activan pequeños marcadores en los puntos de datos más altos y más bajos, útiles para enfatizar los extremos.
-- **Marcadores de puntos primero/último/negativo** — flags que activan los marcadores en el primer, último y negativos puntos de datos.
-Para cambiar un color, siempre cree una instancia de `CellsColor` y asígnela a la propiedad correspondiente. No asigne un `System.Drawing.Color` directamente a las propiedades de color del sparkline — esperan el tipo `CellsColor` de `Aspose.Cells.Drawing`. El método `SparklineGroups.Add` en sí mismo devuelve un objeto `SparklineGroup` completamente tipado, por lo que puede encadenar asignaciones de propiedades sobre el valor devuelto o almacenarlo en una variable local y personalizarlo antes de guardar.
+- **`group.SeriesColor`** — el color de la serie, expresado como un `CellsColor` creado mediante `workbook.CreateCellsColor()`. Esta es la propiedad que se debe usar para el color del trazo del minigráfico de línea.
+- **`group.LineWeight`** — el grosor de la línea en puntos. Los valores más altos producen líneas más gruesas.
+- **Marcadores de puntos altos/bajos** — indicadores que activan pequeños marcadores en los puntos de datos más altos y más bajos, útiles para enfatizar los extremos.
+- **Marcadores de puntos primero/último/negativo** — indicadores que activan los marcadores en los puntos de datos primero, último y negativo.
+Para cambiar un color, siempre cree una instancia de `CellsColor` y asígnela a la propiedad correspondiente. No asigne un `System.Drawing.Color` directamente a las propiedades de color del minigráfico — esperan el tipo `CellsColor` de `Aspose.Cells`. El método `SparklineGroups.Add` devuelve el índice del grupo recién añadido, así que obtenga el grupo con `worksheet.SparklineGroups[index]` antes de personalizarlo.
 
-## Artículos Relacionados
-- [Convertir Sparkline a Imagen y HTML en Aspose.Cells for .NET](/cells/es/net/convert-sparkline-to-image-and-html/)
+## Artículos relacionados
+- [Convertir Minigráfico a Imagen y HTML en Aspose.Cells for .NET](/cells/es/net/convert-sparkline-to-image-and-html/)
 - [Añadir Campos de Filtro a una Tabla Dinámica en Aspose.Cells for .NET](/cells/es/net/add-page-field-in-pivot-table/)
 - [Aplicar Estilos a Tablas Dinámicas en Aspose.Cells for .NET](/cells/es/net/apply-style-to-pivot-table/)
 - [Modificar el Diseño del Campo de Página en la Tabla Dinámica](/cells/es/net/change-page-field-layout/)

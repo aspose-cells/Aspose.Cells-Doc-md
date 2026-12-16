@@ -1,6 +1,6 @@
 ---
-title: Gérer les champs de valeur d'un tableau croisé dynamique dans Aspose.Cells pour .NET
-description: Apprenez à ajouter des champs de base à la zone de données d'un tableau croisé dynamique, à modifier la fonction de synthèse avec PivotField.Function et à tracer le champ de valeur sur l'axe Ligne ou Colonne dans Aspose.Cells for Node.js via C++.
+title: Gérer les champs de valeur d’un tableau croisé dynamique dans Aspose.Cells for Node.js via C++
+description: Découvrez comment ajouter des champs de base à la région des données d’un tableau croisé dynamique, modifier la fonction de synthèse avec PivotField.Function et placer le champ de valeur sur l’axe des lignes ou des colonnes dans Aspose.Cells for Node.js via C++.
 linktitle: Champs de valeur
 keywords: Aspose.Cells, Node.js via C++, tableau croisé dynamique, champ de valeur, PivotField, PivotField.Function, champ de données, PivotTable.ValuesField, Sum, Average
 type: docs
@@ -10,8 +10,8 @@ ai_search_scope: cells_nodejscpp
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## Ajout d'un champ à la zone de données
-L'ajout d'un champ de base à la zone de données (valeur) est la première étape pour définir la manière dont un tableau croisé dynamique agrège vos données sources. Aspose.Cells expose `PivotTable.addFieldToArea(PivotFieldType, string)`, une surcharge qui accepte la constante `PivotFieldType.Data` et le nom de la colonne source. Une fois qu'un champ est ajouté à la zone de données, l'API l'expose via la collection `PivotTable.getDataFields()`, dans l'ordre dans lequel les champs ont été ajoutés. Par défaut, une colonne source numérique est synthétisée avec `ConsolidationFunction.Sum`, tandis qu'une colonne non numérique utilise `Count` par défaut.
+## Ajout d’un champ à la région des données
+L’ajout d’un champ de base à la région des données (valeurs) est la première étape pour définir la manière dont un tableau croisé dynamique agrège les données source. Aspose.Cells expose `PivotTable.addFieldToArea(PivotFieldType, string)`, une surcharge qui accepte la constante `PivotFieldType.Data` et le nom de la colonne source. Une fois le champ ajouté à la région des données, l’API l’expose via la collection `PivotTable.getDataFields()`, dans l’ordre d’ajout des champs. Par défaut, une colonne source numérique est agrégée à l’aide de `ConsolidationFunction.Sum`, tandis qu’une colonne non numérique utilise `Count`.
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
@@ -42,19 +42,15 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_plot.xlsx");
+workbook.save("output_drag.xlsx");
 ```
 
 ## Modification de la fonction de synthèse
-Chaque champ placé dans la zone de données est encapsulé en interne sous forme d'instance `PivotField`, et sa propriété `getFunction()` renvoie une valeur de l'énumération `ConsolidationFunction`. Le même setter `setFunction()` vous permet de basculer entre les agrégats disponibles, notamment `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` et `Varp`.
+Une fois qu’un champ se trouve dans la région des données, il est accessible via les objets `PivotField` de la collection `PivotTable.getDataFields()`. Chaque `PivotField` possède un paramètre `Function` de type `ConsolidationFunction` — accessible en lecture avec `getFunction()` et en écriture avec `setFunction(...)` — qui contrôle l’agrégat appliqué aux valeurs sous-jacentes de ce champ. `ConsolidationFunction` est une énumération dont les membres sont `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` et `Varp` — les six premiers couvrent la grande majorité des cas d’utilisation concrets, tandis que les quatre derniers sont des agrégats statistiques utiles pour l’analyse de la variance.
 
 {{% alert color="primary" %}}
-La modification de la fonction de synthèse affecte uniquement l'agrégat, la colonne source ne change pas.
-Vous pouvez donc laisser un champ de données avec `Sum` tout en ajoutant un second champ de données qui cible la même colonne source mais utilise `Count` ou `Average`, le tout dans un seul tableau croisé dynamique.
+La modification de `Function` affecte uniquement l’agrégat ; la colonne source et la structure des lignes et des colonnes du tableau croisé dynamique restent inchangées. Pour changer l’agrégat d’un champ de données existant, appelez `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)`, puis `pivotTable.calculateData()` pour recalculer le tableau croisé dynamique.
 {{% /alert %}}
 
 ```javascript
@@ -92,12 +88,11 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## Tracer les champs de valeur sur l'axe Ligne ou Colonne
-Lorsqu'un tableau croisé dynamique contient au moins deux champs de données, Aspose.Cells expose un champ virtuel supplémentaire appelé `PivotTable.getValuesField`. Ce champ virtuel représente l'agrégat de chaque champ de données présent dans la zone de données. Vous pouvez le faire glisser dans la zone Ligne ou Colonne en tant que champ de base du tableau croisé dynamique, ce qui est utile pour disposer plusieurs mesures côte à côte.
+## Affectation des champs de valeur aux axes des lignes ou des colonnes
+Lorsqu’un tableau croisé dynamique contient au moins deux champs de données, Aspose.Cells expose un champ virtuel supplémentaire nommé `PivotTable.getValuesField()`. Ce champ virtuel représente l’agrégat de chacun des champs de données présents dans la région des données. Vous pouvez le faire glisser dans la région des lignes ou des colonnes en tant que champ de base du tableau croisé dynamique, ce qui permet de disposer plusieurs mesures côte à côte.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` ne fonctionne pas s'il n'y a aucun champ de valeur ou seulement un.
-Les scénarios ci-dessous présentent trois exemples de bout en bout qui illustrent chaque capacité décrite ci-dessus par rapport à la même structure de tableau croisé dynamique.
+`PivotTable.getValuesField()` ne fonctionne pas si le tableau croisé dynamique ne contient aucun champ de valeur ou s’il n’en contient qu’un seul.
 {{% /alert %}}
 
 ```javascript
@@ -129,8 +124,11 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_drag.xlsx");
+workbook.save("output_plot.xlsx");
 ```
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

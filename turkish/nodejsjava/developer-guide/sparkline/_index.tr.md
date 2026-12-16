@@ -1,6 +1,6 @@
 ---
 title: Aspose.Cells for Node.js via Java'da Sparkline'lar
-linktitle: Mini Grafikler
+linktitle: Sparkline'lar
 description: Aspose.Cells, çalışma sayfası hücrelerinin içine yerleştirilen küçük grafikler olan sparkline'lar oluşturmayı destekleyen, elektronik tablo dosyalarıyla çalışmak için bir Node.js via Java kitaplığıdır. Bu makale, Aspose.Cells kitaplığını kullanarak çizgi, sütun ve kazanma/kaybetme sparkline'larının nasıl ekleneceğini ve özelleştirileceğini açıklar.
 keywords: Aspose.Cells, Node.js via Java kitaplığı, elektronik tablo, sparkline'lar, çizgi sparkline, sütun sparkline, kazanma/kaybetme sparkline, SparklineGroup, SparklineType
 type: docs
@@ -16,16 +16,16 @@ Aspose.Cells, çalışma sayfası hücrelerinin içine sparkline oluşturmayı d
 
 ## **Giriş**
 Sparkline'lar, bir satır veya sütun verisinin yanında, tam bir grafiğin kaplayacağı alanı kaplamadan hızlı bir eğilim göstermek istediğinizde kullanışlı olan hücre içi küçük grafiklerdir. Excel üç tür sparkline'ı destekler: **çizgi**, **sütun** ve **kazanma/kaybetme**. Aspose.Cells, `com.aspose.cells.Charts` ad alanında bulunan `SparklineGroup` ve `SparklineGroupCollection` API'leri aracılığıyla bu yeteneği yansıtır.
-Aspose.Cells'de eklediğiniz her sparkline, `worksheet.SparklineGroups.add(...)` çağrısıyla oluşturulur ve bu çağrı bir `SparklineGroup` nesnesi döndürür. Bu nesneyi kullanarak sparkline türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretçiler ve yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlayabilirsiniz.
+Aspose.Cells'de eklediğiniz her sparkline, `worksheet.getSparklineGroups().add(...)` çağrısıyla oluşturulur; bu çağrı yeni eklenen grubun dizinini döndürür. Grup, `worksheet.getSparklineGroups().get(index)` ile alınır. Bu nesneyi kullanarak sparkline türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretçiler ve yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlayabilirsiniz.
 Bu makale, Aspose.Cells tarafından desteklenen üç sparkline türünün — **Çizgi**, **Sütun** ve **Kazanma/Kaybetme** — her birini adım adım açıklar ve bunların nasıl ekleneceğini, renklerinin nasıl özelleştirileceğini ve ortaya çıkan çalışma kitabının nasıl kaydedileceğini gösterir.
 
 ## **Çizgi Sparkline'ları**
-Çizgi sparkline'ı, bir serideki veri noktaları arasında sürekli bir çizgi çizer ve bu da onu zaman içindeki eğilimleri göstermek için en doğal seçim haline getirir. Aspose.Cells'de, `SparklineType.Line` değeri `SparklineGroups.add` yöntemine geçirilerek bir çizgi sparkline'ı oluşturulur.
+Çizgi sparkline'ı, bir serideki veri noktaları arasında sürekli bir çizgi çizer ve bu da onu zaman içindeki eğilimleri göstermek için en doğal seçim haline getirir. Aspose.Cells'de, `SparklineType.LINE` değeri `getSparklineGroups().add` yöntemine geçirilerek bir çizgi sparkline'ı oluşturulur.
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
 2. Bir satır kaynak veriyi (örneğin, 1. satır, A'dan E'ye sütunlar) görselleştirmek istediğiniz değerlerle doldurun.
 3. Sparkline'ın çizileceği hedef hücreyi tanımlayan bir `CellArea` oluşturun.
-4. `worksheet.SparklineGroups.add(SparklineType.Line, "A1:E1", false, dest)` çağrısını yapın. Üçüncü bağımsız değişken olan `false`, Aspose.Cells'e veri aralığının yatay (bir satır) olduğunu, dikey (bir sütun) olmadığını söyler.
-5. İsteğe bağlı olarak, döndürülen `SparklineGroup` nesnesini özelleştirin. Çizgi sparkline'ı için `group.Line.Color` (bu, `com.aspose.cells.Drawing`'den bir `CellsColor` bekler) kullanarak çizgi rengini ayarlayabilir, çizgi kalınlığını düzenleyebilir ve yüksek/düşük nokta işaretçilerini açıp kapatabilirsiniz.
+4. `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)` çağrısını yapın. Üçüncü bağımsız değişken olan `false`, Aspose.Cells'e veri aralığının yatay (bir satır) olduğunu, dikey (bir sütun) olmadığını söyler.
+5. İsteğe bağlı olarak, döndürülen `SparklineGroup` nesnesini özelleştirin. Bir çizgi sparkline için `group.setSeriesColor(...)` (bu, `workbook.createCellsColor()` ile oluşturulan bir `CellsColor` bekler) ile çizgi rengini ayarlayabilir, çizgi kalınlığını değiştirmek için `group.setLineWeight(...)` kullanabilir ve yüksek/düşük nokta işaretçilerini açıp kapatabilirsiniz.
 6. Çalışma kitabını kaydedin.
 Aşağıdaki örnek bir çalışma kitabı oluşturur, 5, -3, 8, -2, 6 değerlerini A1 ile E1 hücrelerine yazar ve bu değerleri izleyen bir çizgi sparkline'ını F1 hücresine ekler. Ayrıca çizgi rengini kırmızı olarak özelleştirir ve yüksek ile düşük noktalar için işaretçileri etkinleştirir.
 
@@ -47,7 +47,7 @@ dest.EndColumn = 5;
 dest.StartRow = 0;      // row 1 (0-indexed)
 dest.EndRow = 0;
 // Step 4: Add a Line sparkline from A1:E1 into F1
-// SparklineGroups.Add returns the index of the newly added group
+// getSparklineGroups().add returns the index of the newly added group
 let index = worksheet.getSparklineGroups().add(AsposeCells.SparklineType.LINE, "A1:E1", false, dest);
 let group = worksheet.getSparklineGroups().get(index);
 // Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -62,12 +62,13 @@ workbook.save("output_line.xlsx");
 ```
 
 ## **Sütun Sparkline'ları**
-Sütun sparkline'ı, her veri noktasını dikey bir çubuk olarak işler. Bu, onu büyüklüğün anlamlı olduğu veriler için — örneğin, aylık satış rakamları veya sayımlar — uygun hale getirir. Aspose.Cells'de, `SparklineType.Column` değerini `SparklineGroups.add` yöntemine geçirerek bir sütun sparkline'ı oluşturursunuz.
+Sütun sparkline'ı, her veri noktasını dikey bir çubuk olarak işler. Bu, onu büyüklüğün anlamlı olduğu veriler için — örneğin, aylık satış rakamları veya sayımlar — uygun hale getirir. Aspose.Cells'de, `SparklineType.COLUMN` değerini `getSparklineGroups().add` yöntemine geçirerek bir sütun sparkline'ı oluşturursunuz.
 Yordam, çizgi sparkline örneğini yansıtır:
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
+2. Bir satır kaynak veriyi (örneğin, 1. satır, A'dan E'ye sütunlar) görselleştirmek istediğiniz değerlerle doldurun.
 3. Hedef hücreyi tanımlayan bir `CellArea` oluşturun.
-4. `worksheet.SparklineGroups.add(SparklineType.Column, "A1:E1", false, dest)` çağrısını yapın.
-5. İsteğe bağlı olarak, elde edilen `SparklineGroup` nesnesini özelleştirin — örneğin, `group.Type` değerini türü doğrulamak için ayarlayarak veya çubuk rengini ayarlayarak.
+4. `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)` çağrısını yapın.
+5. İsteğe bağlı olarak, elde edilen `SparklineGroup` nesnesini özelleştirin — örneğin, `group.getType()` değerini türü doğrulamak için ayarlayarak veya çubuk rengini ayarlayarak.
 6. Çalışma kitabını, çizgi sparkline örneğinin üzerine yazmaması için ayrı bir çıktı dosyasına kaydedin.
 Aşağıdaki örnek 5, -3, 8, -2, 6 değerlerini A1:E1 aralığına yazar ve F1 hücresinde bir sütun sparkline'ı işler. Negatif değerler aşağı yönde, pozitif değerler ise yukarı yönde çubuklar olarak çizilir; bu da pozitif ve negatif katkıların bir bakışta kolayca fark edilmesini sağlar.
 
@@ -90,7 +91,7 @@ dest.EndRow = 0;
 let idx = worksheet.getSparklineGroups().add(
     AsposeCells.SparklineType.COLUMN, "A1:E1", false, dest);
 let group = worksheet.getSparklineGroups().get(idx);
-// Step 5: Confirm the sparkline type by reading group.Type
+// Step 5: Confirm the sparkline type by reading group.getType()
 console.log("Sparkline Type added: " + group.getType());
 // Step 6: Save the workbook
 workbook.save("output_column.xlsx");
@@ -99,11 +100,11 @@ console.log("Workbook saved as output_column.xlsx");
 
 ## **Kazanma/Kaybetme Sparkline'ları**
 Kazanma/kaybetme sparkline'ı, yalnızca iki sonucu göstermek için tasarlanmış bir sütun sparkline'ı özel çeşididir: pozitif değer "yukarı" çubuk (kazanma) olarak, sıfır veya negatif değer ise "aşağı" çubuk (kaybetme) olarak çizilir. Kazanma/kaybetme sparkline'ları yaygın olarak kazanma ve kaybetme dizilerini, geçer/geçmez sonuçlarını veya zaman içindeki herhangi bir ikili sonucu görselleştirmek için kullanılır.
-Aspose.Cells'de, `SparklineType.Stacked` değeri `SparklineGroups.add` yöntemine geçirilerek bir kazanma/kaybetme sparkline'ı oluşturulur. (Adına rağmen, `SparklineType.Stacked`, kazanma/kaybetme oluşturmayı istemek için kullanılan enum değeridir.)
+Aspose.Cells'de, `SparklineType.STACKED` değeri `getSparklineGroups().add` yöntemine geçirilerek bir kazanma/kaybetme sparkline'ı oluşturulur. (Adına rağmen, `SparklineType.STACKED`, kazanma/kaybetme oluşturmayı istemek için kullanılan enum değeridir.)
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
 2. Kaynak aralığı doldurun. Kazanma/kaybetme sparkline'ları her değeri kazanma veya kaybetme olarak ele aldığı için değerin büyüklüğü önemli değildir — yalnızca işareti önemlidir. Pozitif değerler yukarı çubuklara, pozitif olmayan değerler ise aşağı çubuklara dönüşür.
 3. Hedef hücreyi tanımlayan bir `CellArea` oluşturun.
-4. `worksheet.SparklineGroups.add(SparklineType.Stacked, "A1:E1", false, dest)` çağrısını yapın.
+4. `worksheet.getSparklineGroups().add(SparklineType.STACKED, "A1:E1", false, dest)` çağrısını yapın.
 5. İsteğe bağlı olarak, döndürülen `SparklineGroup` nesnesini örneğin kazanma ve kaybetme çubukları için vurgu renklerini ayarlayarak özelleştirin.
 6. Çalışma kitabını, üç örneğin de disk üzerinde yan yana bulunabilmesi için farklı bir dosya adı altında kaydedin.
 
@@ -158,7 +159,7 @@ workbook.save("output_winloss.xlsx");
 console.log("Workbook saved successfully: output_winloss.xlsx");
 ```
 
-## **Üç Sparkline Türünün Birleştirilmesi**
+## **Üç Sparkline Türünü Birleştirme**
 Aşağıdaki birleşik örnek, tek bir çalışma kitabı oluşturur, 1. satıra 5, -3, 8, -2, 6 değerlerini doldurur ve ardından F1, F2 ve F3 hücrelerine her türden bir tane olmak üzere üç sparkline grubu ekler; böylece elde edilen dosya üç sparkline stilini birden gösterir.
 
 ```javascript
@@ -211,13 +212,13 @@ stackedGroup.setSeriesColor(stackedColor);
 workbook.save("output_all.xlsx");
 ```
 
-## **Sparkline Görünümünün Özelleştirilmesi**
-Bir `SparklineGroup` oluşturulup `worksheet.SparklineGroups` koleksiyonuna eklendikten sonra, çalışma kitabını kaydetmeden önce çeşitli görsel özelliklerini okuyabilir veya değiştirebilirsiniz. En sık özelleştirilen özellikler şunlardır:
-- **`group.Type`** — `SparklineType` (Line, Column veya Stacked). Grup eklendiğinde ayarlanır, ancak onaylamak için geri okuyabilirsiniz.
-- **`group.Line.Color`** — çizgi rengi, `workbook.createCellsColor()` aracılığıyla oluşturulan bir `CellsColor` olarak ifade edilir. Bu, çizgi sparkline'ı kontur rengi için kullanılacak özelliktir.
-- **`group.Line.Weight`** — çizgi kalınlığı, punto cinsinden. Daha yüksek değerler daha kalın çizgiler üretir.
+## **Sparkline Görünümünü Özelleştirme**
+Bir `SparklineGroup` oluşturulup `worksheet.getSparklineGroups()` koleksiyonuna eklendikten sonra, çalışma kitabını kaydetmeden önce çeşitli görsel özelliklerini okuyabilir veya değiştirebilirsiniz. En sık özelleştirilen özellikler şunlardır:
+- **`group.getType()`** — `SparklineType` (LINE, COLUMN veya STACKED). Grup eklendiğinde ayarlanır, ancak onaylamak için geri okuyabilirsiniz.
+- **`group.setSeriesColor(...)`** — seri rengi, `workbook.createCellsColor()` aracılığıyla oluşturulan bir `CellsColor` olarak ifade edilir. Bu, çizgi sparkline'ı kontur rengi için kullanılacak özelliktir.
+- **`group.setLineWeight(...)`** — çizgi kalınlığı, punto cinsinden. Daha yüksek değerler daha kalın çizgiler üretir.
 - **Yüksek/Düşük nokta işaretçileri** — en yüksek ve en düşük veri noktalarında küçük işaretçiler açan, uç noktaları vurgulamak için kullanışlı bayraklar.
 - **İlk/Son/Negatif nokta işaretçileri** — ilk, son ve negatif veri noktalarındaki işaretçileri açıp kapatan bayraklar.
-Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve ilgili özelliğe atayın. Sparkline renk özelliklerine doğrudan bir `java.awt.Color` atamayın — bunlar `com.aspose.cells.Drawing`'den `CellsColor` türünü bekler. `SparklineGroups.add` yönteminin kendisi tam türünde bir `SparklineGroup` nesnesi döndürür, böylece özellik atamalarını dönüş değeri üzerinde zincirleyebilir veya yerel bir değişkende saklayıp kaydetmeden önce özelleştirebilirsiniz.
+Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve ilgili özelliğe atayın. Sparkline renk özelliklerine doğrudan bir `java.awt.Color` atamayın — bunlar `com.aspose.cells`'den `CellsColor` türünü bekler. `getSparklineGroups().add` yöntemi yeni eklenen grubun dizinini döndürür; bu nedenle özelleştirmeden önce grubu `worksheet.getSparklineGroups().get(index)` ile alın.
 
 {{< app/cells/assistant language="nodejs-java" >}}

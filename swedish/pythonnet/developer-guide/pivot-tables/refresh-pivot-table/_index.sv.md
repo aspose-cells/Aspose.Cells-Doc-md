@@ -34,7 +34,6 @@ Om du bara behöver den kortaste möjliga koden som uppdaterar varje pivot i arb
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook("input.xlsx")
 workbook.refresh_all()
 workbook.save("output.xlsx")

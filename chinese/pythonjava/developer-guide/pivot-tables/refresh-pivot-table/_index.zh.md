@@ -35,7 +35,6 @@ Aspose.Cells 提供了一个分层刷新 API，使您可以在四个不同的范
 ```python
 import jpype
 from asposecells.api import Workbook
-
 workbook = Workbook("input.xlsx")
 workbook.refreshAll()
 workbook.save("output.xlsx")

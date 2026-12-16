@@ -1,8 +1,8 @@
 ---
-title: Управление полями значений сводной таблицы в Aspose.Cells для .NET
-description: Узнайте, как добавлять базовые поля в область данных сводной таблицы, изменять функцию итогов с помощью PivotField.function и размещать поле значений на оси строк или столбцов в Aspose.Cells for Python via .NET.
+title: Управление полями значений сводной таблицы в Aspose.Cells for Python via .NET
+description: Узнайте, как добавить базовые поля в область данных сводной таблицы, изменить сводную функцию с помощью PivotField.function и разместить поле значений на оси Row или Column в Aspose.Cells for Python via .NET.
 linktitle: Поля значений
-keywords: Aspose.Cells, Python via .NET, сводная таблица, поле значений, PivotField, PivotField.function, поле данных, PivotTable.values_field, Sum, Average
+keywords: Aspose.Cells, Python via .NET, сводная таблица, поле значения, PivotField, PivotField.function, поле данных, PivotTable.values_field, Sum, Average
 type: docs
 weight: 230
 url: /ru/python-net/manage-value-fields/
@@ -11,12 +11,11 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Добавление поля в область данных
-Добавление базового поля в область данных (значений) — это первый шаг в формировании того, как сводная таблица агрегирует исходные данные. Aspose.Cells предоставляет метод `PivotTable.add_field_to_area(PivotFieldType, str)`, перегрузку, которая принимает константу `PivotFieldType.DATA` и имя исходного столбца. Как только поле добавлено в область данных, API предоставляет к нему доступ через коллекцию `PivotTable.data_fields` в порядке добавления полей. По умолчанию числовой исходный столбец агрегируется с помощью `ConsolidationFunction.SUM`, а для нечислового столбца по умолчанию используется `Count`.
+Добавление базового поля в область данных (значений) — первый шаг к определению способа агрегации исходных данных в сводной таблице. Aspose.Cells предоставляет перегрузку `PivotTable.add_field_to_area(PivotFieldType, str)`, которая принимает константу `PivotFieldType.DATA` и имя исходного столбца. После добавления поля в область данных API предоставляет доступ к нему через коллекцию `PivotTable.data_fields` в порядке добавления полей. По умолчанию для числового исходного столбца применяется `ConsolidationFunction.SUM`, а для нечислового — `ConsolidationFunction.COUNT`.
 
 ```python
 import aspose.cells as ac
 from aspose.cells.pivot import PivotFieldType
-from aspose.cells import ConsolidationFunction
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.name = "Data"
@@ -41,19 +40,15 @@ pivot_table.add_field_to_area(PivotFieldType.ROW, "Category")
 pivot_table.add_field_to_area(PivotFieldType.ROW, "Item")
 pivot_table.add_field_to_area(PivotFieldType.COLUMN, "Year")
 pivot_table.add_field_to_area(PivotFieldType.DATA, "Amount")
-pivot_table.add_field_to_area(PivotFieldType.DATA, "Amount")
-pivot_table.data_fields[1].function = ConsolidationFunction.COUNT
-pivot_table.add_field_to_area(PivotFieldType.COLUMN, pivot_table.values_field)
 pivot_table.calculate_data()
-workbook.save("output_plot.xlsx")
+workbook.save("output_drag.xlsx")
 ```
 
-## Изменение функции итогов
-Каждое поле, размещённое в области данных, внутренне оборачивается как экземпляр `PivotField`, и его свойство `function` возвращает значение из перечисления `ConsolidationFunction`. Тот же сеттер `function` позволяет переключаться между доступными агрегатами, включая `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` и `Varp`.
+## Изменение сводной функции
+После добавления поля в область данных Aspose.Cells предоставляет доступ к нему через объект `PivotField` в коллекции `PivotTable.data_fields`. У каждого объекта `PivotField` есть изменяемое свойство `function` типа `ConsolidationFunction`, которое определяет агрегат, применяемый к исходным значениям поля. Перечисление `ConsolidationFunction` содержит элементы `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` и `VARP` — первые шесть охватывают подавляющее большинство реальных сценариев использования, а последние четыре представляют собой статистические агрегаты, полезные для анализа дисперсии.
 
 {{% alert color="primary" %}}
-Изменение `function` влияет только на агрегат, исходный столбец не изменяется.
-Таким образом, можно оставить одно поле данных как `Sum`, одновременно добавив второе поле данных, которое ссылается на тот же исходный столбец, но использует `Count` или `Average`, всё в рамках одной сводной таблицы.
+Изменение `function` влияет только на результат агрегации; исходный столбец и структура строк и столбцов сводной таблицы не изменяются. Чтобы изменить сводную функцию для существующего поля данных, установите `pivot_table.data_fields[i].function = ConsolidationFunction.<X>`, а затем вызовите `pivot_table.calculate_data()` для пересчета сводной таблицы.
 {{% /alert %}}
 
 ```python
@@ -90,17 +85,17 @@ pivot_table.calculate_data()
 workbook.save("output_function.xlsx")
 ```
 
-## Размещение полей значений на оси строк или столбцов
-Когда сводная таблица содержит два или более полей данных, Aspose.Cells предоставляет дополнительное виртуальное поле под названием `PivotTable.values_field`. Это виртуальное поле представляет агрегат всех полей данных, находящихся в области данных. Его можно перетащить в область строк или столбцов как базовое поле сводной таблицы, что удобно для расположения нескольких мер бок о бок.
+## Размещение полей значений на оси Row или Column
+Если сводная таблица содержит два или более полей данных, Aspose.Cells предоставляет дополнительное виртуальное поле с именем `PivotTable.values_field`. Это виртуальное поле представляет агрегат всех полей данных, находящихся в области данных. Его можно перетащить в область Row или Column в качестве базового поля сводной таблицы, что позволяет расположить несколько мер рядом друг с другом.
 
 {{% alert color="primary" %}}
-`PivotTable.values_field` не работает, если полей значений нет или имеется только одно.
-Приведённые ниже сценарии последовательно рассматривают три полноценных примера, демонстрирующих каждую из описанных выше возможностей на основе одной и той же структуры сводной таблицы.
+`PivotTable.values_field` не работает, если полей значений нет или имеется только одно поле значений.
 {{% /alert %}}
 
 ```python
 import aspose.cells as ac
 from aspose.cells.pivot import PivotFieldType
+from aspose.cells import ConsolidationFunction
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.name = "Data"
@@ -125,8 +120,11 @@ pivot_table.add_field_to_area(PivotFieldType.ROW, "Category")
 pivot_table.add_field_to_area(PivotFieldType.ROW, "Item")
 pivot_table.add_field_to_area(PivotFieldType.COLUMN, "Year")
 pivot_table.add_field_to_area(PivotFieldType.DATA, "Amount")
+pivot_table.add_field_to_area(PivotFieldType.DATA, "Amount")
+pivot_table.data_fields[1].function = ConsolidationFunction.COUNT
+pivot_table.add_field_to_area(PivotFieldType.COLUMN, pivot_table.values_field)
 pivot_table.calculate_data()
-workbook.save("output_drag.xlsx")
+workbook.save("output_plot.xlsx")
 ```
 
 {{< app/cells/assistant language="python-net" >}}

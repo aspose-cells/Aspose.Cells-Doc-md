@@ -125,15 +125,4 @@ Los flujos de trabajo anteriores dependen de un pequeño conjunto de APIs de Asp
 ## **Artículos Relacionados**
 - [Insertar una imagen en una celda](/cells/es/nodejs-java/inserting-an-image-into-a-cell/)
 
-### **Instrucciones Paso a Paso**
-1. Defina un directorio de trabajo y asegúrese de que exista en disco.
-2. Cree un nuevo `Workbook` y obtenga una referencia a la primera `Worksheet`.
-3. Rellene las celdas `A1` a `E1` con cinco valores numéricos de muestra (por ejemplo, ventas diarias o lecturas de temperatura).
-4. Agregue tres objetos `SparklineGroup` a la hoja de cálculo llamando a `worksheet.sparklineGroups.add(...)`:
-   - Un grupo `SparklineType.Line` anclado en `F1`, con rango de datos `A1:E1`.
-   - Un grupo `SparklineType.Column` anclado en `G1`, con rango de datos `A1:E1`.
-   - Un grupo `SparklineType.Stacked` (win/loss) anclado en `H1`, con rango de datos `A1:E1`.
-5. Cree una instancia de `ImageOrPrintOptions` y establezca su `ImageType` a `ImageType.Png` para que cada sparkline se renderice como un PNG transparente.
-6. Guarde el libro como `output_with_sparklines.xlsx`.El código anterior produce un libro donde cada representación visual de un sparkline se duplica en dos formas: el sparkline nativo en vivo anclado en la fila 1, y una imagen PNG estática incrustada directamente en una celda vecina en la fila 2. Debido a que las imágenes viven dentro del archivo mismo, el libro sigue siendo un único artefacto autónomo que puede enviarse por correo electrónico o archivarse sin romper las referencias de imágenes incrustadas. Renderice cada grupo de sparklines como PNG, convierta el `ByteArrayOutputStream` a un `byte[]`, y asigne el arreglo a la propiedad `setEmbeddedImage` de la celda objetivo; la asignación es lo que hace que la imagen sea parte del contenido almacenado de la celda.
-
 {{< app/cells/assistant language="nodejs-java" >}}

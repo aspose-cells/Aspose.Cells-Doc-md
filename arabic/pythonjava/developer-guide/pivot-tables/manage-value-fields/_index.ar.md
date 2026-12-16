@@ -1,8 +1,8 @@
 ---
-title: إدارة حقول قيم الجدول المحوري في Aspose.Cells for Python عبر Java
-linktitle: إدارة حقول قيم الجدول المحوري في Aspose.Cells for Python عبر Java
-description: تعلّم كيفية إضافة الحقول الأساسية إلى منطقة بيانات الجدول المحوري، وتغيير دالة التلخيص باستخدام PivotField.Function، ورسم حقل القيمة على محور الصفوف أو الأعمدة في Aspose.Cells for Python عبر Java.
-keywords: Aspose.Cells, Python عبر Java, جدول محوري, حقل قيمة, PivotField, PivotField.Function, حقل بيانات, PivotTable.ValuesField, Sum, Average
+title: إدارة حقول قيم الجدول المحوري في Aspose.Cells for Python via Java
+description: تعرّف على كيفية إضافة حقول أساسية إلى منطقة البيانات في جدول محوري، وتغيير دالة التلخيص باستخدام PivotField.Function، وتعيين حقل القيمة على محور الصف أو العمود في Aspose.Cells for Python via Java.
+linktitle: حقول القيمة
+keywords: Aspose.Cells, Python via Java, جدول محوري, حقل قيمة, PivotField, PivotField.Function, حقل بيانات, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /ar/python-java/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## إضافة حقل إلى منطقة البيانات
-تُعد إضافة حقل أساسي إلى منطقة البيانات (القيم) الخطوة الأولى في تحديد طريقة تجميع بيانات المصدر في الجدول المحوري. يتيح Aspose.Cells استخدام الدالة `PivotTable.AddFieldToArea(PivotFieldType, string)` من خلال إحدى صور التحميل الزائد لها، حيث تقبل هذه الصورة الثابت `PivotFieldType.DATA` واسم عمود المصدر. وبمجرد إضافة حقل إلى منطقة البيانات، تتيح API الوصول إليه من خلال مجموعة `PivotTable.DataFields`، التي تعكس ترتيب إضافة الحقول. افتراضيًا، تُستخدم الدالة `Sum` لتلخيص عمود المصدر الرقمي، بينما تُستخدم الدالة `Count` للعمود غير الرقمي.
+تُعد إضافة حقل أساسي إلى منطقة البيانات (القيم) الخطوة الأولى في تحديد طريقة تجميع الجدول المحوري لبيانات المصدر. يوفر Aspose.Cells الحِمل الزائد للأسلوب `PivotTable.addFieldToArea(PivotFieldType, str)`، الذي يقبل الثابت `PivotFieldType.DATA` واسم عمود المصدر. بمجرد إضافة حقل إلى منطقة البيانات، يتيح API الوصول إليه من خلال مجموعة `PivotTable.getDataFields()`، وفق الترتيب الذي أُضيفت به الحقول. افتراضيًا، يُلخَّص عمود المصدر الرقمي باستخدام `ConsolidationFunction.SUM`، بينما تكون دالة التلخيص الافتراضية للعمود غير الرقمي هي `COUNT`.
 
 ```python
 import jpype
@@ -48,10 +48,10 @@ jpype.shutdownJVM()
 ```
 
 ## تغيير دالة التلخيص
-بعد إضافة حقل إلى منطقة البيانات، يتيح Aspose.Cells الوصول إليه عبر كائن `PivotField` في `PivotTable.DataFields`. يمتلك كل كائن `PivotField` خاصية `Function` قابلة للكتابة، من النوع `ConsolidationFunction`، وتتحكم هذه الخاصية في التجميع المطبق على القيم المصدرية للحقل. ويُعد `ConsolidationFunction` نوع تعداد يتضمّن الأعضاء `Sum` و`Count` و`Average` و`Max` و`Min` و`Product` و`StdDev` و`StdDevp` و`Var` و`Varp`؛ وتغطي الأعضاء الستة الأولى معظم حالات الاستخدام الواقعية، بينما تمثل الأعضاء الأربعة الأخيرة تجميعات إحصائية مفيدة في تحليل التباين.
+بعد إضافة حقل إلى منطقة البيانات، يتيح Aspose.Cells الوصول إليه عبر كائن `PivotField` ضمن `PivotTable.getDataFields()`. يحتوي كل كائن `PivotField` على إعداد `Function` من النوع `ConsolidationFunction` — يُقرأ عبر `getFunction()` ويُضبط عبر `setFunction(...)` — ويتحكم في دالة التجميع المطبقة على القيم التي يستند إليها الحقل. `ConsolidationFunction` هو تعداد يحتوي على الأعضاء `SUM` و`COUNT` و`AVERAGE` و`MAX` و`MIN` و`PRODUCT` و`STD_DEV` و`STD_DEVP` و`VAR` و`VARP`؛ وتغطي أول ستة أعضاء الغالبية العظمى من حالات الاستخدام الواقعية، بينما تمثل الأعضاء الأربعة الأخيرة دوال تجميع إحصائية مفيدة في تحليل التباين.
 
 {{% alert color="primary" %}}
-لا يؤثر تغيير `Function` على شيء سوى التجميع؛ ولا يُعدَّل عمود المصدر أو بنية الصفوف/الأعمدة في الجدول المحوري. لتبديل التجميع في حقل بيانات موجود، عيّن `pivotTable.DataFields[i].Function = ConsolidationFunction.<X>;` ثم استدعِ `pivotTable.calculateData()` لإعادة عرض الجدول المحوري.
+لا يؤثر تغيير `Function` إلا في دالة التجميع؛ ولا يُعدّل عمود المصدر أو بنية الصفوف والأعمدة في الجدول المحوري. لتغيير دالة التجميع لحقل بيانات موجود، استدعِ `pivot_table.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` ثم استدعِ `pivot_table.calculateData()` لإعادة حساب بيانات الجدول المحوري.
 {{% /alert %}}
 
 ```python
@@ -90,11 +90,11 @@ workbook.save("output_function.xlsx")
 jpype.shutdownJVM()
 ```
 
-## رسم حقول القيم على محور الصفوف أو الأعمدة
-عندما يحتوي الجدول المحوري على حقلين أو أكثر من حقول البيانات، يتيح Aspose.Cells الوصول إلى حقل افتراضي إضافي يُعرف باسم `PivotTable.ValuesField`. يمثل هذا الحقل الافتراضي تجميع كل حقل بيانات موجود في منطقة البيانات. يمكنك سحبه إلى منطقة الصفوف أو الأعمدة بوصفه حقلًا أساسيًا في الجدول المحوري، وهو أمر مفيد لتخطيط مقاييس متعددة جنبًا إلى جنب.
+## تعيين حقول القيم على محور الصف أو العمود
+عندما يحتوي الجدول المحوري على حقلي بيانات أو أكثر، يتيح Aspose.Cells الوصول إلى حقل افتراضي إضافي باسم `PivotTable.getValuesField()`. يمثل هذا الحقل الافتراضي تجميع كل حقل بيانات موجود في منطقة البيانات. يمكنك سحبه إلى منطقة الصف أو العمود بوصفه حقلًا أساسيًا في الجدول المحوري، وهو أمر مفيد لتخطيط مقاييس متعددة جنبًا إلى جنب.
 
 {{% alert color="primary" %}}
-لا يعمل `PivotTable.ValuesField` في حالة عدم وجود أي حقل قيم أو وجود حقل قيم واحد فقط.
+لا تعمل `PivotTable.getValuesField()` في حالة عدم وجود حقول قيم أو وجود حقل قيم واحد فقط.
 {{% /alert %}}
 
 ```python

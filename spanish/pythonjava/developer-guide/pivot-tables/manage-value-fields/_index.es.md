@@ -1,8 +1,8 @@
 ---
-title: Campos de Valor en Aspose.Cells for Python via Java
-description: Aprenda a añadir campos base a la región de datos de una tabla dinámica, cambie la función de resumen con PivotField.Function y coloque el campo de valor en el eje de filas o columnas en Aspose.Cells for Python via Java.
+title: Administrar los campos de valor de tablas dinámicas en Aspose.Cells for Python via Java
+description: Aprenda a agregar campos base a la región de datos de una tabla dinámica, cambiar la función de resumen con PivotField.Function y colocar el campo de valor en los ejes de fila o columna con Aspose.Cells for Python via Java.
 linktitle: Campos de valor
-keywords: Aspose.Cells, Python via Java, tabla dinámica, campo de valor, PivotField, PivotField.Function, campo de datos, PivotTable.ValuesField, Suma, Promedio
+keywords: Aspose.Cells, Python via Java, tabla dinámica, campo de valor, PivotField, PivotField.Function, campo de datos, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /es/python-java/manage-value-fields/
@@ -10,8 +10,8 @@ ai_search_scope: cells_pythonjava
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## Añadir un Campo a la Región de Datos
-Añadir un campo base a la región de datos (valor) es el primer paso para dar forma a cómo una tabla dinámica agrega sus datos de origen. Aspose.Cells expone `PivotTable.addFieldToArea(PivotFieldType, string)`, una sobrecarga que acepta la constante `PivotFieldType.DATA` y el nombre de la columna de origen. Una vez que se añade un campo a la región de datos, la API lo expone a través de la colección `PivotTable.DataFields`, en el orden en que se añadieron los campos. Por defecto, una columna de origen numérica se resume con `ConsolidationFunction.SUM`, mientras que una columna no numérica utiliza `COUNT` por defecto.
+## Agregar un campo a el área de datos
+Agregar un campo base a el área de datos (valores) es el primer paso para definir cómo una tabla dinámica agrega los datos de origen. Aspose.Cells expone `PivotTable.addFieldToArea(PivotFieldType, str)`, una sobrecarga que acepta la constante `PivotFieldType.DATA` y el nombre de la columna de origen. Una vez que se agrega un campo a el área de datos, la API lo expone a través de la colección `PivotTable.getDataFields()`, en el orden en que se agregaron los campos. De forma predeterminada, una columna numérica de origen se resume mediante `ConsolidationFunction.SUM`, mientras que el valor predeterminado para una columna no numérica es `COUNT`.
 
 ```python
 import jpype
@@ -47,12 +47,11 @@ workbook.save("output_drag.xlsx")
 jpype.shutdownJVM()
 ```
 
-## Cambiar la Función de Resumen
-Cada campo colocado en la región de datos se envuelve internamente como una instancia de `PivotField`, y su propiedad `Function` devuelve un valor de la enumeración `ConsolidationFunction`. El mismo setter `Function` le permite cambiar entre los agregados disponibles, incluyendo `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STDDEV`, `STDDEVP`, `VAR` y `VARP`.
+## Cambiar la función de resumen
+Una vez que un campo se encuentra en el área de datos, Aspose.Cells lo expone mediante el objeto `PivotField` de `PivotTable.getDataFields()`. Cada `PivotField` tiene una propiedad `Function` de tipo `ConsolidationFunction` que controla la función de agregación aplicada a los valores subyacentes del campo. Esta propiedad se lee con `getFunction()` y se establece con `setFunction(...)`. `ConsolidationFunction` es una enumeración con los miembros `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` y `VARP`. Los seis primeros cubren la gran mayoría de los casos de uso reales, mientras que los cuatro últimos son funciones de agregación estadísticas útiles para el análisis de varianza.
 
 {{% alert color="primary" %}}
-Cambiar `Function` solo afecta al agregado, la columna de origen no cambia.
-Por lo tanto, puede dejar un campo de datos como `SUM` mientras añade un segundo campo de datos que apunte a la misma columna de origen pero use `COUNT` o `AVERAGE`, todo en una sola tabla dinámica.
+Cambiar `Function` solo afecta a la función de agregación; no se modifican la columna de origen ni la estructura de filas y columnas de la tabla dinámica. Para cambiar la función de agregación de un campo de datos existente, llame a `pivot_table.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` y, a continuación, llame a `pivot_table.calculateData()` para volver a calcular la tabla dinámica.
 {{% /alert %}}
 
 ```python
@@ -91,12 +90,11 @@ workbook.save("output_function.xlsx")
 jpype.shutdownJVM()
 ```
 
-## Colocar Campos de Valor en el Eje de Filas o Columnas
-Cuando una tabla dinámica contiene dos o más campos de datos, Aspose.Cells expone un campo virtual adicional llamado `PivotTable.ValuesField`. Este campo virtual representa el agregado de cada campo de datos que reside en la región de datos. Puede arrastrarlo a la región de Filas o Columnas como un campo dinámico base, lo cual resulta útil para disponer múltiples medidas una junto a otra.
+## Colocar campos de valor en los ejes de fila o columna
+Cuando una tabla dinámica contiene dos o más campos de datos, Aspose.Cells expone un campo virtual adicional llamado `PivotTable.getValuesField()`. Este campo virtual representa el agregado de todos los campos de datos que se encuentran en el área de datos. Puede arrastrarlo a la región de filas o de columnas para usarlo como campo base de la tabla dinámica, lo que resulta útil para organizar varias medidas en paralelo.
 
 {{% alert color="primary" %}}
-`PivotTable.ValuesField` no funciona si no hay ningún campo de valor o si solo hay uno.
-Los escenarios a continuación recorren tres ejemplos de extremo a extremo que demuestran cada capacidad descrita anteriormente contra la misma estructura de tabla dinámica.
+`PivotTable.getValuesField()` no funciona si no hay ningún campo de valor o si solo hay uno.
 {{% /alert %}}
 
 ```python

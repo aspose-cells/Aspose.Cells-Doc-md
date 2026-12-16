@@ -35,7 +35,6 @@ Yalnızca çalışma kitabındaki tüm Pivot Tablolarını yenileyen en kısa ko
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

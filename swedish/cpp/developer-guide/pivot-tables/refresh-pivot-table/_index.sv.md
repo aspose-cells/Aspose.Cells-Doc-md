@@ -35,7 +35,6 @@ Om du bara behöver den kortast möjliga koden för att uppdatera varje pivottab
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

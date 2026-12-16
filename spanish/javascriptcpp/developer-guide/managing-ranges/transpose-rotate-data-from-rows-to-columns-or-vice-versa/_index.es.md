@@ -102,13 +102,13 @@ Después de la transposición, este rango ancla contiene los datos rotados. La p
 Utilice este enfoque cuando desee preservar la fórmula `=TRANSPOSE(A1:D5)` como una fórmula activa en el libro de trabajo de salida, de modo que el resultado se actualice automáticamente si los datos de origen cambian, y el archivo objetivo se abrirá en **Excel 365 / Excel 2021 o posterior**, donde se admiten matrices dinámicas y el operador de desbordamiento.
 
 ### **API utilizada**
-`Cell.setDynamicArrayFormula(formula, options, calculateValue)` es un método de la clase `Aspose.Cells.Cell` que establece la fórmula de la celda como una **fórmula de matriz dinámica**. Excel evalúa la fórmula una vez y expande automáticamente el resultado a las celdas circundantes. El tercer parámetro, cuando se establece en `true`, indica an Aspose.Cells que también calcule los valores resultantes en el momento de la escritura.
+`Cell.setDynamicArrayFormula(formula, options, calculateValue)` es un método de la clase `Aspose.Cells.Cell` que establece la fórmula de la celda como una **fórmula de matriz dinámica**. Excel evalúa la fórmula una vez y expande automáticamente el resultado a las celdas circundantes. El tercer parámetro, cuando se establece en `true`, indica a Aspose.Cells que también calcule los valores resultantes en el momento de la escritura.
 
 ### **Pasos**
 1. Cargue el libro de trabajo fuente usando `new Workbook(srcFile, new LoadOptions(LoadFormat.Xlsx))`.  
 2. Obtenga la primera hoja de cálculo y acceda a su colección de celdas.  
 3. Coloque la fórmula de matriz dinámica en la celda **A6**, justo debajo del rango fuente, llamando a `cells.get("A6").setDynamicArrayFormula("=TRANSPOSE(A1:D5)", new FormulaParseOptions(), true)`.  
-4. El argumento `new FormulaParseOptions()` utiliza la configuración predeterminada de `FormulaParseOptions`, y el tercer argumento `true` indica an Aspose.Cells que trate la fórmula como una matriz dinámica y la evalúe para que los valores desbordados se escriban en el libro.  
+4. El argumento `new FormulaParseOptions()` utiliza la configuración predeterminada de `FormulaParseOptions`, y el tercer argumento `true` indica a Aspose.Cells que trate la fórmula como una matriz dinámica y la evalúe para que los valores desbordados se escriban en el libro.  
 5. Guarde el libro de trabajo con `workbook.save(outputFile)`.
 La celda **A6** contiene la fórmula `=TRANSPOSE(A1:D5)` y Excel expande el resultado automáticamente al rango **A6:E9**, un bloque de 4 filas por 5 columnas que equivale a los datos transpuestos.
 

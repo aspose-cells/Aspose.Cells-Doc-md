@@ -35,7 +35,6 @@ Wenn Sie nur den kürzestmöglichen Code benötigen, der jede Pivot-Tabelle in d
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

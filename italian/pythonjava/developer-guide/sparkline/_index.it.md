@@ -1,5 +1,5 @@
 ---
-title: Sparklines in Aspose.Cells for Python via Java
+title: Sparkline in Aspose.Cells for Python via Java
 description: Aspose.Cells è una libreria Python via Java per lavorare con file di fogli di calcolo che supporta la creazione di sparkline, ovvero minigrafici inseriti all'interno delle celle del foglio di lavoro. Questo articolo spiega come aggiungere e personalizzare sparkline a linea, a colonna e vincita/perdita utilizzando la libreria Aspose.Cells.
 linktitle: Sparkline
 keywords: Aspose.Cells, libreria Python via Java, foglio di calcolo, sparkline, sparkline a linea, sparkline a colonna, sparkline vincita/perdita, SparklineGroup, SparklineType
@@ -16,8 +16,8 @@ Aspose.Cells supporta la creazione di sparkline all'interno delle celle del fogl
 
 ## **Introduzione**
 Le sparkline sono piccoli grafici all'interno delle celle, utili quando si desidera visualizzare una rapida tendenza accanto a una riga o colonna di dati senza occupare lo spazio di un grafico completo. Excel supporta tre tipi di sparkline: **linea**, **colonna** e **vincita/perdita**. Aspose.Cells rispecchia questa funzionalità attraverso le API `SparklineGroup` e `SparklineGroupCollection` presenti nel namespace `Aspose.Cells.Charts`.
-In Aspose.Cells, ogni sparkline aggiunta viene creata tramite `worksheet.getSparklineGroups().add(...)`, che restituisce un oggetto `SparklineGroup`. È quindi possibile utilizzare tale oggetto per impostare il tipo di sparkline, l'intervallo di dati, la cella di destinazione e le proprietà visive come il colore della linea, lo spessore della linea, gli indicatori e gli indicatori dei punti massimo/minimo.
-Questo articolo illustra ciascuno dei tre tipi di sparkline supportati da Aspose.Cells — **Linea**, **Colonna** e **Vincita/Perdita** — e mostra come aggiungerli, personalizzarne i colori e salvare la cartella di lavoro risultante.
+In Aspose.Cells, ogni sparkline aggiunta viene creata tramite `worksheet.getSparklineGroups().add(...)`, che restituisce l'indice del gruppo appena aggiunto. Il gruppo si recupera con `worksheet.getSparklineGroups().get(index)`. È quindi possibile utilizzare tale oggetto per impostare il tipo di sparkline, l'intervallo di dati, la cella di destinazione e le proprietà visive come il colore della linea, lo spessore della linea, gli indicatori e gli indicatori dei punti massimo/minimo.
+Questo articolo illustra ciascuno dei tre tipi di sparkline supportati da Aspose.Cells — **Linea**, **Colonna** e **Win/Loss** — e mostra come aggiungerli, personalizzarne i colori e salvare la cartella di lavoro risultante.
 
 ## **Sparkline a linea**
 Una sparkline a linea disegna una linea continua attraverso i punti dati di una serie, rendendola la scelta più naturale per mostrare le tendenze nel tempo. In Aspose.Cells, una sparkline a linea viene creata passando `SparklineType.LINE` al metodo `add`.
@@ -25,7 +25,7 @@ Una sparkline a linea disegna una linea continua attraverso i punti dati di una 
 2. Popolare una riga di dati di origine (ad esempio, riga 1, colonne da A a E) con i valori che si desidera visualizzare.
 3. Creare un `CellArea` che descriva la cella di destinazione in cui verrà disegnata la sparkline.
 4. Chiamare `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)`. Il terzo argomento — `false` — indica ad Aspose.Cells che l'intervallo di dati è orizzontale (una riga), non verticale (una colonna).
-5. Facoltativamente, personalizzare il `SparklineGroup` restituito. Per una sparkline a linea è possibile impostare il colore della linea utilizzando `group.getLine().getColor()` (che si aspetta un `CellsColor` da `Aspose.Cells.Drawing`), regolare lo spessore della linea e attivare/disattivare gli indicatori dei punti massimo/minimo.
+5. Facoltativamente, personalizzare il `SparklineGroup` restituito. Per una sparkline a linea è possibile impostare il colore della linea utilizzando `group.setSeriesColor(...)` (che richiede un `CellsColor` creato tramite `workbook.createCellsColor()`), regolare lo spessore della linea con `group.setLineWeight(...)` e attivare/disattivare i marcatori dei punti massimi/minimi.
 6. Salvare la cartella di lavoro.
 L'esempio seguente crea una cartella di lavoro, scrive i valori 5, -3, 8, -2, 6 nelle celle da A1 a E1 e aggiunge una sparkline a linea nella cella F1 che traccia tali valori. Personalizza inoltre il colore della linea in rosso e abilita gli indicatori per i punti massimo e minimo.
 
@@ -34,55 +34,37 @@ import jpype
 import jpype.imports
 import asposecells
 jpype.startJVM()
-from asposecells.api import Workbook, CellArea, CellsColor, SparklineType
+from asposecells.api import Workbook, CellArea, SparklineType
 from asposecells.api import Color
 # Step 1: Create a Workbook and get the first worksheet
 workbook = Workbook()
 worksheet = workbook.getWorksheets().get(0)
-# Step 2: Populate sample data in row 1 (A1:E1)
-worksheet.getCells().get("A1").putValue(5)
-worksheet.getCells().get("B1").putValue(-3)
-worksheet.getCells().get("C1").putValue(8)
-worksheet.getCells().get("D1").putValue(-2)
-worksheet.getCells().get("E1").putValue(6)
-# Step 3: Add a Line sparkline group at F1
-lineArea = CellArea()
-lineArea.StartColumn = 5
-lineArea.EndColumn = 5
-lineArea.StartRow = 0
-lineArea.EndRow = 0
-lineIdx = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", False, lineArea)
-lineGroup = worksheet.getSparklineGroups().get(lineIdx)
-# Customize the line sparkline color via CellsColor
-lineColor = workbook.createCellsColor()
-lineColor.setColor(Color.getBlue())
-lineGroup.setSeriesColor(lineColor)
-# Step 4: Add a Column sparkline group at F2
-columnArea = CellArea()
-columnArea.StartColumn = 5
-columnArea.EndColumn = 5
-columnArea.StartRow = 1
-columnArea.EndRow = 1
-columnIdx = worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", False, columnArea)
-columnGroup = worksheet.getSparklineGroups().get(columnIdx)
-# Customize the column sparkline series color
-columnColor = workbook.createCellsColor()
-columnColor.setColor(Color.getGreen())
-columnGroup.setSeriesColor(columnColor)
-# Step 5: Add a Win/Loss (Stacked) sparkline group at F3
-stackedArea = CellArea()
-stackedArea.StartColumn = 5
-stackedArea.EndColumn = 5
-stackedArea.StartRow = 2
-stackedArea.EndRow = 2
-stackedIdx = worksheet.getSparklineGroups().add(SparklineType.STACKED, "A1:E1", False, stackedArea)
-stackedGroup = worksheet.getSparklineGroups().get(stackedIdx)
-# Customize the win/loss sparkline series color
-stackedColor = workbook.createCellsColor()
-stackedColor.setColor(Color.fromArgb(255, 140, 0))  # DarkOrange
-stackedGroup.setSeriesColor(stackedColor)
-# Step 6: Save the workbook
-workbook.save("output_all.xlsx")
+cells = worksheet.getCells()
+# Step 2: Write sample values 5, -3, 8, -2, 6 into cells A1:E1
+cells.get("A1").putValue(5)
+cells.get("B1").putValue(-3)
+cells.get("C1").putValue(8)
+cells.get("D1").putValue(-2)
+cells.get("E1").putValue(6)
+# Step 3: Build a CellArea pointing to destination cell F1
+dest = CellArea()
+dest.StartColumn = 5  # column F (0-indexed)
+dest.EndColumn = 5
+dest.StartRow = 0     # row 1 (0-indexed)
+dest.EndRow = 0
+# Step 4: Add a Line sparkline from A1:E1 into F1
+# getSparklineGroups().add returns the index of the newly added group
+index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", False, dest)
+group = worksheet.getSparklineGroups().get(index)
+# Step 5: Create a red CellsColor and assign it to the sparkline line color
+red = workbook.createCellsColor()
+red.setColor(Color.getRed())
+group.setSeriesColor(red)
+# Step 6: Enable high-point and low-point markers
+group.setShowHighPoint(True)
+group.setShowLowPoint(True)
+# Step 7: Save the workbook
+workbook.save("output_line.xlsx")
 jpype.shutdownJVM()
 ```
 
@@ -90,6 +72,7 @@ jpype.shutdownJVM()
 Una sparkline a colonna rende ciascun punto dati come una barra verticale. Questo la rende particolarmente adatta a dati la cui grandezza è significativa — ad esempio, cifre di vendite mensili o conteggi. In Aspose.Cells, si crea una sparkline a colonna passando `SparklineType.COLUMN` al metodo `add`.
 La procedura rispecchia l'esempio della sparkline a linea:
 1. Creare un nuovo `Workbook` e accedere al primo foglio di lavoro.
+2. Popolare una riga di dati di origine (ad esempio, riga 1, colonne da A a E) con i valori che si desidera visualizzare.
 3. Creare un `CellArea` che descriva la cella di destinazione.
 4. Chiamare `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)`.
 5. Facoltativamente, personalizzare il `SparklineGroup` risultante — ad esempio, impostando `group.getType()` per confermare il tipo, oppure modificando il colore della barra.
@@ -118,7 +101,7 @@ dest.EndRow = 0
 idx = worksheet.getSparklineGroups().add(
     SparklineType.COLUMN, "A1:E1", False, dest)
 group = worksheet.getSparklineGroups().get(idx)
-# Step 5: Confirm the sparkline type by reading group.Type
+# Step 5: Confirm the sparkline type by reading group.getType()
 print("Sparkline Type added: " + str(group.getType()))
 # Step 6: Save the workbook
 workbook.save("output_column.xlsx")
@@ -126,7 +109,7 @@ print("Workbook saved as output_column.xlsx")
 jpype.shutdownJVM()
 ```
 
-## **Sparkline Vincita/Perdita**
+## **Sparkline Win/Loss**
 Una sparkline vincita/perdita è una variante speciale della sparkline a colonna, progettata per mostrare solo due esiti: un valore positivo viene disegnato come una barra "in alto" (una vincita) e un valore zero o negativo viene disegnato come una barra "in basso" (una perdita). Le sparkline vincita/perdita sono comunemente utilizzate per visualizzare sequenze di vittorie e sconfitte, risultati superato/fallito o qualsiasi esito binario nel tempo.
 In Aspose.Cells, una sparkline vincita/perdita viene creata passando `SparklineType.STACKED` al metodo `add`. (Nonostante il nome, `SparklineType.STACKED` è il valore enum utilizzato per richiedere il rendering vincita/perdita.)
 1. Creare un nuovo `Workbook` e accedere al primo foglio di lavoro.
@@ -199,47 +182,65 @@ import jpype
 import jpype.imports
 import asposecells
 jpype.startJVM()
-from asposecells.api import Workbook, CellArea, SparklineType
+from asposecells.api import Workbook, CellArea, CellsColor, SparklineType
 from asposecells.api import Color
 # Step 1: Create a Workbook and get the first worksheet
 workbook = Workbook()
 worksheet = workbook.getWorksheets().get(0)
-cells = worksheet.getCells()
-# Step 2: Write sample values 5, -3, 8, -2, 6 into cells A1:E1
-cells.get("A1").putValue(5)
-cells.get("B1").putValue(-3)
-cells.get("C1").putValue(8)
-cells.get("D1").putValue(-2)
-cells.get("E1").putValue(6)
-# Step 3: Build a CellArea pointing to destination cell F1
-dest = CellArea()
-dest.StartColumn = 5  # column F (0-indexed)
-dest.EndColumn = 5
-dest.StartRow = 0     # row 1 (0-indexed)
-dest.EndRow = 0
-# Step 4: Add a Line sparkline from A1:E1 into F1
-# SparklineGroups.add returns the index of the newly added group
-index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", False, dest)
-group = worksheet.getSparklineGroups().get(index)
-# Step 5: Create a red CellsColor and assign it to the sparkline line color
-red = workbook.createCellsColor()
-red.setColor(Color.getRed())
-group.setSeriesColor(red)
-# Step 6: Enable high-point and low-point markers
-group.setShowHighPoint(True)
-group.setShowLowPoint(True)
-# Step 7: Save the workbook
-workbook.save("output_line.xlsx")
+# Step 2: Populate sample data in row 1 (A1:E1)
+worksheet.getCells().get("A1").putValue(5)
+worksheet.getCells().get("B1").putValue(-3)
+worksheet.getCells().get("C1").putValue(8)
+worksheet.getCells().get("D1").putValue(-2)
+worksheet.getCells().get("E1").putValue(6)
+# Step 3: Add a Line sparkline group at F1
+lineArea = CellArea()
+lineArea.StartColumn = 5
+lineArea.EndColumn = 5
+lineArea.StartRow = 0
+lineArea.EndRow = 0
+lineIdx = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", False, lineArea)
+lineGroup = worksheet.getSparklineGroups().get(lineIdx)
+# Customize the line sparkline color via CellsColor
+lineColor = workbook.createCellsColor()
+lineColor.setColor(Color.getBlue())
+lineGroup.setSeriesColor(lineColor)
+# Step 4: Add a Column sparkline group at F2
+columnArea = CellArea()
+columnArea.StartColumn = 5
+columnArea.EndColumn = 5
+columnArea.StartRow = 1
+columnArea.EndRow = 1
+columnIdx = worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", False, columnArea)
+columnGroup = worksheet.getSparklineGroups().get(columnIdx)
+# Customize the column sparkline series color
+columnColor = workbook.createCellsColor()
+columnColor.setColor(Color.getGreen())
+columnGroup.setSeriesColor(columnColor)
+# Step 5: Add a Win/Loss (Stacked) sparkline group at F3
+stackedArea = CellArea()
+stackedArea.StartColumn = 5
+stackedArea.EndColumn = 5
+stackedArea.StartRow = 2
+stackedArea.EndRow = 2
+stackedIdx = worksheet.getSparklineGroups().add(SparklineType.STACKED, "A1:E1", False, stackedArea)
+stackedGroup = worksheet.getSparklineGroups().get(stackedIdx)
+# Customize the win/loss sparkline series color
+stackedColor = workbook.createCellsColor()
+stackedColor.setColor(Color.fromArgb(255, 140, 0))  # DarkOrange
+stackedGroup.setSeriesColor(stackedColor)
+# Step 6: Save the workbook
+workbook.save("output_all.xlsx")
 jpype.shutdownJVM()
 ```
 
 ## **Personalizzazione dell'aspetto delle sparkline**
 Una volta che un `SparklineGroup` è stato creato e aggiunto a `worksheet.getSparklineGroups()`, è possibile leggere o modificare diverse proprietà visive prima di salvare la cartella di lavoro. Le proprietà più comunemente personalizzate sono:
 - **`group.getType()`** — il `SparklineType` (LINE, COLUMN o STACKED). Viene impostato quando il gruppo viene aggiunto, ma è possibile rileggerlo per confermarlo.
-- **`group.getLine().getColor()`** — il colore della linea, espresso come `CellsColor` creato tramite `workbook.createCellsColor()`. Questa è la proprietà da utilizzare per il colore del tratto della sparkline a linea.
-- **`group.getLine().getWeight()`** — lo spessore della linea in punti. Valori più alti producono linee più spesse.
-- **Indicatori dei punti massimo/minimo** — flag che attivano piccoli indicatori sui punti dati più alti e più bassi, utili per evidenziare gli estremi.
-- **Indicatori dei punti primo/ultimo/negativo** — flag che attivano/disattivano gli indicatori sui punti dati primo, ultimo e negativo.
-Per modificare un colore, creare sempre un'istanza di `CellsColor` e assegnarla alla proprietà pertinente. Non assegnare direttamente un `java.awt.Color` alle proprietà del colore delle sparkline — esse si aspettano il tipo `CellsColor` da `Aspose.Cells.Drawing`. Il metodo `add` stesso restituisce un oggetto `SparklineGroup` completamente tipizzato, quindi è possibile concatenare le assegnazioni di proprietà sul valore restituito o memorizzarlo in una variabile locale e personalizzarlo prima di salvare.
+- **`group.setSeriesColor(...)`** — il colore della serie, espresso come `CellsColor` creato tramite `workbook.createCellsColor()`. Questa è la proprietà da utilizzare per il colore del tratto della sparkline a linea.
+- **`group.setLineWeight(...)`** — lo spessore della linea in punti. Valori più alti producono linee più spesse.
+- **Marcatori dei punti massimo/minimo** — flag che attivano piccoli marcatori sui punti dati più alti e più bassi, utili per evidenziare gli estremi.
+- **Marcatori dei punti primo/ultimo/negativo** — flag che attivano/disattivano i marcatori sui punti dati primo, ultimo e negativo.
+Per modificare un colore, creare sempre un'istanza di `CellsColor` e assegnarla alla proprietà pertinente. Non assegnare direttamente un `java.awt.Color` alle proprietà del colore delle sparkline — esse si aspettano il tipo `CellsColor` da `com.aspose.cells`. Il metodo `add` restituisce l'indice del gruppo appena aggiunto, quindi recuperare il gruppo con `worksheet.getSparklineGroups().get(index)` prima di personalizzarlo.
 
 {{< app/cells/assistant language="python" >}}

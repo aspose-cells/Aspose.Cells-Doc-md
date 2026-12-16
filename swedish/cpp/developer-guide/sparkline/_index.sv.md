@@ -16,16 +16,16 @@ Aspose.Cells stöder skapande av sparklines i kalkylbladsceller. Sparklines är 
 
 ## **Introduktion**
 Sparklines är små diagram i celler som är användbara när du vill visa en snabb trend intill en rad eller kolumn med data utan att ta upp utrymmet för ett helt diagram. Excel stöder tre typer av sparklines: **linje**, **kolumn** och **vinst/förlust**. Aspose.Cells speglar denna funktionalitet genom API:erna `SparklineGroup` och `SparklineGroupCollection` som finns i namnrymden `Aspose.Cells.Charts`.
-I Aspose.Cells skapas varje sparkline du lägger till via `worksheet.SparklineGroups.Add(...)`, vilket returnerar ett `SparklineGroup`-objekt. Du kan sedan använda det objektet för att ställa in sparkline-typen, dataintervallet, målcellen samt visuella egenskaper som linjefärg, linjetjocklek, markörer samt indikatorer för högsta/lägsta punkt.
-Den här artikeln går igenom var och en av de tre sparkline-typer som stöds av Aspose.Cells — **linje**, **kolumn** och **vinst/förlust** — och visar hur man lägger till dem, anpassar deras färger samt sparar den resulterande arbetsboken.
+I Aspose.Cells skapas varje sparkline du lägger till via `worksheet.GetSparklineGroups().Add(...)`, vilket returnerar indexet för den nyligen tillagda gruppen. Själva gruppen hämtas med `worksheet.GetSparklineGroups().Get(index)`. Du kan sedan använda det objektet för att ställa in sparkline-typen, dataintervallet, målcellen samt visuella egenskaper som linjefärg, linjetjocklek, markörer samt indikatorer för högsta/lägsta punkt.
+Den här artikeln går igenom var och en av de tre sparkline-typer som stöds av Aspose.Cells — **Linje**, **Kolumn** och **Vinst/Förlust** — och visar hur man lägger till dem, anpassar deras färger samt sparar den resulterande arbetsboken.
 
 ## **Linje-sparklines**
-En linje-sparkline ritar en kontinuerlig linje genom datapunkterna i en serie, vilket gör den till det naturligaste valet för att visa trender över tid. I Aspose.Cells skapas en linje-sparkline genom att skicka `SparklineType.Line` till metoden `SparklineGroups.Add`.
+En linje-sparkline ritar en kontinuerlig linje genom datapunkterna i en serie, vilket gör den till det naturligaste valet för att visa trender över tid. I Aspose.Cells skapas en linje-sparkline genom att skicka `SparklineType::Line` till metoden `GetSparklineGroups().Add`.
 1. Skapa en ny `Workbook` och öppna det första kalkylbladet.
 2. Fyll i en rad med källdata (till exempel rad 1, kolumner A till och med E) med de värden du vill visualisera.
 3. Bygg en `CellArea` som beskriver målcellen där sparkline ska ritas.
-4. Anropa `worksheet.SparklineGroups.Add(SparklineType.Line, "A1:E1", false, dest)`. Det tredje argumentet — `false` — anger att dataområdet är horisontellt (en rad), inte vertikalt (en kolumn).
-5. Anpassa valfritt den returnerade `SparklineGroup`. För en linje-sparkline kan du ställa in linjefärgen med `group.Line.Color` (som förväntar sig en `CellsColor` från `Aspose.Cells.Drawing`), justera linjetjockleken samt växla markörer för högsta/lägsta punkt.
+4. Anropa `worksheet.GetSparklineGroups().Add(SparklineType::Line, u"A1:E1", false, dest)`. Det tredje argumentet — `false` — anger att dataområdet är horisontellt (en rad), inte vertikalt (en kolumn).
+5. Anpassa valfritt den returnerade `SparklineGroup`. För en linje-sparkline kan du ställa in linjefärgen med `group.SetSeriesColor(...)` (som förväntar sig ett `CellsColor` skapat via `workbook.CreateCellsColor()`), justera linjetjockleken med `group.SetLineWeight(...)` och växla markörer för högsta/lägsta punkter.
 6. Spara arbetsboken.
 Följande exempel skapar en arbetsbok, skriver värdena 5, -3, 8, -2, 6 i cellerna A1 till och med E1 och lägger till en linje-sparkline i cell F1 som följer dessa värden. Det anpassar också linjefärgen till röd och aktiverar markörer för de högsta och lägsta punkterna.
 
@@ -68,12 +68,13 @@ int main() {
 ```
 
 ## **Kolumn-sparklines**
-En kolumn-sparkline renderar varje datapunkt som ett vertikalt stapeldiagram. Detta gör den väl lämpad för data vars storlek är meningsfull — till exempel månatliga försäljningssiffror eller antal. I Aspose.Cells skapar du en kolumn-sparkline genom att skicka `SparklineType.Column` till metoden `SparklineGroups.Add`.
+En kolumn-sparkline renderar varje datapunkt som ett vertikalt stapeldiagram. Detta gör den väl lämpad för data vars storlek är meningsfull — till exempel månatliga försäljningssiffror eller antal. I Aspose.Cells skapar du en kolumn-sparkline genom att skicka `SparklineType::Column` till metoden `GetSparklineGroups().Add`.
 Proceduren speglar exemplet med linje-sparkline:
 1. Skapa en ny `Workbook` och öppna det första kalkylbladet.
+2. Fyll i en rad med källdata (till exempel rad 1, kolumner A till och med E) med de värden du vill visualisera.
 3. Bygg en `CellArea` som beskriver målcellen.
-4. Anropa `worksheet.SparklineGroups.Add(SparklineType.Column, "A1:E1", false, dest)`.
-5. Anpassa valfritt den resulterande `SparklineGroup` — till exempel genom att ställa in `group.Type` för att bekräfta typen, eller genom att justera stapelfärgen.
+4. Anropa `worksheet.GetSparklineGroups().Add(SparklineType::Column, u"A1:E1", false, dest)`.
+5. Anpassa valfritt den resulterande `SparklineGroup` — till exempel genom att ställa in `group.GetType()` för att bekräfta typen, eller genom att justera stapelfärgen.
 6. Spara arbetsboken i en separat utdatafil så att den inte skriver över exemplet med linje-sparkline.
 Exemplet nedan skriver värdena 5, -3, 8, -2, 6 i A1:E1 och renderar en kolumn-sparkline i F1. Negativa värden ritas som staplar som går nedåt och positiva värden som staplar som går uppåt, vilket gör det enkelt att snabbt se positiva och negativa bidrag.
 
@@ -102,7 +103,7 @@ int main() {
     int idx = worksheet.GetSparklineGroups().Add(
         SparklineType::Column, u"A1:E1", false, dest);
     SparklineGroup group = worksheet.GetSparklineGroups().Get(idx);
-    // Step 5: Confirm the sparkline type by reading group.Type
+    // Step 5: Confirm the sparkline type by reading group.GetType()
     std::cout << "Sparkline Type added: " << static_cast<int>(group.GetType()) << std::endl;
     // Step 6: Save the workbook
     wb.Save(u"output_column.xlsx");
@@ -114,11 +115,11 @@ int main() {
 
 ## **Vinst/förlust-sparklines**
 En vinst/förlust-sparkline är en specialvariant av kolumn-sparkline som är utformad för att visa endast två utfall: ett positivt värde ritas som en "upp"-stapel (en vinst) och ett noll- eller negativt värde ritas som en "ner"-stapel (en förlust). Vinst/förlust-sparklines används ofta för att visualisera sekvenser av vinster och förluster, godkänt/underkänt-resultat, eller andra binära utfall över tid.
-I Aspose.Cells skapas en vinst/förlust-sparkline genom att skicka `SparklineType.Stacked` till metoden `SparklineGroups.Add`. (Trots namnet är `SparklineType.Stacked` det enum-värde som används för att begära vinst/förlust-renderingen.)
+I Aspose.Cells skapas en vinst/förlust-sparkline genom att skicka `SparklineType::Stacked` till metoden `GetSparklineGroups().Add`. (Trots namnet är `SparklineType::Stacked` det enum-värde som används för att begära vinst/förlust-renderingen.)
 1. Skapa en ny `Workbook` och öppna det första kalkylbladet.
 2. Fyll i källintervallet. Eftersom vinst/förlust-sparklines behandlar varje värde som antingen en vinst eller en förlust spelar värdets storlek ingen roll — bara dess tecken. Positiva värden blir upp-staplar och icke-positiva värden blir ner-staplar.
 3. Bygg en `CellArea` som beskriver målcellen.
-4. Anropa `worksheet.SparklineGroups.Add(SparklineType.Stacked, "A1:E1", false, dest)`.
+4. Anropa `worksheet.GetSparklineGroups().Add(SparklineType::Stacked, u"A1:E1", false, dest)`.
 5. Anpassa valfritt den returnerade `SparklineGroup`, till exempel genom att ställa in accentfärger för vinst- och förluststaplarna.
 6. Spara arbetsboken under ett eget filnamn så att alla tre exempel kan samexistera på disk.
 
@@ -241,12 +242,12 @@ int main() {
 ```
 
 ## **Anpassa sparkline-utseende**
-När en `SparklineGroup` har skapats och lagts till i `worksheet.SparklineGroups` kan du läsa eller ändra flera av dess visuella egenskaper innan du sparar arbetsboken. De vanligaste egenskaperna att anpassa är:
-- **`group.Type`** — `SparklineType` (Line, Column eller Stacked). Den ställs in när gruppen läggs till, men du kan läsa tillbaka den för att bekräfta.
-- **`group.Line.Color`** — linjefärgen, uttryckt som en `CellsColor` skapad via `workbook.CreateCellsColor()`. Detta är egenskapen att använda för linjefärg vid linje-sparkline.
-- **`group.Line.Weight`** — linjetjockleken i punkter. Högre värden ger tjockare linjer.
+När en `SparklineGroup` har skapats och lagts till i `worksheet.GetSparklineGroups()` kan du läsa eller ändra flera av dess visuella egenskaper innan du sparar arbetsboken. De vanligaste egenskaperna att anpassa är:
+- **`group.GetType()`** — `SparklineType` (Line, Column eller Stacked). Den ställs in när gruppen läggs till, men du kan läsa tillbaka den för att bekräfta.
+- **`group.SetSeriesColor(...)`** — seriefärgen, uttryckt som en `CellsColor` skapad via `workbook.CreateCellsColor()`. Detta är egenskapen att använda för linjefärg vid linje-sparkline.
+- **`group.SetLineWeight(...)`** — linjetjockleken i punkter. Högre värden ger tjockare linjer.
 - **Markörer för högsta/lägsta punkt** — flaggor som slår på små markörer på de högsta och lägsta datapunkterna, användbara för att betona extremvärden.
 - **Markörer för första/sista/negativa punkt** — flaggor som växlar markörer på den första, sista och negativa datapunkten.
-För att ändra en färg, skapa alltid en `CellsColor`-instans och tilldela den till relevant egenskap. Tilldela inte ett rått färgvärde direkt till sparkline-färgegenskaper — de förväntar sig typen `CellsColor` från `Aspose.Cells.Drawing`. Metoden `SparklineGroups.Add` returnerar själv ett fullständigt typat `SparklineGroup`-objekt, så du kan kedja egenskapstilldelningar på returvärdet eller lagra det i en lokal variabel och anpassa det innan du sparar.
+För att ändra en färg, skapa alltid en `CellsColor`-instans och tilldela den till relevant egenskap. Tilldela inte ett rått färgvärde direkt till sparkline-färgegenskaper — de förväntar sig typen `CellsColor` från `Aspose.Cells`. Metoden `GetSparklineGroups().Add` returnerar indexet för den nyligen tillagda gruppen, så hämta gruppen med `worksheet.GetSparklineGroups().Get(index)` innan du anpassar den.
 
 {{< app/cells/assistant language="cpp" >}}

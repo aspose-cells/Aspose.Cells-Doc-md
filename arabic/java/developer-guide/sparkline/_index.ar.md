@@ -1,6 +1,6 @@
 ---
 title: خطوط المؤشر في Aspose.Cells for Java
-linktitle: خطوط المؤشر في Aspose.Cells for Java
+linktitle: خطوط المؤشر
 description: Aspose.Cells هي مكتبة Java للعمل مع ملفات جداول البيانات تدعم إنشاء خطوط المؤشر، وهي مخططات صغيرة تُوضع داخل خلايا ورقة العمل. توضح هذه المقالة كيفية إضافة وتخصيص خطوط المؤشر الخطية والعمودية والفوز/الخسارة باستخدام مكتبة Aspose.Cells.
 keywords: Aspose.Cells, مكتبة Java, جداول البيانات, خطوط المؤشر, خط مؤشر خطي, خط مؤشر عمودي, خط مؤشر فوز/خسارة, SparklineGroup, SparklineType
 type: docs
@@ -16,7 +16,7 @@ Aspose.Cells يدعم إنشاء خطوط المؤشر داخل خلايا ور�
 
 ## **مقدمة**
 خطوط المؤشر هي مخططات صغيرة داخل الخلية تكون مفيدة عندما تريد عرض اتجاه سريع بجوار صف أو عمود من البيانات دون أن تشغل مساحة مخطط كامل. يدعم Excel ثلاثة أنواع من خطوط المؤشر: **خطي**، و**عمودي**، و**فوز/خسارة**. يعكس Aspose.Cells هذه الإمكانية من خلال واجهات برمجة التطبيقات `SparklineGroup` و`SparklineGroupCollection` الموجودة في مساحة الأسماء `Aspose.Cells.Charts`.
-في Aspose.Cells، يتم إنشاء كل خط مؤشر تضيفه من خلال `worksheet.getSparklineGroups().add(...)`، والذي يُرجع كائن `SparklineGroup`. يمكنك بعد ذلك استخدام هذا الكائن لتعيين نوع خط المؤشر، ونطاق البيانات، والخلية الوجهة، والخصائص المرئية مثل لون الخط وسمكه والعلامات ومؤشرات نقاط الارتفاع/الانخفاض.
+في Aspose.Cells، يتم إنشاء كل خط مؤشر تضيفه من خلال `worksheet.getSparklineGroups().add(...)`، وتُرجع هذه الطريقة فهرس المجموعة المضافة حديثًا. تُسترجع المجموعة نفسها عبر `worksheet.getSparklineGroups().get(index)`. يمكنك بعد ذلك استخدام هذا الكائن لتعيين نوع خط المؤشر، ونطاق البيانات، والخلية الوجهة، والخصائص المرئية مثل لون الخط وسمكه والعلامات ومؤشرات نقاط الارتفاع/الانخفاض.
 تستعرض هذه المقالة كل نوع من أنواع خطوط المؤشر الثلاثة التي يدعمها Aspose.Cells — **خطي**، و**عمودي**، و**فوز/خسارة** — وتوضح كيفية إضافتها وتخصيص ألوانها وحفظ المصنف الناتج.
 
 ## **خطوط المؤشر الخطية**
@@ -25,7 +25,7 @@ Aspose.Cells يدعم إنشاء خطوط المؤشر داخل خلايا ور�
 2. املأ صفًا من البيانات المصدرية (على سبيل المثال، الصف 1، الأعمدة من A إلى E) بالقيم التي تريد تصورها.
 3. أنشئ `CellArea` يصف الخلية الوجهة حيث سيتم رسم خط المؤشر.
 4. استدعِ `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)`. المعامل الثالث — `false` — يخبر Aspose.Cells بأن نطاق البيانات أفقي (صف)، وليس رأسيًا (عمود).
-5. خصص اختياريًا `SparklineGroup` المُرجع. لخط المؤشر الخطي يمكنك تعيين لون الخط باستخدام `group.getLine().setColor(...)` (الذي يتوقع `CellsColor` من `Aspose.Cells.Drawing`)، وضبط سمك الخط، وتبديل علامات نقاط الارتفاع/الانخفاض.
+5. خصص اختياريًا `SparklineGroup` المُرجع. لخط المؤشر الخطي يمكنك تعيين لون الخط باستخدام `group.setSeriesColor(...)` (والذي يتوقع `CellsColor` تم إنشاؤه عبر `workbook.createCellsColor()`)، وضبط وزن الخط باستخدام `group.setLineWeight(...)`، وتبديل علامات نقاط الارتفاع/الانخفاض.
 6. احفظ المصنف.
 ينشئ المثال التالي مصنفًا، ويكتب القيم 5، -3، 8، -2، 6 في الخلايا من A1 إلى E1، ويضيف خط مؤشر خطي في الخلية F1 يتتبع تلك القيم. كما يخصص لون الخط إلى الأحمر ويفعل علامات لنقاط الارتفاع والانخفاض.
 
@@ -48,7 +48,7 @@ dest.EndColumn = 5;
 dest.StartRow = 0;      // row 1 (0-indexed)
 dest.EndRow = 0;
 // Step 4: Add a Line sparkline from A1:E1 into F1
-// SparklineGroups.add returns the index of the newly added group
+// getSparklineGroups().add returns the index of the newly added group
 int index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(index);
 // Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -66,6 +66,7 @@ workbook.save("output_line.xlsx");
 يعرض خط المؤشر العمودي كل نقطة بيانات كشريط عمودي. هذا يجعله مناسبًا تمامًا للبيانات التي يكون مقدارها ذا معنى — على سبيل المثال، أرقام المبيعات الشهرية أو العدّ. في Aspose.Cells، يمكنك إنشاء خط المؤشر العمودي عن طريق تمرير `SparklineType.COLUMN` إلى طريقة `add`.
 الإجراء يماثل مثال خط المؤشر الخطي:
 1. أنشئ `Workbook` جديدًا وانتقل إلى ورقة العمل الأولى.
+2. املأ صفًا من البيانات المصدرية (على سبيل المثال، الصف 1، الأعمدة من A إلى E) بالقيم التي تريد تصورها.
 3. أنشئ `CellArea` يصف الخلية الوجهة.
 4. استدعِ `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)`.
 5. خصص اختياريًا `SparklineGroup` الناتج — على سبيل المثال، عن طريق تعيين `group.getType()` لتأكيد النوع، أو عن طريق ضبط لون الشريط.
@@ -90,7 +91,7 @@ dest.EndRow = 0;
 // Add a Column sparkline to the destination cell
 int idx = worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(idx);
-// Confirm the sparkline type by reading group.Type
+// Confirm the sparkline type by reading group.getType()
 System.out.println("Sparkline Type added: " + group.getType());
 // Save the workbook
 workbook.save("output_column.xlsx");
@@ -197,10 +198,10 @@ workbook.save("output_all.xlsx");
 ## **تخصيص مظهر خط المؤشر**
 بمجرد إنشاء `SparklineGroup` وإضافته إلى `worksheet.getSparklineGroups()`، يمكنك قراءة أو تعديل العديد من خصائصه المرئية قبل حفظ المصنف. الخصائص الأكثر شيوعًا في التخصيص هي:
 - **`group.getType()`** — وهو `SparklineType` (LINE أو COLUMN أو STACKED). يتم تعيينه عند إضافة المجموعة، ولكن يمكنك قراءته مرة أخرى للتأكيد.
-- **`group.getLine().setColor(...)`** — لون الخط، معبرًا عنه بـ `CellsColor` يتم إنشاؤه عبر `workbook.createCellsColor()`. هذه هي الخاصية التي يجب استخدامها للون ضربة خط المؤشر الخطي.
-- **`group.getLine().setWeight(...)`** — سمك الخط بالنقاط. القيم الأعلى تنتج خطوطًا أسمك.
+- **`group.setSeriesColor(...)`** — لون السلسلة، معبرًا عنه بـ `CellsColor` يتم إنشاؤه عبر `workbook.createCellsColor()`. هذه هي الخاصية التي يجب استخدامها للون ضربة خط المؤشر الخطي.
+- **`group.setLineWeight(...)`** — سمك الخط بالنقاط. القيم الأعلى تنتج خطوطًا أسمك.
 - **علامات نقاط الارتفاع/الانخفاض** — علامات تُفعّل علامات صغيرة على أعلى وأدنى نقاط البيانات، مفيدة للتأكيد على القيم القصوى.
 - **علامات نقاط البداية/النهاية/السالبة** — علامات تُبدّل العلامات على نقاط البيانات الأولى والأخيرة والسالبة.
-لتغيير اللون، أنشئ دائمًا نسخة `CellsColor` وعيّنها إلى الخاصية ذات الصلة. لا تعيّن `java.awt.Color` مباشرة إلى خصائص ألوان خطوط المؤشر — فهي تتوقع نوع `CellsColor` من `Aspose.Cells.Drawing`. طريقة `add` نفسها تُرجع كائن `SparklineGroup` مكتوبًا بالكامل، لذا يمكنك ربط تعيينات الخصائص على القيمة المُرجعة أو تخزينه في متغير محلي وتخصيصه قبل الحفظ.
+لتغيير اللون، أنشئ دائمًا نسخة `CellsColor` وعيّنها إلى الخاصية ذات الصلة. لا تعيّن `java.awt.Color` مباشرة إلى خصائص ألوان خطوط المؤشر — فهي تتوقع نوع `CellsColor` من `com.aspose.cells`. تُرجع طريقة `add` فهرس المجموعة المضافة حديثًا، لذا استرجع المجموعة عبر `worksheet.getSparklineGroups().get(index)` قبل تخصيصها.
 
 {{< app/cells/assistant language="java" >}}

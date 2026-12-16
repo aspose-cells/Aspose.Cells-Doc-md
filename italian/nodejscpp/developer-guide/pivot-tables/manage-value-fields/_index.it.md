@@ -1,6 +1,6 @@
 ---
-title: Gestire i campi valore di una tabella pivot in Aspose.Cells per .NET
-description: Scopri come aggiungere campi di base all'area dati di una tabella pivot, modificare la funzione di riepilogo con PivotField.Function e posizionare il campo valore sull'asse Riga o Colonna in Aspose.Cells for Node.js via C++.
+title: Gestire i campi valore di una tabella pivot in Aspose.Cells for Node.js via C++
+description: Scoprire come aggiungere campi base all'area dati di una tabella pivot, modificare la funzione di riepilogo con PivotField.Function e posizionare il campo valore sull'asse delle righe o delle colonne in Aspose.Cells for Node.js via C++.
 linktitle: Campi valore
 keywords: Aspose.Cells, Node.js via C++, tabella pivot, campo valore, PivotField, PivotField.Function, campo dati, PivotTable.ValuesField, Sum, Average
 type: docs
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Aggiungere un campo all'area dati
-Aggiungere un campo di base all'area dati (valore) è il primo passo per definire come una tabella pivot aggrega i dati di origine. Aspose.Cells espone `PivotTable.addFieldToArea(PivotFieldType, string)`, un overload che accetta la costante `PivotFieldType.Data` e il nome della colonna di origine. Una volta che un campo viene aggiunto all'area dati, l'API lo espone tramite la raccolta `PivotTable.getDataFields()`, nell'ordine in cui i campi sono stati aggiunti. Per impostazione predefinita, una colonna di origine numerica viene sintetizzata con `ConsolidationFunction.Sum`, mentre una colonna non numerica utilizza `Count` come valore predefinito.
+L'aggiunta di un campo base all'area dati (valore) costituisce il primo passo per definire il modo in cui una tabella pivot aggrega i dati di origine. Aspose.Cells espone `PivotTable.addFieldToArea(PivotFieldType, string)`, un overload che accetta la costante `PivotFieldType.Data` e il nome della colonna di origine. Una volta aggiunto un campo all'area dati, l'API lo espone tramite la raccolta `PivotTable.getDataFields()`, nell'ordine in cui i campi sono stati aggiunti. Per impostazione predefinita, una colonna di origine numerica viene aggregata con `ConsolidationFunction.Sum`, mentre una colonna non numerica utilizza `Count`.
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
@@ -42,19 +42,15 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_plot.xlsx");
+workbook.save("output_drag.xlsx");
 ```
 
-## Modificare la funzione di riepilogo
-Ogni campo inserito nell'area dati viene incapsulato internamente come un'istanza di `PivotField`, e la sua proprietà `getFunction()` restituisce un valore dall'enum `ConsolidationFunction`. Lo stesso setter `setFunction()` ti consente di passare tra le aggregazioni disponibili, tra cui `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` e `Varp`.
+## Modifica della funzione di riepilogo
+Una volta aggiunto un campo all'area dati, Aspose.Cells lo rende accessibile tramite gli oggetti `PivotField` della raccolta `PivotTable.getDataFields()`. Ogni `PivotField` dispone di un'impostazione `Function` di tipo `ConsolidationFunction` — letta con `getFunction()`, scritta con `setFunction(...)` — che controlla l'aggregato applicato ai valori sottostanti del campo. `ConsolidationFunction` è un'enumerazione con i membri `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` e `Varp`: i primi sei coprono la stragrande maggioranza dei casi d'uso reali, mentre gli ultimi quattro sono aggregati statistici utili per l'analisi della varianza.
 
 {{% alert color="primary" %}}
-La modifica della funzione di riepilogo influisce solo sull'aggregazione, la colonna di origine non cambia.
-Puoi quindi mantenere un campo dati come `Sum` mentre aggiungi un secondo campo dati che fa riferimento alla stessa colonna di origine ma utilizza `Count` o `Average`, tutto in un'unica pivot.
+La modifica di `Function` influisce solo sull'aggregato; la colonna di origine e la struttura delle righe e delle colonne della tabella pivot non vengono modificate. Per cambiare l'aggregato di un campo dati esistente, chiamare `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` e quindi `pivotTable.calculateData()` per rigenerare la tabella pivot.
 {{% /alert %}}
 
 ```javascript
@@ -92,12 +88,11 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## Posizionare i campi valore sull'asse Riga o Colonna
-Quando una tabella pivot contiene due o più campi dati, Aspose.Cells espone un ulteriore campo virtuale chiamato `PivotTable.getValuesField`. Questo campo virtuale rappresenta l'aggregazione di ogni campo dati che risiede nell'area dati. Puoi trascinarlo nell'area Riga o Colonna come campo pivot di base, utile per affiancare più misure.
+## Posizionamento dei campi valore sull'asse delle righe o delle colonne
+Quando una tabella pivot contiene due o più campi dati, Aspose.Cells mette a disposizione un ulteriore campo virtuale denominato `PivotTable.getValuesField()`. Questo campo virtuale rappresenta l'aggregato di tutti i campi dati presenti nell'area dati. È possibile trascinarlo nell'area delle righe o delle colonne come campo base della tabella pivot, consentendo di disporre più misure affiancate.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` non funziona se non c'è alcun campo valore o se ne esiste solo uno.
-Gli scenari seguenti illustrano tre esempi end-to-end che dimostrano ciascuna funzionalità descritta sopra applicata alla stessa struttura pivot.
+`PivotTable.getValuesField()` non funziona se non esiste alcun campo valore o se ne esiste solo uno.
 {{% /alert %}}
 
 ```javascript
@@ -129,8 +124,11 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_drag.xlsx");
+workbook.save("output_plot.xlsx");
 ```
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

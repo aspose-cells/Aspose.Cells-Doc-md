@@ -10,8 +10,6 @@ ai_search_scope: cells_pythonnet
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-行字段和列字段是数据透视表的基本组成部分。放置在行区域的字段会垂直显示在数据透视表的左侧，而放置在列区域的字段则会水平显示在数据透视表的顶部。本文介绍如何通过编程方式将基础字段添加到这些区域，以及如何使用 `PivotField.set_subtotals` 方法控制字段组之间显示的小计。
-
 ## **向行区域或列区域添加字段**
 `PivotTable.add_field_to_area(PivotFieldType field_type, string field_name)` 方法将一个基础字段从源数据移动到四个数据透视区域之一。`field_type` 参数接受以下 `PivotFieldType` 枚举值之一。
 - `ROW` — 垂直放置在左侧的字段

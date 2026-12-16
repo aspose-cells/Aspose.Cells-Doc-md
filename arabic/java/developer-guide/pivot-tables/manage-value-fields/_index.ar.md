@@ -1,8 +1,8 @@
 ---
-title: حقول القيم في Aspose.Cells for Java
-description: تعلّم كيفية إضافة الحقول الأساسية إلى منطقة البيانات في الجدول المحوري، وتغيير دالة التلخيص باستخدام PivotField.Function، ورسم حقل القيمة على محور الصفوف أو الأعمدة في Aspose.Cells for Java
-linktitle: حقول القيم في Aspose.Cells for Java
-keywords: Aspose.Cells, Java, جدول محوري, حقل قيمة, PivotField, PivotField.Function, حقل بيانات, PivotTable.ValuesField, مجموع, متوسط
+title: إدارة حقول قيم الجدول المحوري في Aspose.Cells for Java
+description: تعلّم كيفية إضافة الحقول الأساسية إلى منطقة البيانات في جدول محوري، وتغيير دالة التلخيص باستخدام PivotField.Function، ورسم حقل القيمة على محور الصفوف أو الأعمدة في Aspose.Cells for Java.
+linktitle: حقول القيمة
+keywords: Aspose.Cells, Java, جدول محوري, حقل قيمة, PivotField, PivotField.Function, حقل بيانات, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /ar/java/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## إضافة حقل إلى منطقة البيانات
-تعد إضافة حقل أساسي إلى منطقة البيانات (القيم) الخطوة الأولى في تشكيل كيفية تجميع الجدول المحوري لبياناتك المصدرية. يعرض Aspose.Cells الأسلوب `PivotTable.addFieldToArea(PivotFieldType, String)`، وهو نسخة محمّلة تقبل الثابت `PivotFieldType.DATA` واسم عمود المصدر. بمجرد إضافة حقل إلى منطقة البيانات، يعرضه واجهة برمجة التطبيقات من خلال مجموعة `PivotTable.getDataFields()`، بالترتيب الذي تمت إضافة الحقول به. افتراضياً، يتم تلخيص عمود المصدر الرقمي باستخدام `ConsolidationFunction.SUM`، بينما يكون العمود غير الرقمي افتراضياً على `COUNT`.
+تُعد إضافة حقل أساسي إلى منطقة البيانات (القيم) الخطوة الأولى في تحديد طريقة تجميع بيانات المصدر في الجدول المحوري. يوفر Aspose.Cells الحِمل الزائد `PivotTable.addFieldToArea(PivotFieldType, String)`، الذي يقبل الثابت `PivotFieldType.DATA` واسم عمود المصدر. بمجرد إضافة حقل إلى منطقة البيانات، تتيح واجهة API الوصول إليه عبر مجموعة `PivotTable.getDataFields()`، وفق الترتيب الذي أُضيفت به الحقول. افتراضيًا، يُلخّص عمود المصدر الرقمي باستخدام `ConsolidationFunction.SUM`، بينما يُلخّص عمود المصدر غير الرقمي باستخدام `ConsolidationFunction.COUNT`.
 
 ```java
 import com.aspose.cells.*;
@@ -67,11 +67,10 @@ workbook.save("output_drag.xlsx");
 ```
 
 ## تغيير دالة التلخيص
-كل حقل موضوع في منطقة البيانات يتم تغليفه داخلياً كمثيل من `PivotField`، وتُرجع خاصية `getFunction()` الخاصة به قيمة من تعداد `ConsolidationFunction`. تتيح لك نفس أداة الضبط `setFunction(...)` التبديل بين الدوال المجمّعة المتاحة، بما في ذلك `SUM` و`COUNT` و`AVERAGE` و`MAX` و`MIN` و`PRODUCT` و`STD_DEV` و`STD_DEVP` و`VAR` و`VARP`.
+بعد إضافة حقل إلى منطقة البيانات، يتيح Aspose.Cells الوصول إليه عبر كائن `PivotField` الموجود في `PivotTable.getDataFields()`. لكل `PivotField` إعداد باسم `Function` من نوع `ConsolidationFunction` — يُقرأ بواسطة `getFunction()` وتُكتب بواسطة `setFunction(...)` — يتحكم في التجميع المطبق على القيم التي يستند إليها الحقل. `ConsolidationFunction` هو نوع تعداد يتضمن العناصر `SUM` و`COUNT` و`AVERAGE` و`MAX` و`MIN` و`PRODUCT` و`STD_DEV` و`STD_DEVP` و`VAR` و`VARP`. وتغطي العناصر الستة الأولى الغالبية العظمى من حالات الاستخدام في العالم الحقيقي، بينما تمثل العناصر الأربعة الأخيرة تجميعات إحصائية مفيدة لتحليل التباين.
 
 {{% alert color="primary" %}}
-تغيير `Function` يؤثر فقط على التجميع، بينما يظل عمود المصدر دون تغيير.
-لذلك يمكنك ترك حقل بيانات واحد كـ `SUM` بينما تضيف حقل بيانات ثانٍ يستهدف نفس عمود المصدر ولكنه يستخدم `COUNT` أو `AVERAGE`، كل ذلك في جدول محوري واحد.
+يؤثر تغيير `Function` على التجميع فقط؛ ولا يُعدَّل عمود المصدر أو بنية الصفوف والأعمدة في الجدول المحوري. لتغيير التجميع المطبَّق على حقل بيانات موجود، استدعِ `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)`، ثم استدعِ `pivotTable.calculateData()` لإعادة عرض الجدول المحوري.
 {{% /alert %}}
 
 ```java
@@ -111,11 +110,10 @@ workbook.save("output_function.xlsx");
 ```
 
 ## رسم حقول القيم على محور الصفوف أو الأعمدة
-عندما يحتوي الجدول المحوري على حقلين أو أكثر من حقول البيانات، يعرض Aspose.Cells حقلاً افتراضياً إضافياً يسمى `PivotTable.getValuesField()`. يمثّل هذا الحقل الافتراضي تجميع كل حقل بيانات موجود في منطقة البيانات. يمكنك سحبه إلى منطقة الصفوف أو الأعمدة كحقل محوري أساسي، وهو أمر مفيد لعرض مقاييس متعددة جنباً إلى جنب.
+عندما يحتوي الجدول المحوري على حقلي بيانات أو أكثر، يتيح Aspose.Cells الوصول إلى حقل ظاهري إضافي يُسمى `PivotTable.getValuesField()`. يمثل هذا الحقل الظاهري تجميعًا لكل حقل بيانات موجود في منطقة البيانات. يمكنك سحبه إلى منطقة الصفوف أو الأعمدة بوصفه حقلًا أساسيًا للجدول المحوري، وهو أمر مفيد لتنظيم مقاييس متعددة جنبًا إلى جنب.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` لا يعمل إذا لم يكن هناك حقل قيمة أو كان هناك حقل قيمة واحد فقط.
-تستعرض السيناريوهات أدناه ثلاثة أمثلة شاملة توضح كل قدرة من القدرات الموصوفة أعلاه على نفس بنية الجدول المحوري.
+لا تعمل `PivotTable.getValuesField()` إذا لم يوجد حقل قيمة أو إذا كان هناك حقل قيمة واحد فقط.
 {{% /alert %}}
 
 ```java

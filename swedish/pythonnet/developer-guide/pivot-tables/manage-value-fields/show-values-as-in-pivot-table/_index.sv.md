@@ -32,7 +32,6 @@ def show_values_as(
         base_field,
         base_item,
     )
-
 def show_values_as_by_name(
     pivot_field: PivotField,
     show_values_as_type: PivotShowValuesAsType,

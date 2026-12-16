@@ -16,7 +16,7 @@ Aspose.Cells supports creating sparklines inside worksheet cells. Sparklines are
 
 ## **Introduction**
 Sparklines are tiny in-cell charts that are useful when you want to display a quick trend next to a row or column of data without taking up the space of a full chart. Excel supports three kinds of sparklines: **line**, **column**, and **win/loss**. Aspose.Cells mirrors this capability through the `SparklineGroup` and `SparklineGroupCollection` APIs found in the `Aspose.Cells.Charts` namespace.
-In Aspose.Cells, every sparkline you add is created through `worksheet.SparklineGroups.Add(...)`, which returns a `SparklineGroup` object. You can then use that object to set the sparkline type, the data range, the destination cell, and visual properties such as line color, line weight, markers, and high/low point indicators.
+In Aspose.Cells, every sparkline you add is created through `worksheet.SparklineGroups.Add(...)`, which returns the index of the newly added group. You can then fetch the group with `worksheet.SparklineGroups[index]` and use that object to set the sparkline type, the data range, the destination cell, and visual properties such as line color, line weight, markers, and high/low point indicators.
 This article walks through each of the three sparkline types supported by Aspose.Cells — **Line**, **Column**, and **Win/Loss** — and shows how to add them, customize their colors, and save the resulting workbook.
 
 ## **Line Sparklines**
@@ -25,7 +25,7 @@ A line sparkline draws a continuous line through the data points in a series, ma
 2. Populate a row of source data (for example, row 1, columns A through E) with the values you want to visualize.
 3. Build a `CellArea` describing the destination cell where the sparkline will be drawn.
 4. Call `worksheet.SparklineGroups.Add(SparklineType.Line, "A1:E1", false, dest)`. The third argument — `false` — tells Aspose.Cells that the data range is horizontal (a row), not vertical (a column).
-5. Optionally customize the returned `SparklineGroup`. For a line sparkline you can set the line color using `group.Line.Color` (which expects a `CellsColor` from `Aspose.Cells.Drawing`), adjust the line weight, and toggle high/low point markers.
+5. Optionally customize the resulting `SparklineGroup`. For a line sparkline you can set the line color using `group.SeriesColor` (which expects a `CellsColor` created with `workbook.CreateCellsColor()`), adjust the line weight with `group.LineWeight`, and toggle high/low point markers.
 6. Save the workbook.
 The following example creates a workbook, writes the values 5, -3, 8, -2, 6 into cells A1 through E1, and adds a line sparkline in cell F1 that traces those values. It also customizes the line color to red and enables markers for the high and low points.
 
@@ -132,7 +132,7 @@ In Aspose.Cells, a win/loss sparkline is created by passing `SparklineType.Stack
 2. Populate the source range. Because win/loss sparklines treat every value as either a win or a loss, the magnitude of the value does not matter — only its sign does. Positive values become up bars and non-positive values become down bars.
 3. Build a `CellArea` describing the destination cell.
 4. Call `worksheet.SparklineGroups.Add(SparklineType.Stacked, "A1:E1", false, dest)`.
-5. Optionally customize the returned `SparklineGroup`, for example by setting accent colors for the win and loss bars.
+5. Optionally customize the resulting `SparklineGroup`, for example by setting accent colors for the win and loss bars.
 6. Save the workbook under a distinct filename so all three examples can coexist on disk.
 
 ```csharp
@@ -257,11 +257,11 @@ workbook.Save("output_all.xlsx");
 ## **Customizing Sparkline Appearance**
 Once a `SparklineGroup` has been created and added to `worksheet.SparklineGroups`, you can read or modify several of its visual properties before saving the workbook. The most commonly customized properties are:
 - **`group.Type`** — the `SparklineType` (Line, Column, or Stacked). It is set when the group is added, but you can read it back to confirm.
-- **`group.Line.Color`** — the line color, expressed as a `CellsColor` created via `workbook.CreateCellsColor()`. This is the property to use for line sparkline stroke color.
-- **`group.Line.Weight`** — the line weight in points. Higher values produce thicker lines.
+- **`group.SeriesColor`** — the series color, expressed as a `CellsColor` created via `workbook.CreateCellsColor()`. This is the property to use for line sparkline stroke color.
+- **`group.LineWeight`** — the line weight in points. Higher values produce thicker lines.
 - **High/Low point markers** — flags that turn on small markers on the highest and lowest data points, useful for emphasizing extremes.
 - **First/Last/Negative point markers** — flags that toggle markers on the first, last, and negative data points.
-To change a color, always create a `CellsColor` instance and assign it to the relevant property. Do not assign a `System.Drawing.Color` directly to sparkline color properties — they expect the `CellsColor` type from `Aspose.Cells.Drawing`. The `SparklineGroups.Add` method itself returns a fully typed `SparklineGroup` object, so you can chain property assignments on the return value or store it in a local variable and customize it before saving.
+To change a color, always create a `CellsColor` instance and assign it to the relevant property. Do not assign a `System.Drawing.Color` directly to sparkline color properties — they expect the `CellsColor` type from `Aspose.Cells`. The `SparklineGroups.Add` method returns the index of the newly added group, so fetch the group with `worksheet.SparklineGroups[index]` before customizing it.
 
 ## Related Articles
 - [Convert Sparkline to Image and HTML in Aspose.Cells for .NET](/cells/net/convert-sparkline-to-image-and-html/)

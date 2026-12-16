@@ -1,8 +1,8 @@
 ---
-title: Aspose.Cells for C++'ta Değer Alanları
-description: Aspose.Cells for C++ kullanarak bir pivot tablonun veri bölgesine temel alanlar eklemeyi, PivotField.Function ile özetleme fonksiyonunu değiştirmeyi ve değer alanını Satır veya Sütun eksenine yerleştirmeyi öğrenin.
+title: Aspose.Cells for C++ ile Özet Tablosu Değer Alanlarını Yönetme
+description: Aspose.Cells for C++ kullanarak bir özet tablonun veri bölgesine temel alanların nasıl eklendiğini, özet işlevinin PivotField.Function ile nasıl değiştirildiğini ve değer alanının Satır veya Sütun eksenine nasıl yerleştirildiğini öğrenin.
 linktitle: Değer Alanları
-keywords: Aspose.Cells, C++, pivot tablo, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Sum, Average
+keywords: Aspose.Cells, C++, özet tablo, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /tr/cpp/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Veri Bölgesine Alan Ekleme
-Bir temel alanı veri (değer) bölgesine eklemek, pivot tablonun kaynak verilerinizi nasıl topladığını şekillendirmedeki ilk adımdır. Aspose.Cells, `PivotFieldType.Data` sabitini ve kaynak sütun adını kabul eden bir aşırı yükleme olan `PivotTable.AddFieldToArea(PivotFieldType, string)` yöntemini sunar. Bir alan veri bölgesine eklendikten sonra API, onu alanların eklenme sırasıyla `PivotTable.DataFields` koleksiyonu aracılığıyla sunar. Varsayılan olarak, sayısal bir kaynak sütun `ConsolidationFunction.Sum` ile özetlenirken, sayısal olmayan bir sütun varsayılan olarak `Count` olur.
+Bir temel alanı veri (değer) bölgesine eklemek, kaynak verilerin özet tabloda nasıl toplulaştırılacağını belirlemenin ilk adımıdır. Aspose.Cells, `PivotFieldType::Data` sabitini ve kaynak sütunun adını kabul eden `PivotTable.AddFieldToArea(PivotFieldType, const U16String&)` aşırı yüklemesini sunar. Bir alan veri bölgesine eklendiğinde, API bu alanı, alanların eklenme sırasına göre `PivotTable.GetDataFields()` koleksiyonu üzerinden sunar. Varsayılan olarak, sayısal bir kaynak sütun `ConsolidationFunction.Sum` ile özetlenir; sayısal olmayan bir sütunda ise `Count` kullanılır.
 
 ```cpp
 #include "Aspose.Cells.h"
@@ -74,35 +74,28 @@ int main() {
 }
 ```
 
-## Özetleme Fonksiyonunu Değiştirme
-Veri bölgesine yerleştirilen her alan dahili olarak bir `PivotField` örneği olarak sarmalanır ve onun `Function` özelliği `ConsolidationFunction` enum'undan bir değer döndürür. Aynı `Function` ayarlayıcısı, `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` ve `Varp` dahil mevcut toplamalar arasında geçiş yapmanıza olanak tanır.
+## Özet İşlevini Değiştirme
+Bir alan veri bölgesinde bulunduğunda, Aspose.Cells bu alanı `PivotTable.GetDataFields()` koleksiyonundaki `PivotField` nesnesi aracılığıyla sunar. Her `PivotField`, `ConsolidationFunction` türünde bir `Function` ayarına sahiptir; bu ayar `GetFunction()` ile okunur, `SetFunction(...)` ile yazılır ve alanın dayandığı değerlere uygulanan toplulaştırmayı denetler. `ConsolidationFunction`, `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` ve `Varp` üyelerinden oluşan bir enum'dur; ilk altısı gerçek dünyadaki kullanım senaryolarının büyük çoğunluğunu karşılar, son dördü ise varyans analizinde yararlı olan istatistiksel toplulaştırmalardır.
 
 {{% alert color="primary" %}}
-`Function` özelliğini değiştirmek yalnızca toplamayı etkiler, kaynak sütun değişmez.
-Bu nedenle tek bir pivot içinde, bir veri alanını `Sum` olarak bırakırken aynı kaynak sütunu hedefleyen ancak `Count` veya `Average` kullanan ikinci bir veri alanı ekleyebilirsiniz.
+`Function` değerini değiştirmek yalnızca toplulaştırmayı etkiler; kaynak sütun ile özet tablonun satır/sütun yapısı değiştirilmez. Mevcut bir veri alanının toplulaştırmasını değiştirmek için `pivotTable.GetDataFields().Get(i).SetFunction(ConsolidationFunction::<X>)` çağırın, ardından özet tabloyu yeniden hesaplamak için `pivotTable.CalculateData()` çağırın.
 {{% /alert %}}
 
 ```cpp
 #include "Aspose.Cells.h"
-
 using namespace Aspose::Cells;
-
 int main() {
     Aspose::Cells::Startup();
-
     Workbook wb;
     Worksheet worksheet = wb.GetWorksheets().Get(0);
     worksheet.SetName(u"Data");
-
     worksheet.GetCells().Get(0, 0).PutValue(u"Category");
     worksheet.GetCells().Get(0, 1).PutValue(u"Item");
     worksheet.GetCells().Get(0, 2).PutValue(u"Year");
     worksheet.GetCells().Get(0, 3).PutValue(u"Amount");
-
     U16String items[] = { u"Apple", u"Apple", u"Banana", u"Banana", u"Carrot", u"Carrot", u"Daikon", u"Daikon" };
     int years[] = { 2020, 2021, 2020, 2021, 2020, 2021, 2020, 2021 };
     int amounts[] = { 100, 150, 80, 90, 50, 60, 40, 45 };
-
     for (int i = 1; i <= 8; i++) {
         for (int j = 0; j <= 3; j++) {
             if (j == 0) {
@@ -116,55 +109,42 @@ int main() {
             }
         }
     }
-
     PivotTable pivotTable = worksheet.GetPivotTables().Add(u"A1:D9", 2, 5);
-
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Category");
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Item");
     pivotTable.AddFieldToArea(PivotFieldType::Column, u"Year");
-
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
-
     PivotField countField = pivotTable.GetDataFields().Get(1);
     countField.SetFunction(ConsolidationFunction::Count);
-
     pivotTable.CalculateData();
-
     wb.Save(u"output_function.xlsx");
-
     Aspose::Cells::Cleanup();
     return 0;
 }
 ```
 
 ## Değer Alanlarını Satır veya Sütun Eksenine Yerleştirme
-Bir pivot tablo iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.ValuesField` adında ek bir sanal alan sunar. Bu sanal alan, veri bölgesinde bulunan her veri alanının toplamını temsil eder. Onu temel bir pivot alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz; bu, birden çok ölçümü yan yana düzenlemek için kullanışlıdır.
+Bir özet tablo iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.GetValuesField()` adlı ek bir sanal alan sunar. Bu sanal alan, veri bölgesinde bulunan tüm veri alanlarının toplulaştırmasını temsil eder. Bunu temel bir özet tablo alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz; bu yaklaşım, birden fazla ölçütün yan yana yerleştirilmesinde kullanışlıdır.
 
 {{% alert color="primary" %}}
-Hiç değer alanı yoksa veya yalnızca bir tane varsa `PivotTable.ValuesField` çalışmaz.
-Aşağıdaki senaryolar, aynı pivot yapısı üzerinde yukarıda açıklanan her yeteneği gösteren üç uçtan uca örneği ele alır.
+`PivotTable.GetValuesField()`, değer alanı yoksa veya yalnızca bir değer alanı varsa çalışmaz.
 {{% /alert %}}
 
 ```cpp
 #include "Aspose.Cells.h"
 #include <vector>
-
 using namespace Aspose::Cells;
-
 int main() {
     Aspose::Cells::Startup();
-
     Workbook workbook;
     Worksheet worksheet = workbook.GetWorksheets().Get(0);
     worksheet.SetName(u"Data");
-
     Cells cells = worksheet.GetCells();
     cells.Get(0, 0).PutValue(U16String("Category"));
     cells.Get(0, 1).PutValue(U16String("Item"));
     cells.Get(0, 2).PutValue(U16String("Year"));
     cells.Get(0, 3).PutValue(U16String("Amount"));
-
     std::vector<U16String> categories = {
         U16String("Fruit"), U16String("Fruit"), U16String("Fruit"), U16String("Fruit"),
         U16String("Vegetable"), U16String("Vegetable"), U16String("Vegetable"), U16String("Vegetable")
@@ -175,7 +155,6 @@ int main() {
     };
     int years[8] = { 2020, 2021, 2020, 2021, 2020, 2021, 2020, 2021 };
     int amounts[8] = { 100, 150, 80, 90, 50, 60, 40, 45 };
-
     for (int i = 1; i <= 8; i++) {
         for (int j = 0; j <= 3; j++) {
             if (j == 0) cells.Get(i, j).PutValue(categories[i - 1]);
@@ -184,22 +163,16 @@ int main() {
             else cells.Get(i, j).PutValue(amounts[i - 1]);
         }
     }
-
     PivotTable pivotTable = worksheet.GetPivotTables().Add(u"A1:D9", 2, 5);
-
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Category");
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Item");
     pivotTable.AddFieldToArea(PivotFieldType::Column, u"Year");
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
-
     pivotTable.GetDataFields().Get(1).SetFunction(ConsolidationFunction::Count);
-
     pivotTable.AddFieldToArea(PivotFieldType::Column, pivotTable.GetValuesField().GetName());
-
     pivotTable.CalculateData();
     workbook.Save(u"output_plot.xlsx");
-
     Aspose::Cells::Cleanup();
     return 0;
 }

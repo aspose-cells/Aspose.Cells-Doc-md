@@ -87,7 +87,6 @@ Il flusso seguente descrive come eseguire il rendering di un array in un'unica c
 ```java
 import com.aspose.cells.*;
 import java.util.*;
-
 public class CodeRunner {
     // The bean must be public and expose a getter; public fields bind nothing
     public static class Product {
@@ -95,7 +94,6 @@ public class CodeRunner {
         public String[] getTags() { return tags; }
         public void setTags(String[] tags) { this.tags = tags; }
     }
-
     public static void main(String[] args) throws Exception {
         Product product = new Product();
         product.setTags(new String[] { "C#", "Aspose", "SmartMarker", "Excel" });
@@ -124,14 +122,12 @@ C#,Aspose,SmartMarker,Excel
 ```java
 import com.aspose.cells.*;
 import java.util.*;
-
 public class CodeRunner {
     public static class Student {
         private String[] scores;
         public String[] getScores() { return scores; }
         public void setScores(String[] scores) { this.scores = scores; }
     }
-
     public static void main(String[] args) throws Exception {
         Student student = new Student();
         student.setScores(new String[] { "95", "88", "76", "100", "67" });
@@ -164,14 +160,12 @@ Mantenere in Java la proprietà dell'array come `String[]`. Una proprietà `int[
 ```java
 import com.aspose.cells.*;
 import java.util.*;
-
 public class CodeRunner {
     public static class Order {
         private String[] items;
         public String[] getItems() { return items; }
         public void setItems(String[] items) { this.items = items; }
     }
-
     public static void main(String[] args) throws Exception {
         Order order = new Order();
         order.setItems(new String[] { "Apple", "Banana", "Cherry", "Date" });

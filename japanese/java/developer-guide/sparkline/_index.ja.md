@@ -1,6 +1,6 @@
 ---
 title: Aspose.Cells for Java のスパークライン
-linktitle: Aspose.Cells for Java のスパークライン
+linktitle: スパークライン
 description: Aspose.Cells は、ワークシートセル内に配置するミニチュアチャートであるスパークラインの作成に対応した、スプレッドシートファイルを扱うための Java ライブラリです。本記事では、Aspose.Cells ライブラリを使用して、折れ線、縦棒、勝敗のスパークラインを追加しカスタマイズする方法を説明します。
 keywords: Aspose.Cells, Java ライブラリ, スプレッドシート, スパークライン, 折れ線スパークライン, 縦棒スパークライン, 勝敗スパークライン, SparklineGroup, SparklineType
 type: docs
@@ -16,7 +16,7 @@ Aspose.Cells はワークシートセル内でのスパークライン作成を�
 
 ## **はじめに**
 スパークラインはセル内に表示される小さなチャートで、完全なチャートほどのスペースを取らずに、行や列のデータの隣に簡単な傾向を示したい場合に役立ちます。Excel は **折れ線**、**縦棒**、**勝敗** という 3 種類のスパークラインをサポートしています。Aspose.Cells も `Aspose.Cells.Charts` 名前空間にある `SparklineGroup` および `SparklineGroupCollection` API によってこの機能を提供します。
-Aspose.Cells では、追加するすべてのスパークラインが `worksheet.getSparklineGroups().add(...)` を通じて作成され、`SparklineGroup` オブジェクトが返されます。その後、そのオブジェクトを使用してスパークラインの種類、データ範囲、配置先セル、線の色や線の太さ、マーカー、高値/安値ポイントインジケーターなどの視覚的なプロパティを設定できます。
+Aspose.Cells では、追加するすべてのスパークラインが `worksheet.getSparklineGroups().add(...)` を通じて作成され、新しく追加されたグループのインデックスを返します。グループ自体は `worksheet.getSparklineGroups().get(index)` で取得します。その後、そのオブジェクトを使用してスパークラインの種類、データ範囲、配置先セル、線の色や線の太さ、マーカー、高値/安値ポイントインジケーターなどの視覚的なプロパティを設定できます。
 本記事では、Aspose.Cells でサポートされている 3 種類のスパークライン — **折れ線**、**縦棒**、**勝敗** — のそれぞれについて、追加方法、色のカスタマイズ方法、そして結果として得られるワークブックの保存方法を順に説明します。
 
 ## **折れ線スパークライン**
@@ -25,7 +25,7 @@ Aspose.Cells では、追加するすべてのスパークラインが `workshee
 2. 視覚化したい値を用いて、ソースデータの行（例えば 1 行目の A 列から E 列）を埋めます。
 3. スパークラインが描画される配置先セルを記述する `CellArea` を作成します。
 4. `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)` を呼び出します。3 番目の引数である `false` は、データ範囲が縦方向（列）ではなく横方向（行）であることを Aspose.Cells に伝えます。
-5. 必要に応じて、返された `SparklineGroup` をカスタマイズします。折れ線スパークラインの場合、`group.getLine().setColor(...)`（`Aspose.Cells.Drawing` の `CellsColor` を引数に取ります）を使用して線の色を設定したり、線の太さを調整したり、高値/安値ポイントのマーカーを切り替えたりできます。
+5. 必要に応じて、返された `SparklineGroup` をカスタマイズします。折れ線スパークラインの場合、`group.setSeriesColor(...)`（`workbook.createCellsColor()` で作成した `CellsColor` を指定します）で線の色を設定し、`group.setLineWeight(...)` で線の太さを調整し、高値/安値ポイントのマーカーを切り替えられます。
 6. ワークブックを保存します。
 次の例では、ワークブックを作成し、セル A1 から E1 に値 5、-3、8、-2、6 を書き込んで、それらの値をトレースする折れ線スパークラインをセル F1 に追加します。また、線の色を赤にカスタマイズし、高値および安値のポイントにマーカーを有効化しています。
 
@@ -48,7 +48,7 @@ dest.EndColumn = 5;
 dest.StartRow = 0;      // row 1 (0-indexed)
 dest.EndRow = 0;
 // Step 4: Add a Line sparkline from A1:E1 into F1
-// SparklineGroups.add returns the index of the newly added group
+// getSparklineGroups().add returns the index of the newly added group
 int index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(index);
 // Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -66,6 +66,7 @@ workbook.save("output_line.xlsx");
 縦棒スパークラインは、各データ点を縦の棒として描画します。そのため、値の大きさが意味を持つデータ（たとえば月次の売上数値や件数）の表示に適しています。Aspose.Cells では、`add` メソッドに `SparklineType.COLUMN` を渡すことで縦棒スパークラインを作成します。
 手順は折れ線スパークラインの例と同じです。
 1. 新しい `Workbook` を作成し、最初のワークシートにアクセスします。
+2. 視覚化したい値を用いて、ソースデータの行（例えば 1 行目の A 列から E 列）を埋めます。
 3. 配置先セルを記述する `CellArea` を作成します。
 4. `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)` を呼び出します。
 5. 必要に応じて、結果として得られた `SparklineGroup` をカスタマイズします。例えば、`group.getType()` を設定して種類を確認したり、棒の色を調整したりできます。
@@ -90,7 +91,7 @@ dest.EndRow = 0;
 // Add a Column sparkline to the destination cell
 int idx = worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(idx);
-// Confirm the sparkline type by reading group.Type
+// Confirm the sparkline type by reading group.getType()
 System.out.println("Sparkline Type added: " + group.getType());
 // Save the workbook
 workbook.save("output_column.xlsx");
@@ -152,7 +153,7 @@ workbook.save("output_winloss.xlsx");
 System.out.println("Workbook saved successfully: output_winloss.xlsx");
 ```
 
-## **3 種類のスパークラインをまとめて使用する**
+## **3 種類のスパークラインの組み合わせ**
 次の総合的な例では、単一のワークブックを作成し、1 行目に値 5、-3、8、-2、6 を書き込み、続いてセル F1、F2、F3 に 3 つのスパークライングループ（それぞれ異なる種類）を追加します。これにより、生成されたファイルが 3 種類のスパークラインスタイルを一度に示すようになります。
 
 ```java
@@ -197,10 +198,10 @@ workbook.save("output_all.xlsx");
 ## **スパークラインの外観をカスタマイズする**
 `SparklineGroup` が作成されて `worksheet.getSparklineGroups()` に追加された後は、ワークブックを保存する前にそのいくつかの視覚的なプロパティを読み取ったり変更したりできます。最も一般的にカスタマイズされるプロパティは以下のとおりです。
 - **`group.getType()`** — `SparklineType`（LINE、COLUMN、または STACKED）。グループは追加時に設定されますが、読み戻して確認することができます。
-- **`group.getLine().setColor(...)`** — 線の色。`workbook.createCellsColor()` を通じて作成された `CellsColor` として表現されます。これは折れ線スパークラインの線の色を設定するためのプロパティです。
-- **`group.getLine().setWeight(...)`** — 線の太さ（ポイント単位）。値が大きいほど線が太くなります。
+- **`group.setSeriesColor(...)`** — 系列の色。`workbook.createCellsColor()` を通じて作成された `CellsColor` として表現されます。これは折れ線スパークラインの線の色を設定するためのプロパティです。
+- **`group.setLineWeight(...)`** — 線の太さ（ポイント単位）。値が大きいほど線が太くなります。
 - **高値/安値ポイントのマーカー** — 最高および最低のデータ点に小さなマーカーを表示するフラグ。極端な値を強調するのに役立ちます。
 - **最初/最後/負のポイントのマーカー** — 最初、最後、および負のデータ点にマーカーを表示するフラグ。
-色を変更するには、必ず `CellsColor` インスタンスを作成して該当するプロパティに割り当ててください。スパークラインの色プロパティに `java.awt.Color` を直接代入しないでください。それらは `Aspose.Cells.Drawing` の `CellsColor` 型を期待します。`add` メソッド自体は完全な型付けされた `SparklineGroup` オブジェクトを返すため、戻り値に対してプロパティの代入をチェーンしたり、ローカル変数に保存して保存前にカスタマイズしたりできます。
+色を変更するには、必ず `CellsColor` インスタンスを作成して該当するプロパティに割り当ててください。スパークラインの色プロパティに `java.awt.Color` を直接代入しないでください。それらは `com.aspose.cells` の `CellsColor` 型を期待します。`add` メソッドは新しく追加されたグループのインデックスを返すため、カスタマイズする前に `worksheet.getSparklineGroups().get(index)` でグループを取得してください。
 
 {{< app/cells/assistant language="java" >}}

@@ -35,7 +35,6 @@ Aspose.Cells предоставляет многоуровневый API обн�
 ```python
 import jpype
 from asposecells.api import Workbook
-
 workbook = Workbook("input.xlsx")
 workbook.refreshAll()
 workbook.save("output.xlsx")

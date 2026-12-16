@@ -34,7 +34,6 @@ Yalnızca çalışma kitabındaki tüm Pivot Tablolarını yenileyen en kısa ko
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook("input.xlsx")
 workbook.refresh_all()
 workbook.save("output.xlsx")

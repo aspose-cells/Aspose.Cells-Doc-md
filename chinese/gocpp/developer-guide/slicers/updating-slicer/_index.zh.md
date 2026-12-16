@@ -28,32 +28,24 @@ keywords: Aspose.Cells Go via C++ 更新切片器，Go 如何更改切片器，�
 
 ```go
 package main
-
 import (
     "fmt"
-
     . "github.com/aspose-cells/aspose-cells-go-cpp/v26"
 )
-
 func main() {
     // Load sample Excel file containing slicer.
     wb, _ := NewWorkbook_String("sampleUpdatingSlicer.xlsx")
-
     // Access first worksheet.
     wss, _ := wb.GetWorksheets()
     ws, _ := wss.Get_Int(0)
-
     // Access the first slicer inside the slicer collection.
     slicers, _ := ws.GetSlicers()
     slicer, _ := slicers.Get_Int(0)
-
     // Select only "Blue" and "Pink"; the linked pivot table or table
     // is recalculated directly from the filter items.
     slicer.SelectItems([]string{ "Blue", "Pink" }, false)
-
     // Save the modified workbook.
     wb.Save_String("out.xlsx")
-
     fmt.Println("Slicer updated and workbook saved successfully!")
 }
 ```

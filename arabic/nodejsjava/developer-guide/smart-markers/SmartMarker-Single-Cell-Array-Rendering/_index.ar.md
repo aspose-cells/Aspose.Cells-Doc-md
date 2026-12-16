@@ -86,7 +86,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get("A1").putValue("Tags");
@@ -111,7 +110,6 @@ C#,Aspose,SmartMarker,Excel
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get("A1").putValue("Scores");
@@ -140,7 +138,6 @@ workbook.save("output-array-numeric.xlsx");
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const cells = workbook.getWorksheets().get(0).getCells();
 // Column B: default marker — values spread vertically down the column

@@ -1,8 +1,8 @@
 ---
-title: Aspose.Cells for Java の値フィールド
-description: ピボットテーブルのデータ領域にベースフィールドを追加し、PivotField.Function で集計関数を変更し、Row または Column 軸に値フィールドをプロットする方法を Aspose.Cells for Java で学びます。
-linktitle: Aspose.Cells for Java の値フィールド
-keywords: Aspose.Cells, Java, ピボットテーブル, 値フィールド, PivotField, PivotField.Function, データフィールド, PivotTable.ValuesField, Sum, Average
+title: Aspose.Cells for Java でピボットテーブルの値フィールドを管理する
+description: Aspose.Cells for Java で、ピボットテーブルのデータ領域に基本フィールドを追加する方法、PivotField.Function を使用して集計関数を変更する方法、値フィールドを行または列の軸に配置する方法を学習します。
+linktitle: 値フィールド
+keywords: Aspose.Cells, Java, ピボットテーブル, 値フィールド, PivotField, PivotField.Function, データフィールド, PivotTable.ValuesField, 合計, 平均
 type: docs
 weight: 230
 url: /ja/java/manage-value-fields/
@@ -10,8 +10,8 @@ ai_search_scope: cells_java
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## データ領域へのフィールドの追加
-データ(値)領域にベースフィールドを追加することは、ピボットテーブルがソースデータを集計する方法を形作る最初のステップです。Aspose.Cells は `PivotTable.addFieldToArea(PivotFieldType, String)` を提供しており、定数 `PivotFieldType.DATA` とソース列名を受け取るオーバーロードを使用できます。フィールドがデータ領域に追加されると、API はそれを `PivotTable.getDataFields()` コレクションを通じて、フィールドが追加された順に公開します。デフォルトでは、数値ソース列は `ConsolidationFunction.SUM` で集計され、非数値列のデフォルトは `COUNT` となります。
+## データ領域にフィールドを追加する
+データ（値）領域に基本フィールドを追加することは、ピボットテーブルでソースデータを集計する方法を設定する最初の手順です。Aspose.Cells は `PivotTable.addFieldToArea(PivotFieldType, String)` を公開しています。このオーバーロードは、定数 `PivotFieldType.DATA` とソース列名を受け取ります。フィールドをデータ領域に追加すると、そのフィールドは `PivotTable.getDataFields()` コレクションから、フィールドを追加した順序で取得できます。デフォルトでは、数値型のソース列は `ConsolidationFunction.SUM` で集計され、数値型以外の列は既定で `COUNT` になります。
 
 ```java
 import com.aspose.cells.*;
@@ -66,12 +66,11 @@ pivotTable.calculateData();
 workbook.save("output_drag.xlsx");
 ```
 
-## 集計関数の変更
-データ領域に配置された各フィールドは内部的に `PivotField` インスタンスとしてラップされ、その `getFunction()` プロパティは `ConsolidationFunction` 列挙型の値を返します。同じ `setFunction(...)` セッターを使用すると、`SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STD_DEV`、`STD_DEVP`、`VAR`、`VARP` などの利用可能な集計関数を切り替えることができます。
+## 集計関数を変更する
+フィールドをデータ領域に追加すると、Aspose.Cells では `PivotTable.getDataFields()` の `PivotField` オブジェクトを通じて、そのフィールドにアクセスできます。各 `PivotField` には、`ConsolidationFunction` 型の `Function` プロパティがあり、`getFunction()` で読み取り、`setFunction(...)` で書き込みできます。この設定は、そのフィールドが参照する値に適用される集計方法を制御します。`ConsolidationFunction` は、`SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STD_DEV`、`STD_DEVP`、`VAR`、`VARP` をメンバーとする列挙型です。最初の 6 つは、実務上の使用例の大半をカバーし、最後の 4 つは、分散分析に有用な統計集計です。
 
 {{% alert color="primary" %}}
-`Function` の変更は集計にのみ影響し、ソース列は変更されません。
-そのため、1 つのデータフィールドを `SUM` のままにして、同じソース列を対象とするが `COUNT` または `AVERAGE` を使用する 2 番目のデータフィールドを追加することも、すべて単一のピボット内で行うことができます。
+`Function` を変更しても、影響を受けるのは集計結果だけです。ソース列とピボットテーブルの行および列の構成は変更されません。既存のデータフィールドの集計方法を変更するには、`pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` を呼び出し、その後 `pivotTable.calculateData()` を呼び出してピボットテーブルを再描画します。
 {{% /alert %}}
 
 ```java
@@ -110,12 +109,11 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## 値フィールドの Row または Column 軸へのプロット
-ピボットテーブルに 2 つ以上のデータフィールドが含まれる場合、Aspose.Cells は `PivotTable.getValuesField()` という追加の仮想フィールドを公開します。この仮想フィールドは、データ領域に存在するすべてのデータフィールドの集計を表します。これをベースピボットフィールドとして Row または Column 領域にドラッグすることができ、複数のメジャーを並べてレイアウトする場合に便利です。
+## 値フィールドを行または列の軸に配置する
+ピボットテーブルに 2 つ以上のデータフィールドが含まれる場合、Aspose.Cells は `PivotTable.getValuesField()` という追加の仮想フィールドを公開します。この仮想フィールドは、データ領域にあるすべてのデータフィールドの集計を表します。基本ピボットフィールドとして行領域または列領域にドラッグでき、複数の指標を並べて表示する場合に便利です。
 
 {{% alert color="primary" %}}
-値フィールドが存在しないか 1 つしかない場合、`PivotTable.getValuesField()` は機能しません。
-以下のシナリオでは、上記で説明した各機能を同じピボット構造に対して実証する 3 つのエンドツーエンドの例を紹介します。
+値フィールドがない場合、または値フィールドが 1 つしかない場合は、`PivotTable.getValuesField()` を使用できません。
 {{% /alert %}}
 
 ```java

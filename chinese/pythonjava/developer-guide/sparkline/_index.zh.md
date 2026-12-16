@@ -16,7 +16,7 @@ Aspose.Cells 支持在工作表单元格内创建迷你图。迷你图是适合�
 
 ## **简介**
 迷你图是单元格内的小型图表，当您希望在数据行或列旁边显示快速趋势而又不占用完整图表的空间时，它们非常有用。Excel 支持三种迷你图：**折线**、**柱形**和**盈亏**。Aspose.Cells 通过 `Aspose.Cells.Charts` 命名空间中的 `SparklineGroup` 和 `SparklineGroupCollection` API 提供同样的功能。
-在 Aspose.Cells 中，您添加的每个迷你图都是通过 `worksheet.getSparklineGroups().add(...)` 创建的，该方法会返回一个 `SparklineGroup` 对象。然后您可以使用该对象设置迷你图类型、数据区域、目标单元格以及视觉属性，如线条颜色、线条粗细、标记和最高/最低点指示器。
+在 Aspose.Cells 中，您添加的每个迷你图都是通过 `worksheet.getSparklineGroups().add(...)` 创建的，该方法返回新增分组的索引。分组本身通过 `worksheet.getSparklineGroups().get(index)` 获取。然后您可以使用该对象设置迷你图类型、数据区域、目标单元格以及视觉属性，如线条颜色、线条粗细、标记和最高/最低点指示器。
 本文将逐一介绍 Aspose.Cells 支持的三种迷你图类型——**折线**、**柱形**和**盈亏**——并展示如何添加它们、自定义颜色以及保存生成的工作簿。
 
 ## **折线迷你图**
@@ -25,7 +25,7 @@ Aspose.Cells 支持在工作表单元格内创建迷你图。迷你图是适合�
 2. 在一行源数据（例如第 1 行的 A 到 E 列）中填充您希望可视化的值。
 3. 构建一个 `CellArea` 来描述将绘制迷你图的目标单元格。
 4. 调用 `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)`。第三个参数 `false` 告诉 Aspose.Cells 数据区域是水平方向（一行），而不是垂直方向（一列）。
-5. 根据需要自定义返回的 `SparklineGroup`。对于折线迷你图，您可以使用 `group.getLine().getColor()` 设置线条颜色（该方法期望来自 `Aspose.Cells.Drawing` 的 `CellsColor`），调整线条粗细，并切换最高/最低点标记。
+5. 根据需要自定义返回的 `SparklineGroup`。对于折线迷你图，您可以使用 `group.setSeriesColor(...)`（需要一个通过 `workbook.createCellsColor()` 创建的 `CellsColor`）设置线条颜色，使用 `group.setLineWeight(...)` 调整线宽，并切换最高/最低点标记。
 6. 保存工作簿。
 下面的示例创建一个工作簿，将值 5、-3、8、-2、6 写入单元格 A1 到 E1，并在单元格 F1 中添加一条折线迷你图以描绘这些值。它还将线条颜色自定义为红色，并启用最高点和最低点的标记。
 
@@ -53,7 +53,7 @@ dest.EndColumn = 5
 dest.StartRow = 0     # row 1 (0-indexed)
 dest.EndRow = 0
 # Step 4: Add a Line sparkline from A1:E1 into F1
-# SparklineGroups.add returns the index of the newly added group
+# getSparklineGroups().add returns the index of the newly added group
 index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", False, dest)
 group = worksheet.getSparklineGroups().get(index)
 # Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -72,6 +72,7 @@ jpype.shutdownJVM()
 柱形迷你图将每个数据点渲染为一个垂直条形。这使得它非常适合数据幅度有意义的场景，例如月度销售数字或计数。在 Aspose.Cells 中，通过将 `SparklineType.COLUMN` 传递给 `add` 方法来创建柱形迷你图。
 其步骤与折线迷你图示例类似：
 1. 创建一个新的 `Workbook` 并访问第一个工作表。
+2. 在一行源数据（例如第 1 行的 A 到 E 列）中填充您希望可视化的值。
 3. 构建一个 `CellArea` 来描述目标单元格。
 4. 调用 `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)`。
 5. 根据需要自定义返回的 `SparklineGroup`——例如通过设置 `group.getType()` 来确认类型，或者调整柱形颜色。
@@ -100,7 +101,7 @@ dest.EndRow = 0
 idx = worksheet.getSparklineGroups().add(
     SparklineType.COLUMN, "A1:E1", False, dest)
 group = worksheet.getSparklineGroups().get(idx)
-# Step 5: Confirm the sparkline type by reading group.Type
+# Step 5: Confirm the sparkline type by reading group.getType()
 print("Sparkline Type added: " + str(group.getType()))
 # Step 6: Save the workbook
 workbook.save("output_column.xlsx")
@@ -236,10 +237,10 @@ jpype.shutdownJVM()
 ## **自定义迷你图外观**
 创建 `SparklineGroup` 并将其添加到 `worksheet.getSparklineGroups()` 后，您可以在保存工作簿之前读取或修改其多个视觉属性。最常自定义的属性包括：
 - **`group.getType()`** —— `SparklineType` 枚举（LINE、COLUMN 或 STACKED）。该属性在添加组时设置，但您可以读回它以确认。
-- **`group.getLine().getColor()`** —— 线条颜色，以通过 `workbook.createCellsColor()` 创建的 `CellsColor` 表示。这是用于折线迷你图描边颜色的属性。
-- **`group.getLine().getWeight()`** —— 以磅为单位的线条粗细。值越大，线条越粗。
+- **`group.setSeriesColor(...)`** —— 系列颜色，以通过 `workbook.createCellsColor()` 创建的 `CellsColor` 表示。这是用于折线迷你图描边颜色的属性。
+- **`group.setLineWeight(...)`** —— 以磅为单位的线条粗细。值越大，线条越粗。
 - **最高/最低点标记** —— 用于在最高和最低数据点上打开小标记的标志，可用于突出极值。
 - **首点/末点/负点标记** —— 用于在第一个、最后一个和负数据点上切换标记的标志。
-要更改颜色，请始终创建 `CellsColor` 实例并将其分配给相关属性。不要直接将 `java.awt.Color` 分配给迷你图颜色属性——它们期望来自 `Aspose.Cells.Drawing` 的 `CellsColor` 类型。`add` 方法本身返回完全类型化的 `SparklineGroup` 对象，因此您可以在返回值上链式分配属性，或将其存储在局部变量中，在保存之前进行自定义。
+要更改颜色，请始终创建 `CellsColor` 实例并将其分配给相关属性。不要直接将 `java.awt.Color` 分配给迷你图颜色属性——它们期望来自 `com.aspose.cells` 的 `CellsColor` 类型。`add` 方法返回新增分组的索引，因此在自定义之前先通过 `worksheet.getSparklineGroups().get(index)` 获取该分组。
 
 {{< app/cells/assistant language="python" >}}

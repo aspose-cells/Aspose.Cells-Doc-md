@@ -35,7 +35,6 @@ Si solo necesita el código más breve posible que actualice cada tabla dinámic
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

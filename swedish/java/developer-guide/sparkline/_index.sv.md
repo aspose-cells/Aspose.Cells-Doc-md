@@ -16,7 +16,7 @@ Aspose.Cells stöder skapande av sparklines i kalkylbladsceller. Sparklines är 
 
 ## **Introduktion**
 Sparklines är små diagram i celler som är användbara när du vill visa en snabb trend intill en rad eller kolumn med data utan att ta upp utrymme för ett helt diagram. Excel stöder tre typer av sparklines: **linje**, **kolumn** och **vinst/förlust**. Aspose.Cells speglar denna funktionalitet via API:erna `SparklineGroup` och `SparklineGroupCollection` som finns i namnrymden `Aspose.Cells.Charts`.
-I Aspose.Cells skapas varje sparkline du lägger till via `worksheet.getSparklineGroups().add(...)`, som returnerar ett `SparklineGroup`-objekt. Du kan sedan använda det objektet för att ange sparkline-typ, dataområde, målcell samt visuella egenskaper som linjefärg, linjetjocklek, markörer och indikatorer för högsta/lägsta punkt.
+I Aspose.Cells skapas varje sparkline du lägger till via `worksheet.getSparklineGroups().add(...)`, vilket returnerar indexet för den nyligen tillagda gruppen. Själva gruppen hämtas med `worksheet.getSparklineGroups().get(index)`. Du kan sedan använda det objektet för att ange sparkline-typ, dataområde, målcell samt visuella egenskaper som linjefärg, linjetjocklek, markörer och indikatorer för högsta/lägsta punkt.
 Den här artikeln går igenom var och en av de tre sparkline-typer som stöds av Aspose.Cells — **Linje**, **Kolumn** och **Vinst/Förlust** — och visar hur man lägger till dem, anpassar deras färger och sparar den resulterande arbetsboken.
 
 ## **Linje-sparklines**
@@ -25,7 +25,7 @@ En linje-sparkline ritar en kontinuerlig linje genom datapunkterna i en serie, v
 2. Fyll i en rad med källdata (till exempel rad 1, kolumnerna A till E) med de värden du vill visualisera.
 3. Bygg en `CellArea` som beskriver målcellen där sparkline ska ritas.
 4. Anropa `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)`. Det tredje argumentet — `false` — anger att dataområdet är horisontellt (en rad), inte vertikalt (en kolumn).
-5. Anpassa eventuellt den returnerade `SparklineGroup`. För en linje-sparkline kan du ställa in linjefärgen med `group.getLine().setColor(...)` (som förväntar sig en `CellsColor` från `Aspose.Cells.Drawing`), justera linjetjockleken och växla markörer för högsta/lägsta punkt.
+5. Anpassa eventuellt den returnerade `SparklineGroup`. För en linje-sparkline kan du ställa in linjefärgen med `group.setSeriesColor(...)` (som förväntar sig ett `CellsColor` skapat via `workbook.createCellsColor()`), justera linjetjockleken med `group.setLineWeight(...)` och växla markörer för högsta/lägsta punkter.
 6. Spara arbetsboken.
 Följande exempel skapar en arbetsbok, skriver värdena 5, -3, 8, -2, 6 i cellerna A1 till E1 och lägger till en linje-sparkline i cell F1 som följer dessa värden. Det anpassar också linjefärgen till röd och aktiverar markörer för högsta och lägsta punkter.
 
@@ -48,7 +48,7 @@ dest.EndColumn = 5;
 dest.StartRow = 0;      // row 1 (0-indexed)
 dest.EndRow = 0;
 // Step 4: Add a Line sparkline from A1:E1 into F1
-// SparklineGroups.add returns the index of the newly added group
+// getSparklineGroups().add returns the index of the newly added group
 int index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(index);
 // Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -66,6 +66,7 @@ workbook.save("output_line.xlsx");
 En kolumn-sparkline återger varje datapunkt som en vertikal stapel. Detta gör den väl lämpad för data vars magnitud är meningsfull — till exempel månadsförsäljningssiffror eller antal. I Aspose.Cells skapar du en kolumn-sparkline genom att skicka `SparklineType.COLUMN` till metoden `add`.
 Proceduren speglar exemplet med linje-sparkline:
 1. Skapa en ny `Workbook` och hämta det första kalkylbladet.
+2. Fyll i en rad med källdata (till exempel rad 1, kolumnerna A till E) med de värden du vill visualisera.
 3. Bygg en `CellArea` som beskriver målcellen.
 4. Anropa `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)`.
 5. Anpassa eventuellt den resulterande `SparklineGroup` — till exempel genom att ställa in `group.getType()` för att bekräfta typen, eller genom att justera stapelfärgen.
@@ -90,7 +91,7 @@ dest.EndRow = 0;
 // Add a Column sparkline to the destination cell
 int idx = worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(idx);
-// Confirm the sparkline type by reading group.Type
+// Confirm the sparkline type by reading group.getType()
 System.out.println("Sparkline Type added: " + group.getType());
 // Save the workbook
 workbook.save("output_column.xlsx");
@@ -194,13 +195,13 @@ stackedGroup.setSeriesColor(stackedColor);
 workbook.save("output_all.xlsx");
 ```
 
-## **Anpassa sparklines utseende**
+## **Anpassa sparkline-utseende**
 När en `SparklineGroup` har skapats och lagts till i `worksheet.getSparklineGroups()` kan du läsa eller ändra flera av dess visuella egenskaper innan du sparar arbetsboken. De mest anpassade egenskaperna är:
 - **`group.getType()`** — `SparklineType` (LINE, COLUMN eller STACKED). Den ställs in när gruppen läggs till, men du kan läsa tillbaka den för att bekräfta.
-- **`group.getLine().setColor(...)`** — linjefärgen, uttryckt som en `CellsColor` skapad via `workbook.createCellsColor()`. Detta är egenskapen att använda för linjefärgen på en linje-sparkline.
-- **`group.getLine().setWeight(...)`** — linjetjockleken i punkter. Högre värden ger tjockare linjer.
+- **`group.setSeriesColor(...)`** — seriefärgen, uttryckt som en `CellsColor` skapad via `workbook.createCellsColor()`. Detta är egenskapen att använda för linjefärgen på en linje-sparkline.
+- **`group.setLineWeight(...)`** — linjetjockleken i punkter. Högre värden ger tjockare linjer.
 - **Markörer för högsta/lägsta punkt** — flaggor som aktiverar små markörer på den högsta och lägsta datapunkten, användbara för att betona extremvärden.
 - **Markörer för första/sista/negativa punkt** — flaggor som växlar markörer på den första, sista och negativa datapunkten.
-För att ändra en färg ska du alltid skapa en `CellsColor`-instans och tilldela den till den relevanta egenskapen. Tilldela inte en `java.awt.Color` direkt till sparkline-färgegenskaper — de förväntar sig `CellsColor`-typen från `Aspose.Cells.Drawing`. Metoden `add` returnerar själv ett fullt typat `SparklineGroup`-objekt, så du kan kedja egenskapstilldelningar på returvärdet eller lagra det i en lokal variabel och anpassa det innan du sparar.
+För att ändra en färg ska du alltid skapa en `CellsColor`-instans och tilldela den till den relevanta egenskapen. Tilldela inte en `java.awt.Color` direkt till sparkline-färgegenskaper — de förväntar sig `CellsColor`-typen från `com.aspose.cells`. Metoden `add` returnerar indexet för den nyligen tillagda gruppen, så hämta gruppen med `worksheet.getSparklineGroups().get(index)` innan du anpassar den.
 
 {{< app/cells/assistant language="java" >}}

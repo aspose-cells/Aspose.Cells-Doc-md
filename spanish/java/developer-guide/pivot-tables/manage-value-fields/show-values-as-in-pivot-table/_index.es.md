@@ -25,7 +25,6 @@ public class CodeRunner
     public void showValuesAs(PivotShowValuesAsType showValuesAsType, int baseField, int baseItem)
     {
     }
-
     public void showValuesAs(PivotShowValuesAsType showValuesAsType, String baseField, String baseItem)
     {
     }

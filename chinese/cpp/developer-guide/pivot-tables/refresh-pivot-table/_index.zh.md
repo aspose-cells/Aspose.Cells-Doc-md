@@ -35,7 +35,6 @@ Aspose.Cells 提供了一套分层刷新 API，允许您在不同级别上重新
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

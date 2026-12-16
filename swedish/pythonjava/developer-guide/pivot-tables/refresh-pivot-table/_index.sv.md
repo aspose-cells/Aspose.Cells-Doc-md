@@ -35,7 +35,6 @@ Om du bara behöver den kortaste möjliga kod som uppdaterar alla pivottabeller 
 ```python
 import jpype
 from asposecells.api import Workbook
-
 workbook = Workbook("input.xlsx")
 workbook.refreshAll()
 workbook.save("output.xlsx")

@@ -34,7 +34,6 @@ Wenn Sie nur den kürzestmöglichen Code benötigen, der jede Pivot-Tabelle in d
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook("input.xlsx")
 workbook.refresh_all()
 workbook.save("output.xlsx")

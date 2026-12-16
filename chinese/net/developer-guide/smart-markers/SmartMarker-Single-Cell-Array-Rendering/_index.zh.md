@@ -88,14 +88,12 @@ Aspose.Cells 中的智能标记是一项基于模板的功能，可使用 `&=Dat
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Product
     {
         public string[] Tags { get; set; }
     }
-
     static void Main()
     {
         Product product = new Product
@@ -128,14 +126,12 @@ C#,Aspose,SmartMarker,Excel
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Student
     {
         public int[] Scores { get; set; }
     }
-
     static void Main()
     {
         Student student = new Student
@@ -168,14 +164,12 @@ class Program
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Order
     {
         public string[] Items { get; set; }
     }
-
     static void Main()
     {
         Order order = new Order

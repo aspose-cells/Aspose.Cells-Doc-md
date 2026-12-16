@@ -21,7 +21,7 @@ No llame a `FormatConditionCollection.Add(CellArea cellArea, FormatConditionType
 {{% /alert %}}
 
 ## **Aplicar una Regla con un Alcance (de la Interfaz de Excel)**
-La primera forma posiciona la regla como lo hace la interfaz de usuario de Excel. Una celda de la tabla dinámica se identifica por sus coordenadas de hoja de cálculo basadas en cero, y un alcance `PivotConditionFormatScopeType` le indica an Aspose.Cells hasta dónde debe llegar la regla desde esa celda:
+La primera forma posiciona la regla como lo hace la interfaz de usuario de Excel. Una celda de la tabla dinámica se identifica por sus coordenadas de hoja de cálculo basadas en cero, y un alcance `PivotConditionFormatScopeType` le indica a Aspose.Cells hasta dónde debe llegar la regla desde esa celda:
 - `PivotConditionFormatScopeType.Data` – todas las celdas de valores que produce la tabla dinámica, incluidos los totales generales.  
 - `PivotConditionFormatScopeType.Field` – las celdas de valores que pertenecen al campo que identifica la celda, excluyendo los totales generales. La celda debe ser una celda de campo, como una etiqueta de fila de campo; pasar una celda de valor genera una excepción.  
 - `PivotConditionFormatScopeType.Selection` – solo las celdas de valores en la intersección que la celda selecciona, típicamente una única celda de valor.  

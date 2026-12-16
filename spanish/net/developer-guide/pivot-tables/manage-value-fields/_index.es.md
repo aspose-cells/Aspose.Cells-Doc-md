@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Agregar un campo al área de datos
-Agregar un campo base a la región de datos (valores) es el primer paso para definir cómo una tabla dinámica agrega los datos de origen. Aspose.Cells expone `PivotTable.AddFieldToArea(PivotFieldType, string)`, una sobrecarga que acepta la constante `PivotFieldType.Data` y el nombre de la columna de origen. Una vez que un campo se agrega a la región de datos, la API lo expone a través de la colección `PivotTable.DataFields`, en el orden en que se agregaron los campos. De forma predeterminada, una columna de origen numérica se resume con `ConsolidationFunction.Sum`, mientras que una columna no numérica utiliza `Count` por defecto.
+Agregar un campo base a el área de datos (valores) es el primer paso para definir cómo una tabla dinámica agrega los datos de origen. Aspose.Cells expone `PivotTable.AddFieldToArea(PivotFieldType, string)`, una sobrecarga que acepta la constante `PivotFieldType.Data` y el nombre de la columna de origen. Una vez que un campo se agrega a el área de datos, la API lo expone a través de la colección `PivotTable.DataFields`, en el orden en que se agregaron los campos. De forma predeterminada, una columna de origen numérica se resume con `ConsolidationFunction.Sum`, mientras que una columna no numérica utiliza `Count` por defecto.
 
 ```csharp
 using System;
@@ -52,7 +52,7 @@ workbook.Save("output_drag.xlsx");
 ```
 
 ## Cambiar la función de resumen
-Una vez que un campo reside en la región de datos, Aspose.Cells lo expone a través del objeto `PivotField` en `PivotTable.DataFields`. Cada `PivotField` tiene una propiedad `Function` modificable de tipo `ConsolidationFunction`, que controla el agregado aplicado a los valores subyacentes de ese campo. `ConsolidationFunction` es una enumeración con los miembros `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` y `Varp`; los primeros seis cubren la gran mayoría de los casos de uso reales, mientras que los últimos cuatro son agregados estadísticos útiles para análisis de varianza.
+Una vez que un campo reside en el área de datos, Aspose.Cells lo expone a través del objeto `PivotField` en `PivotTable.DataFields`. Cada `PivotField` tiene una propiedad `Function` modificable de tipo `ConsolidationFunction`, que controla el agregado aplicado a los valores subyacentes de ese campo. `ConsolidationFunction` es una enumeración con los miembros `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` y `Varp`; los primeros seis cubren la gran mayoría de los casos de uso reales, mientras que los últimos cuatro son agregados estadísticos útiles para análisis de varianza.
 
 {{% alert color="primary" %}}
 Cambiar `Function` solo afecta al agregado; la columna de origen y la estructura de filas/columnas de la tabla dinámica no se modifican. Para cambiar el agregado de un campo de datos existente, establezca `pivotTable.DataFields[i].Function = ConsolidationFunction.<X>;` y luego llame a `pivotTable.CalculateData()` para volver a renderizar la tabla dinámica.
@@ -100,7 +100,7 @@ workbook.Save("output_function.xlsx");
 ```
 
 ## Trazar campos de valor en el eje de filas o columnas
-Cuando una tabla dinámica contiene dos o más campos de datos, Aspose.Cells expone un campo virtual adicional llamado `PivotTable.ValuesField`. Este campo virtual representa el agregado de todos los campos de datos que residen en la región de datos. Puede arrastrarlo a la región de filas o columnas como un campo dinámico base, lo cual resulta útil para disponer varias medidas una al lado de la otra.
+Cuando una tabla dinámica contiene dos o más campos de datos, Aspose.Cells expone un campo virtual adicional llamado `PivotTable.ValuesField`. Este campo virtual representa el agregado de todos los campos de datos que residen en el área de datos. Puede arrastrarlo a la región de filas o columnas como un campo dinámico base, lo cual resulta útil para disponer varias medidas una al lado de la otra.
 
 {{% alert color="primary" %}}
 `PivotTable.ValuesField` no funciona si no hay ningún campo de valor o si solo hay uno.

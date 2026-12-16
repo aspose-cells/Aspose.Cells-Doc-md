@@ -124,39 +124,6 @@ Les flux de travail ci-dessus reposent sur un petit ensemble d'API Aspose.Cells 
 - ImageOrPrintOptions.ImageType se trouve dans l'espace de noms Aspose.Cells.Drawing et sélectionne le format d'image (par exemple, ImageType.Png) utilisé lors du rendu avec ToImage et lors de l'impression de feuilles de calcul en images.
 
 ## **Articles connexes**
-- [Sparklines dans Aspose.Cells for C++](/cells/fr/cpp/sparkline/)
-- [Inserting an Image into a Cell](/cells/fr/cpp/inserting-an-image-into-a-cell/)
-- [SmartMarker Single Cell Array Rendering | Aspose.Cells for C++](/cells/fr/cpp/SmartMarker-Single-Cell-Array-Rendering/)
-- `/cells/cpp/sparkline/` - this is the parent topic for sparklines
-- `/cells/cpp/inserting-an-image-into-a-cell/` - unrelated
-- `/cells/cpp/SmartMarker-Single-Cell-Array-Rendering/` - unrelated
-If the rule explicitly says not to include these, I should remove them. But that leaves just the heading with no content. Hmm.
-- "dans les cellules d'une feuille de calcul" - correct
-- "à la feuille de calcul" - correct
-- "du classeur" - correct
-- "aux cellules" - correct
-- "dans une feuille de calcul" - correct
-- "Workbook, Worksheet, Cells, Cell, Style, etc." - these are class names, keep in English
-- "SparklineGroup, Sparkline, SparklineType" - keep in English
-- "ImageOrPrintOptions, HtmlSaveOptions" - keep in English
-- "Vector<uint8_t>" - keep in English
-"and write those PNG bytes into adjacent cells as embedded images"
-"et écrire ces octets PNG dans les cellules adjacentes en tant qu'images intégrées"
-"the workbook remains a single self-contained artifact"
-"le classeur reste un artefact unique et autonome"
-"Render each sparkline group as a PNG — Sparkline.ToImage(ImageOrPrintOptions) returns the picture bytes directly as a Vector<uint8_t> — and assign the array to the EmbeddedImage property of the target cell"
-"Rendez chaque groupe de sparklines en PNG — Sparkline.ToImage(ImageOrPrintOptions) renvoie directement les octets de l'image sous forme de Vector<uint8_t> — et assignez le tableau à la propriété EmbeddedImage de la cellule cible"Three closing tags. The original has 3 alert blocks but each has a duplicate open, so 3 actual closes + 3 extras = 6 closes. And I count 3 opens + 3 malformed "opens" (which are actually duplicates of opens, not real opens). So 3 real opens + 3 malformed opens = 6 opens visually but only 3 actual open tags. Then 6 closes at the end. That doesn't match.So after first paragraph: OPEN 1 still open.After this: OPEN 1 still open, OPEN 3 still open.After this: OPEN 1 still open, OPEN 3 still open, OPEN 5 still open.CLOSE 4 closes OPEN 5, CLOSE 5 closes OPEN 3, CLOSE 6 closes OPEN 1.
-"Learn how to render Aspose.Cells sparklines to standalone images for cell embedding and export sparkline-rich worksheets to HTML using HtmlSaveOptions."
-Also, the inline code in prose like `Sparkline.ToImage`, `Cell.EmbeddedImage`, `HtmlSaveOptions`, etc. - these are API identifiers, keep in English.
-The class names like `Workbook`, `Worksheet`, `Cell`, `ImageOrPrintOptions`, `HtmlSaveOptions`, `SparklineGroup`, `Sparkline`, `SparklineType` - keep in English.
-Method names like `Add`, `ToImage`, `Save` - keep in English.
-Property names like `Sparklines`, `SparklineGroups`, `EmbeddedImage`, `ImageType`, `ExportActiveWorksheetOnly` - keep in English.
-Enum values like `ImageType.Png`, `SparklineType.Line`, `SparklineType.Column`, `SparklineType.Stacked` - keep in English.
-linktitle: Convertir une sparkline en image et HTML
-keywords: Aspose.Cells, C++, sparkline, Sparkline.ToImage, Cell.EmbeddedImage, HtmlSaveOptions, rendre sparkline, convertir sparkline en image, exporter sparkline en HTML
-type: docs
-weight: 120
-ai_search_scope: cells_cpp
-ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
+- [Insertion d'une image dans une cellule](/cells/fr/cpp/inserting-an-image-into-a-cell/)
 
 {{< app/cells/assistant language="cpp" >}}

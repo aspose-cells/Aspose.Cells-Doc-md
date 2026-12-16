@@ -32,21 +32,22 @@ Aspose.Cells 通过 `PivotField.filter_by_label(PivotFilterType, label_string)` 
 ```python
 import aspose.cells as ac
 from aspose.cells.pivot import PivotFilterType
-workbook = ac.Workbook("sample.xlsx")
+fileName = "sample.xlsx"
+prefix = "B"
+# Load the existing workbook containing a pivot table
+workbook = ac.Workbook(fileName)
+# Access the worksheet by index (first worksheet)
 worksheet = workbook.worksheets[0]
+# Access the pivot table by index
 pivot_table = worksheet.pivot_tables[0]
+# Retrieve the first row PivotField
 row_field = pivot_table.row_fields[0]
-data_field = pivot_table.data_fields[0]
-# Find the data field index manually since PivotFieldCollection doesn't have IndexOf
-data_field_index = -1
-for i in range(len(pivot_table.data_fields)):
-    if pivot_table.data_fields[i] == data_field:
-        data_field_index = i
-        break
-if data_field_index >= 0:
-    row_field.filter_by_value(data_field_index, PivotFilterType.VALUE_GREATER_THAN, 5000.0, float('inf'))
+# Apply the label filter — show only row items whose labels begin with the supplied prefix
+row_field.filter_by_label(PivotFilterType.CAPTION_BEGINS_WITH, prefix, "")
+# Refresh and recalculate the pivot table data so the filter takes effect
 pivot_table.pivot_cache.refresh()
-workbook.save("output.xlsx")
+# Save the workbook back to disk
+workbook.save(fileName)
 ```
 
 ## **日期筛选**
@@ -95,22 +96,21 @@ Aspose.Cells 通过 `PivotField.filter_by_value(value_field, PivotFilterType, *t
 ```python
 import aspose.cells as ac
 from aspose.cells.pivot import PivotFilterType
-fileName = "sample.xlsx"
-prefix = "B"
-# Load the existing workbook containing a pivot table
-workbook = ac.Workbook(fileName)
-# Access the worksheet by index (first worksheet)
+workbook = ac.Workbook("sample.xlsx")
 worksheet = workbook.worksheets[0]
-# Access the pivot table by index
 pivot_table = worksheet.pivot_tables[0]
-# Retrieve the first row PivotField
 row_field = pivot_table.row_fields[0]
-# Apply the label filter — show only row items whose labels begin with the supplied prefix
-row_field.filter_by_label(PivotFilterType.CAPTION_BEGINS_WITH, prefix, "")
-# Refresh and recalculate the pivot table data so the filter takes effect
+data_field = pivot_table.data_fields[0]
+# Find the data field index manually since PivotFieldCollection doesn't have IndexOf
+data_field_index = -1
+for i in range(len(pivot_table.data_fields)):
+    if pivot_table.data_fields[i] == data_field:
+        data_field_index = i
+        break
+if data_field_index >= 0:
+    row_field.filter_by_value(data_field_index, PivotFilterType.VALUE_GREATER_THAN, 5000.0, float('inf'))
 pivot_table.pivot_cache.refresh()
-# Save the workbook back to disk
-workbook.save(fileName)
+workbook.save("output.xlsx")
 ```
 
 ## **前 10 项筛选**

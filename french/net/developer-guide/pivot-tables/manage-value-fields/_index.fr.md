@@ -1,6 +1,6 @@
 ---
-title: Gérer les champs de valeur d'un tableau croisé dynamique dans Aspose.Cells for .NET
-linktitle: Gérer les champs de valeur d'un tableau croisé dynamique dans Aspose.Cells for .NET
+title: Gérer les champs de valeur d’un tableau croisé dynamique dans Aspose.Cells for .NET
+linktitle: Champs de valeur
 description: Apprenez à ajouter des champs de base à la zone de données d'un tableau croisé dynamique, à modifier la fonction de synthèse avec PivotField.Function, et à tracer le champ de valeur sur l'axe Lignes ou Colonnes dans Aspose.Cells for .NET.
 keywords: Aspose.Cells, .NET, tableau croisé dynamique, champ de valeur, PivotField, PivotField.Function, champ de données, PivotTable.ValuesField, Somme, Moyenne
 type: docs

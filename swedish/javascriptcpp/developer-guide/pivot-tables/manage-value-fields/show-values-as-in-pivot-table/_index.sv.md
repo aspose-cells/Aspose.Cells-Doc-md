@@ -83,7 +83,6 @@ Anropa `PivotField.showValuesAs`‑metoden med `PivotShowValuesAsType.Percentage
                 console.log("Aspose.Cells initialized");
             });
             document.getElementById("runExample").addEventListener("click", async () => {
-
                 // Load or create a workbook with source data
                 const workbook = new Workbook();
                 const dataSheet = workbook.worksheets.get(0);

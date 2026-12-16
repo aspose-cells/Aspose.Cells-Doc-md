@@ -35,7 +35,6 @@ Yalnızca çalışma kitabındaki tüm özet tabloları yenilemek için gereken 
 ```python
 import jpype
 from asposecells.api import Workbook
-
 workbook = Workbook("input.xlsx")
 workbook.refreshAll()
 workbook.save("output.xlsx")

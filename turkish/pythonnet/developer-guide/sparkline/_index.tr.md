@@ -1,6 +1,6 @@
 ---
 title: Aspose.Cells for Python via .NET'te Sparkline'lar
-linktitle: Mini Grafikler
+linktitle: Sparkline'lar
 description: Aspose.Cells, e-tablo dosyalarıyla çalışmak için kullanılan ve çalışma sayfası hücrelerinin içine yerleştirilen küçük grafikler olan sparkline oluşturmayı destekleyen bir Python kütüphanesidir. Bu makale, Aspose.Cells kütüphanesi kullanılarak çizgi, sütun ve kazanma/kaybetme sparkline'larının nasıl ekleneceğini ve özelleştirileceğini açıklar.
 keywords: Aspose.Cells, Python kütüphanesi, e-tablo, sparkline'lar, çizgi sparkline, sütun sparkline, kazanma/kaybetme sparkline, SparklineGroup, SparklineType
 type: docs
@@ -16,7 +16,7 @@ Aspose.Cells, çalışma sayfası hücrelerinin içine sparkline oluşturmayı d
 
 ## **Giriş**
 Sparkline'lar, tam boyutlu bir grafiğin yer kaplamadan bir veri satırının veya sütununun yanında hızlı bir trend göstermek istediğinizde kullanışlı olan hücre içi küçük grafiklerdir. Excel üç tür sparkline'ı destekler: **çizgi**, **sütun** ve **kazanma/kaybetme**. Aspose.Cells, `aspose.cells.charts` ad alanında bulunan `SparklineGroup` ve `SparklineGroupCollection` API'leri aracılığıyla bu özelliği yansıtır.
-Aspose.Cells'de eklediğiniz her sparkline, bir `SparklineGroup` nesnesi döndüren `worksheet.sparkline_groups.add(...)` çağrısıyla oluşturulur. Ardından bu nesneyi sparkline türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretleyiciler ve yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlamak için kullanabilirsiniz.
+Aspose.Cells'de eklediğiniz her sparkline, yeni eklenen grubun dizinini döndüren `worksheet.sparkline_groups.add(...)` çağrısıyla oluşturulur; grup, `worksheet.sparkline_groups[index]` ile alınır. Ardından bu nesneyi sparkline türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretleyiciler ve yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlamak için kullanabilirsiniz.
 Bu makale, Aspose.Cells tarafından desteklenen üç sparkline türünün — **Çizgi**, **Sütun** ve **Kazanma/Kaybetme** — her birini ele alır ve bunların nasıl ekleneceğini, renklerinin nasıl özelleştirileceğini ve sonuçta ortaya çıkan çalışma kitabının nasıl kaydedileceğini gösterir.
 
 ## **Çizgi Sparkline'ları**
@@ -25,7 +25,7 @@ Bu makale, Aspose.Cells tarafından desteklenen üç sparkline türünün — **
 2. Görselleştirmek istediğiniz değerlerle bir satır kaynak veriyi (örneğin, 1. satır, A'dan E'ye kadar sütunlar) doldurun.
 3. Sparkline'ın çizileceği hedef hücreyi açıklayan bir `CellArea` oluşturun.
 4. `worksheet.sparkline_groups.add(SparklineType.LINE, "A1:E1", False, dest)` çağrısını yapın. Üçüncü argüman olan `False`, Aspose.Cells'e veri aralığının yatay (bir satır) olduğunu, dikey (bir sütun) olmadığını söyler.
-5. İsteğe bağlı olarak, döndürülen `SparklineGroup` öğesini özelleştirin. Çizgi sparkline'ı için `group.line.color` kullanarak çizgi rengini ayarlayabilirsiniz (bu, `aspose.cells.drawing`'den bir `CellsColor` bekler), çizgi kalınlığını ayarlayabilir ve yüksek/düşük nokta işaretleyicilerini açıp kapatabilirsiniz.
+5. İsteğe bağlı olarak, döndürülen `SparklineGroup` öğesini özelleştirin. Bir çizgi sparkline için `group.series_color` (bu, `workbook.create_cells_color()` ile oluşturulan bir `CellsColor` bekler) ile çizgi rengini ayarlayabilir, çizgi kalınlığını değiştirmek için `group.line_weight` kullanabilir ve yüksek/düşük nokta işaretçilerini açıp kapatabilirsiniz.
 6. Çalışma kitabını kaydedin.
 Aşağıdaki örnek bir çalışma kitabı oluşturur, A1'den E1'e kadar olan hücrelere 5, -3, 8, -2, 6 değerlerini yazar ve F1 hücresine bu değerleri izleyen bir çizgi sparkline'ı ekler. Ayrıca çizgi rengini kırmızı olarak özelleştirir ve yüksek ve düşük noktalar için işaretleyicileri etkinleştirir.
 
@@ -50,7 +50,7 @@ dest.end_column = 5
 dest.start_row = 0      # row 1 (0-indexed)
 dest.end_row = 0
 # Step 4: Add a Line sparkline from A1:E1 into F1
-# SparklineGroups.Add returns the index of the newly added group
+# sparkline_groups.add returns the index of the newly added group
 index = worksheet.sparkline_groups.add(SparklineType.LINE, "A1:E1", False, dest)
 group = worksheet.sparkline_groups[index]
 # Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -68,10 +68,11 @@ workbook.save("output_line.xlsx")
 Sütun sparkline'ı, her veri noktasını dikey bir çubuk olarak işler. Bu, onu büyüklüğün anlamlı olduğu veriler için — örneğin aylık satış rakamları veya sayımlar — çok uygun hale getirir. Aspose.Cells'de, `SparklineType.COLUMN` değerini `sparkline_groups.add` yöntemine geçirerek bir sütun sparkline'ı oluşturursunuz.
 Prosedür, çizgi sparkline'ı örneğini yansıtır:
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
-2. Hedef hücreyi açıklayan bir `CellArea` oluşturun.
-3. `worksheet.sparkline_groups.add(SparklineType.COLUMN, "A1:E1", False, dest)` çağrısını yapın.
-4. İsteğe bağlı olarak, ortaya çıkan `SparklineGroup` öğesini özelleştirin — örneğin, türü onaylamak için `group.type` ayarlayarak veya çubuk rengini ayarlayarak.
-5. Çalışma kitabını, çizgi sparkline örneğinin üzerine yazmaması için ayrı bir çıktı dosyasına kaydedin.
+2. Görselleştirmek istediğiniz değerlerle bir satır kaynak veriyi (örneğin, 1. satır, A'dan E'ye kadar sütunlar) doldurun.
+3. Hedef hücreyi açıklayan bir `CellArea` oluşturun.
+4. `worksheet.sparkline_groups.add(SparklineType.COLUMN, "A1:E1", False, dest)` çağrısını yapın.
+5. İsteğe bağlı olarak, ortaya çıkan `SparklineGroup` öğesini özelleştirin — örneğin, türü onaylamak için `group.type` ayarlayarak veya çubuk rengini ayarlayarak.
+6. Çalışma kitabını, çizgi sparkline örneğinin üzerine yazmaması için ayrı bir çıktı dosyasına kaydedin.
 Aşağıdaki örnek A1:E1 aralığına 5, -3, 8, -2, 6 değerlerini yazar ve F1'de bir sütun sparkline'ı işler. Negatif değerler aşağı yönde, pozitif değerler ise yukarı yönde çubuklar olarak çizilir, bu da olumlu ve olumsuz katkıların bir bakışta kolayca fark edilmesini sağlar.
 
 ```python
@@ -94,7 +95,7 @@ dest.end_row = 0
 idx = worksheet.sparkline_groups.add(
     SparklineType.COLUMN, "A1:E1", False, dest)
 group = worksheet.sparkline_groups[idx]
-# Step 5: Confirm the sparkline type by reading group.Type
+# Step 5: Confirm the sparkline type by reading group.type
 print("Sparkline Type added: " + str(group.type))
 # Step 6: Save the workbook
 workbook.save("output_column.xlsx")
@@ -223,10 +224,10 @@ workbook.save("output_all.xlsx")
 ## **Sparkline Görünümünü Özelleştirme**
 `worksheet.sparkline_groups` öğesine bir `SparklineGroup` oluşturulup eklendikten sonra, çalışma kitabını kaydetmeden önce çeşitli görsel özelliklerini okuyabilir veya değiştirebilirsiniz. En sık özelleştirilen özellikler şunlardır:
 - **`group.type`** — `SparklineType` (Çizgi, Sütun veya Yığılmış). Grup eklendiğinde ayarlanır, ancak onaylamak için geri okuyabilirsiniz.
-- **`group.line.color`** — `workbook.create_cells_color()` aracılığıyla oluşturulan bir `CellsColor` olarak ifade edilen çizgi rengi. Bu, çizgi sparkline'ı kontur rengi için kullanılacak özelliktir.
-- **`group.line.weight`** — çizgi kalınlığı (puan cinsinden). Daha yüksek değerler daha kalın çizgiler üretir.
+- **`group.series_color`** — `workbook.create_cells_color()` aracılığıyla oluşturulan bir `CellsColor` olarak ifade edilen seri rengi. Bu, çizgi sparkline'ı kontur rengi için kullanılacak özelliktir.
+- **`group.line_weight`** — çizgi kalınlığı (puan cinsinden). Daha yüksek değerler daha kalın çizgiler üretir.
 - **Yüksek/Düşük nokta işaretleyicileri** — en yüksek ve en düşük veri noktalarında küçük işaretleyicileri açan, uç değerleri vurgulamak için yararlı bayraklar.
 - **İlk/Son/Negatif nokta işaretleyicileri** — ilk, son ve negatif veri noktalarındaki işaretleyicileri açıp kapatan bayraklar.
-Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve bunu ilgili özelliğe atayın. Sparkline renk özellikleri, `aspose.cells.drawing`'den `CellsColor` türünü bekler — bunlara doğrudan ham bir renk değeri atamayın. `sparkline_groups.add` yönteminin kendisi tam türde bir `SparklineGroup` nesnesi döndürür, böylece dönüş değeri üzerinde özellik atamalarını zincirleyebilir veya onu yerel bir değişkende saklayıp kaydetmeden önce özelleştirebilirsiniz.
+Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve bunu ilgili özelliğe atayın. Sparkline renk özellikleri, `aspose.cells`'den `CellsColor` türünü bekler — bunlara doğrudan ham bir renk değeri atamayın. `sparkline_groups.add` yöntemi yeni eklenen grubun dizinini döndürür; bu nedenle özelleştirmeden önce grubu `worksheet.sparkline_groups[index]` ile alın.
 
 {{< app/cells/assistant language="python-net" >}}

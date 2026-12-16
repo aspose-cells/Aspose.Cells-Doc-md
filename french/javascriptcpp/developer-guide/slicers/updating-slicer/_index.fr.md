@@ -39,11 +39,9 @@ Le code d'exemple suivant charge le [fichier Excel d'exemple](67338475.xlsx) qui
         <a id="downloadLink" style="display: none;">Download Result</a>
         <div id="result"></div>
     </body>
-
     <script src="aspose.cells.js.min.js"></script>
     <script type="text/javascript">
         const { Workbook, SaveFormat } = AsposeCells;
-
         AsposeCells.onReady({
             license: "/lic/aspose.cells.enc",
             fontPath: "/fonts/",
@@ -54,30 +52,23 @@ Le code d'exemple suivant charge le [fichier Excel d'exemple](67338475.xlsx) qui
         }).then(() => {
             console.log("Aspose.Cells initialized");
         });
-
         document.getElementById('runExample').addEventListener('click', async () => {
             const fileInput = document.getElementById('fileInput');
             if (!fileInput.files.length) {
                 document.getElementById('result').innerHTML = '<p style="color: red;">Please select an Excel file.</p>';
                 return;
             }
-
             const file = fileInput.files[0];
             const arrayBuffer = await file.arrayBuffer();
-
             // Instantiate Workbook from uploaded file
             const workbook = new Workbook(new Uint8Array(arrayBuffer));
-
             // Access first worksheet
             const ws = workbook.worksheets.get(0);
-
             // Access the first slicer inside the slicer collection
             const slicer = ws.slicers.get(0);
-
             // Select only "Blue" and "Pink"; the linked pivot table or table
             // is recalculated directly from the filter items
             slicer.selectItems(["Blue", "Pink"], false);
-
             // Save modified workbook and provide download link
             const outputData = workbook.save(SaveFormat.Xlsx);
             const blob = new Blob([outputData]);
@@ -86,7 +77,6 @@ Le code d'exemple suivant charge le [fichier Excel d'exemple](67338475.xlsx) qui
             downloadLink.download = 'out.xlsx';
             downloadLink.style.display = 'block';
             downloadLink.textContent = 'Download Modified Excel File';
-
             document.getElementById('result').innerHTML = '<p style="color: green;">Slicer updated successfully! Click the download link to get the modified file.</p>';
         });
     </script>

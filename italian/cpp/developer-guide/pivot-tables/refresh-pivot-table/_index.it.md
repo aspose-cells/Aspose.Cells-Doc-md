@@ -35,7 +35,6 @@ Se serve solo il codice più breve possibile per aggiornare tutte le Tabelle Piv
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

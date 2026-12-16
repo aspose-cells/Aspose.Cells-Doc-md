@@ -35,7 +35,6 @@ Si vous avez seulement besoin du code le plus court possible pour actualiser tou
 ```python
 import jpype
 from asposecells.api import Workbook
-
 workbook = Workbook("input.xlsx")
 workbook.refreshAll()
 workbook.save("output.xlsx")

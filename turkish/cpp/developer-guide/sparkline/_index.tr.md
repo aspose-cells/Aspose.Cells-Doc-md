@@ -1,6 +1,6 @@
 ---
 title: Aspose.Cells for C++'ta Sparkline'lar
-linktitle: Mini Grafikler
+linktitle: Sparkline'lar
 description: Aspose.Cells, çalışma sayfası hücrelerinin içine yerleştirilen küçük grafikler olan sparkline'lar oluşturmayı destekleyen, elektronik tablo dosyalarıyla çalışmaya yönelik bir C++ kütütphanesidir. Bu makale, Aspose.Cells kütüphanesini kullanarak çizgi, sütun ve kazanma/kaybetme sparkline'larının nasıl ekleneceğini ve özelleştirileceğini açıklar.
 keywords: Aspose.Cells, C++ kütüphanesi, elektronik tablo, sparkline, çizgi sparkline, sütun sparkline, kazanma/kaybetme sparkline, SparklineGroup, SparklineType
 type: docs
@@ -16,16 +16,16 @@ Aspose.Cells, çalışma sayfası hücrelerinin içinde sparkline'lar oluşturma
 
 ## **Giriş**
 Sparkline'lar, tam boyutlu bir grafiğin kaplayacağı alanı kaplamadan bir satır veya sütun verisinin yanında hızlı bir trendi göstermek istediğinizde kullanışlı olan hücre içi küçük grafiklerdir. Excel üç tür sparkline'ı destekler: **çizgi**, **sütun** ve **kazanma/kaybetme**. Aspose.Cells bu yeteneği, `Aspose.Cells.Charts` ad alanında bulunan `SparklineGroup` ve `SparklineGroupCollection` API'leri aracılığıyla yansıtır.
-Aspose.Cells'de eklediğiniz her sparkline, `worksheet.SparklineGroups.Add(...)` çağrısıyla oluşturulur ve bu çağrı bir `SparklineGroup` nesnesi döndürür. Ardından bu nesneyi kullanarak sparkline türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretçiler ve en yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlayabilirsiniz.
+Aspose.Cells'de eklediğiniz her sparkline, `worksheet.GetSparklineGroups().Add(...)` çağrısıyla oluşturulur; bu çağrı yeni eklenen grubun dizinini döndürür. Grup, `worksheet.GetSparklineGroups().Get(index)` ile alınır. Ardından bu nesneyi kullanarak sparkline türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretçiler ve en yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlayabilirsiniz.
 Bu makale, Aspose.Cells tarafından desteklenen üç sparkline türünün — **Çizgi**, **Sütun** ve **Kazanma/Kaybetme** — her birini adım adım anlatır ve bunların nasıl ekleneceğini, renklerinin nasıl özelleştirileceğini ve ortaya çıkan çalışma kitabının nasıl kaydedileceğini gösterir.
 
 ## **Çizgi Sparkline'ları**
-Çizgi sparkline'ı, bir serideki veri noktaları arasında kesintisiz bir çizgi çizer ve bu da onu zaman içindeki trendleri göstermek için en doğal seçim yapar. Aspose.Cells'de çizgi sparkline'ı, `SparklineGroups.Add` metoduna `SparklineType.Line` geçirilerek oluşturulur.
+Çizgi sparkline'ı, bir serideki veri noktaları arasında kesintisiz bir çizgi çizer ve bu da onu zaman içindeki trendleri göstermek için en doğal seçim yapar. Aspose.Cells'de çizgi sparkline'ı, `GetSparklineGroups().Add` metoduna `SparklineType::Line` geçirilerek oluşturulur.
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
 2. Görselleştirmek istediğiniz değerlerle bir satır kaynak veriyi (örneğin 1. satır, A'dan E'ye kadar sütunlar) doldurun.
 3. Sparkline'ın çizileceği hedef hücreyi tanımlayan bir `CellArea` oluşturun.
-4. `worksheet.SparklineGroups.Add(SparklineType.Line, "A1:E1", false, dest)` çağrısını yapın. Üçüncü argüman olan `false`, Aspose.Cells'e veri aralığının yatay (bir satır) olduğunu, dikey (bir sütun) olmadığını söyler.
-5. İsteğe bağlı olarak, dönen `SparklineGroup` nesnesini özelleştirin. Çizgi sparkline'ı için `group.Line.Color` (bu, `Aspose.Cells.Drawing`'den bir `CellsColor` bekler) kullanarak çizgi rengini ayarlayabilir, çizgi kalınlığını düzenleyebilir ve en yüksek/düşük nokta işaretçilerini açıp kapatabilirsiniz.
+4. `worksheet.GetSparklineGroups().Add(SparklineType::Line, u"A1:E1", false, dest)` çağrısını yapın. Üçüncü argüman olan `false`, Aspose.Cells'e veri aralığının yatay (bir satır) olduğunu, dikey (bir sütun) olmadığını söyler.
+5. İsteğe bağlı olarak, dönen `SparklineGroup` nesnesini özelleştirin. Bir çizgi sparkline için `group.SetSeriesColor(...)` (bu, `workbook.CreateCellsColor()` ile oluşturulan bir `CellsColor` bekler) ile çizgi rengini ayarlayabilir, çizgi kalınlığını değiştirmek için `group.SetLineWeight(...)` kullanabilir ve yüksek/düşük nokta işaretçilerini açıp kapatabilirsiniz.
 6. Çalışma kitabını kaydedin.
 Aşağıdaki örnek bir çalışma kitabı oluşturur, 5, -3, 8, -2, 6 değerlerini A1'den E1'e kadar hücrelere yazar ve bu değerleri izleyen bir çizgi sparkline'ını F1 hücresine ekler. Ayrıca çizgi rengini kırmızı olarak özelleştirir ve en yüksek ile en düşük noktalar için işaretçileri etkinleştirir.
 
@@ -68,12 +68,13 @@ int main() {
 ```
 
 ## **Sütun Sparkline'ları**
-Sütun sparkline'ı, her veri noktasını dikey bir çubuk olarak işler. Bu da onu büyüklüğün anlamlı olduğu veriler için — örneğin aylık satış rakamları veya sayımlar — uygun hale getirir. Aspose.Cells'de sütun sparkline'ı, `SparklineGroups.Add` metoduna `SparklineType.Column` geçirilerek oluşturulur.
+Sütun sparkline'ı, her veri noktasını dikey bir çubuk olarak işler. Bu da onu büyüklüğün anlamlı olduğu veriler için — örneğin aylık satış rakamları veya sayımlar — uygun hale getirir. Aspose.Cells'de sütun sparkline'ı, `GetSparklineGroups().Add` metoduna `SparklineType::Column` geçirilerek oluşturulur.
 İşlem çizgi sparkline'ı örneğini yansıtır:
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
+2. Görselleştirmek istediğiniz değerlerle bir satır kaynak veriyi (örneğin 1. satır, A'dan E'ye kadar sütunlar) doldurun.
 3. Hedef hücreyi tanımlayan bir `CellArea` oluşturun.
-4. `worksheet.SparklineGroups.Add(SparklineType.Column, "A1:E1", false, dest)` çağrısını yapın.
-5. İsteğe bağlı olarak, ortaya çıkan `SparklineGroup`'u özelleştirin — örneğin türü doğrulamak için `group.Type` ayarlayarak veya çubuk rengini ince ayarlayarak.
+4. `worksheet.GetSparklineGroups().Add(SparklineType::Column, u"A1:E1", false, dest)` çağrısını yapın.
+5. İsteğe bağlı olarak, ortaya çıkan `SparklineGroup`'u özelleştirin — örneğin türü doğrulamak için `group.GetType()` ayarlayarak veya çubuk rengini ince ayarlayarak.
 6. Çalışma kitabını, çizgi sparkline'ı örneğinin üzerine yazmaması için ayrı bir çıktı dosyasına kaydedin.
 Aşağıdaki örnek 5, -3, 8, -2, 6 değerlerini A1:E1 aralığına yazar ve F1'de bir sütun sparkline'ı işler. Negatif değerler aşağı yönde, pozitif değerler ise yukarı yönde çubuklar olarak çizilir; bu da pozitif ve negatif katkıların tek bakışta kolayca fark edilmesini sağlar.
 
@@ -102,7 +103,7 @@ int main() {
     int idx = worksheet.GetSparklineGroups().Add(
         SparklineType::Column, u"A1:E1", false, dest);
     SparklineGroup group = worksheet.GetSparklineGroups().Get(idx);
-    // Step 5: Confirm the sparkline type by reading group.Type
+    // Step 5: Confirm the sparkline type by reading group.GetType()
     std::cout << "Sparkline Type added: " << static_cast<int>(group.GetType()) << std::endl;
     // Step 6: Save the workbook
     wb.Save(u"output_column.xlsx");
@@ -114,11 +115,11 @@ int main() {
 
 ## **Kazanma/Kaybetme Sparkline'ları**
 Kazanma/kaybetme sparkline'ı, yalnızca iki sonucu göstermek için tasarlanmış sütun sparkline'ının özel bir çeşididir: pozitif bir değer "yukarı" çubuğu (kazanma) olarak, sıfır veya negatif değer ise "aşağı" çubuğu (kaybetme) olarak çizilir. Kazanma/kaybetme sparkline'ları, zaman içinde kazanma ve kaybetme dizilerini, geçer/geçemez sonuçlarını veya herhangi bir ikili sonucu görselleştirmek için yaygın olarak kullanılır.
-Aspose.Cells'de kazanma/kaybetme sparkline'ı, `SparklineGroups.Add` metoduna `SparklineType.Stacked` geçirilerek oluşturulur. (Adına rağmen, `SparklineType.Stacked`, kazanma/kaybetme işlemesini istemek için kullanılan enum değeridir.)
+Aspose.Cells'de kazanma/kaybetme sparkline'ı, `GetSparklineGroups().Add` metoduna `SparklineType::Stacked` geçirilerek oluşturulur. (Adına rağmen, `SparklineType::Stacked`, kazanma/kaybetme işlemesini istemek için kullanılan enum değeridir.)
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
 2. Kaynak aralığı doldurun. Kazanma/kaybetme sparkline'ları her değeri ya kazanma ya da kaybetme olarak ele aldığından, değerin büyüklüğü önemli değildir — yalnızca işareti önemlidir. Pozitif değerler yukarı çubukları, pozitif olmayan değerler ise aşağı çubukları olur.
 3. Hedef hücreyi tanımlayan bir `CellArea` oluşturun.
-4. `worksheet.SparklineGroups.Add(SparklineType.Stacked, "A1:E1", false, dest)` çağrısını yapın.
+4. `worksheet.GetSparklineGroups().Add(SparklineType::Stacked, u"A1:E1", false, dest)` çağrısını yapın.
 5. İsteğe bağlı olarak, dönen `SparklineGroup`'u özelleştirin, örneğin kazanma ve kaybetme çubukları için vurgu renklerini ayarlayarak.
 6. Çalışma kitabını, üç örneğin de diskte birlikte bulunabilmesi için farklı bir dosya adı altında kaydedin.
 
@@ -241,12 +242,12 @@ int main() {
 ```
 
 ## **Sparkline Görünümünü Özelleştirme**
-Bir `SparklineGroup` oluşturulup `worksheet.SparklineGroups`'a eklendikten sonra, çalışma kitabını kaydetmeden önce çeşitli görsel özelliklerini okuyabilir veya değiştirebilirsiniz. En yaygın özelleştirilen özellikler şunlardır:
-- **`group.Type`** — `SparklineType` (Line, Column veya Stacked). Grup eklendiğinde ayarlanır, ancak doğrulamak için geri okuyabilirsiniz.
-- **`group.Line.Color`** — `workbook.CreateCellsColor()` ile oluşturulan bir `CellsColor` olarak ifade edilen çizgi rengi. Bu, çizgi sparkline'ı kontur rengi için kullanılacak özelliktir.
-- **`group.Line.Weight`** — punto cinsinden çizgi kalınlığı. Daha yüksek değerler daha kalın çizgiler üretir.
+Bir `SparklineGroup` oluşturulup `worksheet.GetSparklineGroups()`'a eklendikten sonra, çalışma kitabını kaydetmeden önce çeşitli görsel özelliklerini okuyabilir veya değiştirebilirsiniz. En yaygın özelleştirilen özellikler şunlardır:
+- **`group.GetType()`** — `SparklineType` (Line, Column veya Stacked). Grup eklendiğinde ayarlanır, ancak doğrulamak için geri okuyabilirsiniz.
+- **`group.SetSeriesColor(...)`** — `workbook.CreateCellsColor()` ile oluşturulan bir `CellsColor` olarak ifade edilen seri rengi. Bu, çizgi sparkline'ı kontur rengi için kullanılacak özelliktir.
+- **`group.SetLineWeight(...)`** — punto cinsinden çizgi kalınlığı. Daha yüksek değerler daha kalın çizgiler üretir.
 - **En Yüksek/Düşük nokta işaretçileri** — en yüksek ve en düşük veri noktalarında uç değerleri vurgulamak için kullanışlı küçük işaretçileri açan bayraklar.
 - **İlk/Son/Negatif nokta işaretçileri** — ilk, son ve negatif veri noktalarındaki işaretçileri açıp kapatan bayraklar.
-Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve bunu ilgili özelliğe atayın. Sparkline renk özelliklerine doğrudan ham bir renk değeri atamayın — bunlar `Aspose.Cells.Drawing`'den `CellsColor` türünü bekler. `SparklineGroups.Add` metodunun kendisi tam türde belirtilmiş bir `SparklineGroup` nesnesi döndürür, böylece dönüş değeri üzerinde özellik atamalarını zincirleyebilir ya da yerel bir değişkende saklayıp kaydetmeden önce özelleştirebilirsiniz.
+Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve bunu ilgili özelliğe atayın. Sparkline renk özelliklerine doğrudan ham bir renk değeri atamayın — bunlar `Aspose.Cells`'den `CellsColor` türünü bekler. `GetSparklineGroups().Add` yöntemi yeni eklenen grubun dizinini döndürür; bu nedenle özelleştirmeden önce grubu `worksheet.GetSparklineGroups().Get(index)` ile alın.
 
 {{< app/cells/assistant language="cpp" >}}

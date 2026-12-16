@@ -35,7 +35,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ```python
 import jpype
 from asposecells.api import Workbook
-
 workbook = Workbook("input.xlsx")
 workbook.refreshAll()
 workbook.save("output.xlsx")

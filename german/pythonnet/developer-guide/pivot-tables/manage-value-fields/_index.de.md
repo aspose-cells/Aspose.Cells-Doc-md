@@ -1,6 +1,6 @@
 ---
-title: Verwalten von Wertfeldern in PivotTables in Aspose.Cells for Python via .NET
-linktitle: Verwalten von Wertfeldern in PivotTables
+title: Wertfelder in Pivot-Tabellen mit Aspose.Cells for Python via .NET verwalten
+linktitle: Wertfelder
 description: Erfahren Sie, wie Sie Basisfelder zum Datenbereich einer PivotTable hinzufügen, die Zusammenfassungsfunktion mit PivotField.function ändern und das Wertfeld auf die Zeilen- oder Spaltenachse in Aspose.Cells for Python via .NET anordnen.
 keywords: Aspose.Cells, Python via .NET, PivotTable, Wertfeld, PivotField, PivotField.function, Datenfeld, PivotTable.values_field, Sum, Average
 type: docs

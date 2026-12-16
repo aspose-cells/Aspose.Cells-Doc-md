@@ -86,7 +86,6 @@ El siguiente flujo de trabajo describe cómo renderizar un array en una sola cel
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get("A1").putValue("Tags");
@@ -111,7 +110,6 @@ C#,Aspose,SmartMarker,Excel
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const worksheet = workbook.getWorksheets().get(0);
 worksheet.getCells().get("A1").putValue("Scores");
@@ -140,7 +138,6 @@ Los números JSON que pasan por el motor Java llegan como números de doble prec
 
 ```javascript
 const AsposeCells = require("aspose.cells");
-
 const workbook = new AsposeCells.Workbook();
 const cells = workbook.getWorksheets().get(0).getCells();
 // Column B: default marker — values spread vertically down the column

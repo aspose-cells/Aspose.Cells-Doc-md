@@ -35,7 +35,6 @@ Aspose.Cells は、ワークブック全体から単一のピボットテーブ�
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

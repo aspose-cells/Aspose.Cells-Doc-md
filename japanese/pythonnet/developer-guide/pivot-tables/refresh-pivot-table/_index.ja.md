@@ -34,7 +34,6 @@ Aspose.Cells は、ワークブック全体から単一のピボットテーブ�
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook("input.xlsx")
 workbook.refresh_all()
 workbook.save("output.xlsx")

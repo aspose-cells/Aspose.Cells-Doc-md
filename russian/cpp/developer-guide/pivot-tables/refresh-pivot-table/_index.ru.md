@@ -35,7 +35,6 @@ Aspose.Cells предоставляет многоуровневый API обн�
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

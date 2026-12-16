@@ -1,8 +1,8 @@
 ---
-title: Wertfelder in Aspose.Cells for Java
-description: Erfahren Sie, wie Sie Basisfelder zum Datenbereich einer PivotTable hinzufügen, die Zusammenfassungsfunktion mit PivotField.Function ändern und das Wertfeld auf der Zeilen- oder Spaltenachse in Aspose.Cells for Java anordnen.
+title: Wertfelder in Pivot-Tabellen mit Aspose.Cells for Java verwalten
+description: Erfahren Sie, wie Sie Basisfelder zum Datenbereich einer PivotTable hinzufügen, die Zusammenfassungsfunktion mit PivotField.Function ändern und das Wertfeld in Aspose.Cells for Java auf der Zeilen- oder Spaltenachse darstellen.
 linktitle: Wertfelder
-keywords: Aspose.Cells, Java, PivotTable, Wertfeld, PivotField, PivotField.Function, Datenfeld, PivotTable.ValuesField, Summe, Mittelwert
+keywords: Aspose.Cells, Java, PivotTable, Wertfeld, PivotField, PivotField.Function, Datenfeld, PivotTable.ValuesField, Summe, Durchschnitt
 type: docs
 weight: 230
 url: /de/java/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Hinzufügen eines Felds zum Datenbereich
-Das Hinzufügen eines Basisfelds zum Daten- (Wert-) Bereich ist der erste Schritt bei der Gestaltung der Aggregation Ihrer Quelldaten durch eine PivotTable. Aspose.Cells stellt `PivotTable.addFieldToArea(PivotFieldType, String)` bereit, eine Überladung, die die Konstante `PivotFieldType.DATA` und den Namen der Quellspalte akzeptiert. Sobald ein Feld zum Datenbereich hinzugefügt wurde, wird es über die Sammlung `PivotTable.getDataFields()` in der Reihenfolge verfügbar gemacht, in der die Felder hinzugefügt wurden. Standardmäßig wird eine numerische Quellspalte mit `ConsolidationFunction.SUM` zusammengefasst, während eine nicht numerische Spalte standardmäßig `COUNT` verwendet.
+Das Hinzufügen eines Basisfelds zum Daten- (Wert-)bereich ist der erste Schritt, um festzulegen, wie eine PivotTable die Quelldaten aggregiert. Aspose.Cells stellt mit `PivotTable.addFieldToArea(PivotFieldType, String)` eine Überladung bereit, die die Konstante `PivotFieldType.DATA` und den Namen der Quellspalte akzeptiert. Sobald ein Feld zum Datenbereich hinzugefügt wurde, ist es über die Sammlung `PivotTable.getDataFields()` in der Reihenfolge verfügbar, in der die Felder hinzugefügt wurden. Standardmäßig wird eine numerische Quellspalte mit `ConsolidationFunction.SUM` zusammengefasst, während eine nicht numerische Spalte standardmäßig mit `COUNT` zusammengefasst wird.
 
 ```java
 import com.aspose.cells.*;
@@ -67,11 +67,10 @@ workbook.save("output_drag.xlsx");
 ```
 
 ## Ändern der Zusammenfassungsfunktion
-Jedes im Datenbereich platzierte Feld wird intern als `PivotField`-Instanz gekapselt, und die Eigenschaft `getFunction()` gibt einen Wert aus der Enumeration `ConsolidationFunction` zurück. Mit dem Setter `setFunction(...)` können Sie zwischen den verfügbaren Aggregaten wechseln, einschließlich `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` und `VARP`.
+Sobald ein Feld im Datenbereich vorhanden ist, ist es über das `PivotField`-Objekt in der Sammlung `PivotTable.getDataFields()` verfügbar. Jedes `PivotField` verfügt über eine `Function`-Einstellung vom Typ `ConsolidationFunction`, die mit `getFunction()` gelesen und mit `setFunction(...)` geschrieben wird. Diese Einstellung steuert die Aggregation, die auf die zugrunde liegenden Werte des Felds angewendet wird. `ConsolidationFunction` ist ein Enum mit den Mitgliedern `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` und `VARP`. Die ersten sechs Funktionen decken die meisten praxisnahen Anwendungsfälle ab, während die letzten vier statistische Aggregate für die Varianzanalyse darstellen.
 
 {{% alert color="primary" %}}
-Das Ändern von `Function` wirkt sich nur auf das Aggregat aus, die Quellspalte ändert sich nicht.
-Sie können daher ein Datenfeld als `SUM` belassen, während Sie ein zweites Datenfeld hinzufügen, das auf dieselbe Quellspalte verweist, aber `COUNT` oder `AVERAGE` verwendet, alles in einer einzigen PivotTable.
+Das Ändern von `Function` wirkt sich nur auf das Aggregat aus. Die Quellspalte und die Zeilen-/Spaltenstruktur der PivotTable bleiben unverändert. Um das Aggregat eines vorhandenen Datenfelds zu ändern, rufen Sie `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` und anschließend `pivotTable.calculateData()` auf, um die PivotTable erneut zu rendern.
 {{% /alert %}}
 
 ```java
@@ -110,12 +109,11 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## Anordnen von Wertfeldern auf der Zeilen- oder Spaltenachse
-Wenn eine PivotTable zwei oder mehr Datenfelder enthält, stellt Aspose.Cells ein zusätzliches virtuelles Feld namens `PivotTable.getValuesField()` bereit. Dieses virtuelle Feld stellt das Aggregat aller Datenfelder dar, die sich im Datenbereich befinden. Sie können es als Basis-Pivotfeld in den Zeilen- oder Spaltenbereich ziehen, was nützlich ist, um mehrere Kennzahlen nebeneinander anzuordnen.
+## Darstellen von Wertfeldern auf der Zeilen- oder Spaltenachse
+Wenn eine PivotTable zwei oder mehr Datenfelder enthält, stellt Aspose.Cells mit `PivotTable.getValuesField()` ein zusätzliches virtuelles Feld bereit. Dieses virtuelle Feld stellt die Aggregation aller Datenfelder im Datenbereich dar. Sie können es als Basisfeld einer PivotTable in den Zeilen- oder Spaltenbereich ziehen. Dies ist nützlich, um mehrere Kennzahlen nebeneinander anzuordnen.
 
 {{% alert color="primary" %}}
 `PivotTable.getValuesField()` funktioniert nicht, wenn kein oder nur ein Wertfeld vorhanden ist.
-Die folgenden Szenarien erläutern drei durchgängige Beispiele, die jede oben beschriebene Funktion anhand derselben Pivot-Struktur demonstrieren.
 {{% /alert %}}
 
 ```java

@@ -1,8 +1,8 @@
 ---
-title: إدارة حقول القيم في الجدول المحوري في Aspose.Cells لـ .NET
-description: تعلم كيفية إضافة الحقول الأساسية إلى منطقة البيانات في الجدول المحوري، وتغيير دالة التلخيص باستخدام PivotField.Function، ورسم حقل القيمة على محور الصفوف أو الأعمدة في Aspose.Cells for Node.js via C++.
-linktitle: حقول القيم
-keywords: Aspose.Cells, Node.js via C++, جدول محوري, حقل قيمة, PivotField, PivotField.Function, حقل بيانات, PivotTable.ValuesField, Sum, Average
+title: إدارة حقول قيم الجدول المحوري في Aspose.Cells for Node.js via C++
+description: تعرّف على كيفية إضافة الحقول الأساسية إلى منطقة البيانات في جدول محوري، وتغيير دالة التلخيص باستخدام PivotField.Function، ورسم حقل القيمة على محور الصف أو العمود في Aspose.Cells for Node.js عبر C++.
+linktitle: حقول القيمة
+keywords: Aspose.Cells, Node.js عبر C++, جدول محوري, حقل القيمة, PivotField, PivotField.Function, حقل البيانات, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /ar/nodejs-cpp/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## إضافة حقل إلى منطقة البيانات
-تُعد إضافة حقل أساسي إلى منطقة البيانات (القيم) هي الخطوة الأولى في تشكيل كيفية تجميع الجدول المحوري لبيانات المصدر. يعرض Aspose.Cells الطريقة `PivotTable.addFieldToArea(PivotFieldType, string)`، وهي نسخة محمّلة تقبل الثابت `PivotFieldType.Data` واسم عمود المصدر. بمجرد إضافة حقل إلى منطقة البيانات، تكشفه الواجهة البرمجية من خلال مجموعة `PivotTable.getDataFields()`، بالترتيب الذي تمت به إضافة الحقول. افتراضيًا، يتم تلخيص عمود رقمي في المصدر باستخدام `ConsolidationFunction.Sum`، بينما يكون العمود غير الرقمي افتراضيًا على `Count`.
+تُعد إضافة حقل أساسي إلى منطقة البيانات (القيم) الخطوة الأولى في تحديد كيفية تجميع الجدول المحوري لبيانات المصدر. يوفّر Aspose.Cells الأسلوب `PivotTable.addFieldToArea(PivotFieldType, string)`، وهو أسلوب ذو تحميل زائد يقبل الثابت `PivotFieldType.Data` واسم عمود المصدر. وبعد إضافة الحقل إلى منطقة البيانات، تتيح API الوصول إليه من خلال مجموعة `PivotTable.getDataFields()`، وفق ترتيب إضافة الحقول. وافتراضيًا، يتم تلخيص عمود المصدر الرقمي باستخدام `ConsolidationFunction.Sum`، بينما تكون دالة التلخيص الافتراضية للعمود غير الرقمي هي `Count`.
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
@@ -42,19 +42,15 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_plot.xlsx");
+workbook.save("output_drag.xlsx");
 ```
 
 ## تغيير دالة التلخيص
-يتم تغليف كل حقل يوضع في منطقة البيانات داخليًا كمثيل من `PivotField`، وتُرجع خاصية `getFunction()` الخاصة به قيمة من تعداد `ConsolidationFunction`. تتيح لك أداة الإعداد `setFunction()` نفسها التبديل بين التجميعات المتاحة، بما في ذلك `Sum` و`Count` و`Average` و`Max` و`Min` و`Product` و`StdDev` و`StdDevp` و`Var` و`Varp`.
+بعد إضافة الحقل إلى منطقة البيانات، يتيح Aspose.Cells الوصول إليه من خلال كائن `PivotField` الموجود في `PivotTable.getDataFields()`. يحتوي كل `PivotField` على خاصية `Function` من النوع `ConsolidationFunction`؛ تُقرأ القيمة باستخدام `getFunction()` وتُكتب باستخدام `setFunction(...)`، وتتحكم هذه الخاصية في التجميع المطبق على القيم المصدرية للحقل. `ConsolidationFunction` هو تعداد يتضمن الأعضاء `Sum` و`Count` و`Average` و`Max` و`Min` و`Product` و`StdDev` و`StdDevp` و`Var` و`Varp`. وتغطي الأعضاء الستة الأولى الغالبية العظمى من حالات الاستخدام في العالم الفعلي، بينما تمثل الأعضاء الأربعة الأخيرة تجميعات إحصائية مفيدة في تحليل التباين.
 
 {{% alert color="primary" %}}
-لا يؤثر تغيير دالة التلخيص إلا على التجميع، بينما يظل عمود المصدر دون تغيير.
-يمكنك بالتالي ترك حقل بيانات واحد على `Sum` بينما تضيف حقل بيانات ثانٍ يستهدف نفس عمود المصدر لكنه يستخدم `Count` أو `Average`، كل ذلك في جدول محوري واحد.
+لا يؤثر تغيير `Function` على أي شيء سوى التجميع؛ إذ لا يُعدَّل عمود المصدر أو بنية الصفوف والأعمدة في الجدول المحوري. لتغيير التجميع لحقل بيانات موجود، استدعِ `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` ثم استدعِ `pivotTable.calculateData()` لإعادة عرض الجدول المحوري.
 {{% /alert %}}
 
 ```javascript
@@ -92,12 +88,11 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## رسم حقول القيم على محور الصفوف أو الأعمدة
-عندما يحتوي الجدول المحوري على حقلَي بيانات أو أكثر، يعرض Aspose.Cells حقلًا افتراضيًا إضافيًا يُسمى `PivotTable.getValuesField`. يمثل هذا الحقل الافتراضي تجميع كل حقل بيانات موجود في منطقة البيانات. يمكنك سحبه إلى منطقة الصفوف أو الأعمدة باعتباره حقل محوري أساسي، وهو أمر مفيد لعرض مقاييس متعددة جنبًا إلى جنب.
+## رسم حقول القيم على محور الصف أو العمود
+عندما يحتوي الجدول المحوري على حقلين أو أكثر من حقول البيانات، يوفّر Aspose.Cells حقلًا افتراضيًا إضافيًا يمكن الوصول إليه عبر `PivotTable.getValuesField()`. ويمثل هذا الحقل الافتراضي تجميع كل حقل بيانات موجود في منطقة البيانات. ويمكنك سحبه إلى منطقة الصف أو العمود بوصفه حقلًا محوريًا أساسيًا، وهو أمر مفيد لعرض مقاييس متعددة جنبًا إلى جنب.
 
 {{% alert color="primary" %}}
-لا تعمل `PivotTable.getValuesField()` في حالة عدم وجود حقل قيمة أو وجود حقل واحد فقط.
-تستعرض السيناريوهات أدناه ثلاثة أمثلة شاملة من البداية إلى النهاية توضح كل قدرة موصوفة أعلاه على نفس بنية الجدول المحوري.
+لا تعمل `PivotTable.getValuesField()` عند عدم وجود أي حقل قيمة أو عند وجود حقل قيمة واحد فقط.
 {{% /alert %}}
 
 ```javascript
@@ -129,8 +124,11 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_drag.xlsx");
+workbook.save("output_plot.xlsx");
 ```
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

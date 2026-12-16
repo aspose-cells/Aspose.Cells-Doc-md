@@ -1,6 +1,6 @@
 ---
 title: Aspose.Cells for Python via .NET でピボットテーブルの値フィールドを管理する
-linktitle: Aspose.Cells for Python via .NET でピボットテーブルの値フィールドを管理する
+linktitle: 値フィールド
 description: Aspose.Cells for Python via .NET で、ピボットテーブルのデータ領域にベースフィールドを追加する方法、PivotField.function を使用して集計関数を変更する方法、および値フィールドを行または列の軸にプロットする方法を学習します。
 keywords: Aspose.Cells, Python via .NET, ピボットテーブル, 値フィールド, PivotField, PivotField.function, データフィールド, PivotTable.values_field, Sum, Average
 type: docs

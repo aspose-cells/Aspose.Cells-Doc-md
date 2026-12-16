@@ -1,6 +1,6 @@
 ---
-title: Transpose Range
-description: This article explains how to transpose or rotate data from rows to columns or vice versa in Excel files using Aspose.Cells for Python via .NET, with three different approaches.
+title: Transposer une plage
+description: Cet article explique comment transposer ou faire pivoter des données de lignes vers des colonnes ou inversement dans des fichiers Excel à l'aide d'Aspose.Cells for Python via .NET, avec trois approches différentes.
 linktitle: Transposer une plage
 url: /fr/python-net/transpose-rotate-data-from-rows-to-columns-or-vice-versa/
 keywords: Aspose.Cells for Python via .NET, tableur, transposer une plage, faire pivoter les données, fonction TRANSPOSE, formule de tableau dynamique, formule matricielle, Excel TRANSPOSE, Lignes en Colonnes
@@ -9,10 +9,6 @@ weight: 80
 ai_search_scope: cells_pythonnet
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
-
-keywords: Aspose.Cells for Python via .NET, tableur, transposer une plage, faire pivoter les données, fonction TRANSPOSE, formule de tableau dynamique, formule matricielle, Excel TRANSPOSE, Lignes en Colonnes
-type: docs
-weight: 80
 
 {{% alert color="primary" %}}
 Aspose.Cells for Python via .NET prend en charge la transposition (rotation) des données de sorte que les lignes deviennent des colonnes et les colonnes deviennent des lignes de trois manières différentes. La première approche utilise la méthode in-place `range.transpose()` et fonctionne sur toutes les versions d'Excel, tandis que la seconde utilise `cell.set_dynamic_array_formula()` pour écrire une formule moderne de tableau dynamique `=TRANSPOSE(...)` qui se déverse automatiquement dans Excel 365 ou Excel 2021. La troisième approche utilise `cell.set_array_formula()` pour écrire une formule matricielle classique Ctrl+Shift+Enter (CSE) compatible avec les anciennes versions d'Excel. Cet article présente chaque approche avec des instructions étape par étape et des exemples de code complets.

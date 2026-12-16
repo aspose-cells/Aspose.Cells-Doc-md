@@ -86,7 +86,6 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.cells.get("A1").put_value("Tags")
@@ -111,7 +110,6 @@ C#,Aspose,SmartMarker,Excel
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.cells.get("A1").put_value("Scores")
@@ -136,7 +134,6 @@ workbook.save("output-array-numeric.xlsx")
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 cells = workbook.worksheets[0].cells
 # Column B: default marker — values spread vertically down the column

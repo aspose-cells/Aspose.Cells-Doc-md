@@ -88,14 +88,12 @@ Aşağıdaki iş akışı, Akıllı İşaretler kullanılarak bir dizinin tek h�
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Product
     {
         public string[] Tags { get; set; }
     }
-
     static void Main()
     {
         Product product = new Product
@@ -128,14 +126,12 @@ C#,Aspose,SmartMarker,Excel
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Student
     {
         public int[] Scores { get; set; }
     }
-
     static void Main()
     {
         Student student = new Student
@@ -168,14 +164,12 @@ Sayısal diziler, dize dizileriyle tam olarak aynı şekilde birleştirilir; her
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Order
     {
         public string[] Items { get; set; }
     }
-
     static void Main()
     {
         Order order = new Order

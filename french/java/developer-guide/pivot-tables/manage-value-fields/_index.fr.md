@@ -1,8 +1,8 @@
 ---
-title: Champs de valeur dans Aspose.Cells for Java
-description: Apprenez à ajouter des champs de base à la zone de données d'un tableau croisé dynamique, à modifier la fonction de synthèse avec PivotField.Function, et à tracer le champ de valeur sur l'axe Ligne ou Colonne dans Aspose.Cells for Java.
-linktitle: Champs de valeur dans Aspose.Cells for Java
-keywords: Aspose.Cells, Java, tableau croisé dynamique, champ de valeur, PivotField, PivotField.Function, champ de données, PivotTable.ValuesField, Somme, Moyenne
+title: Gérer les champs de valeur d’un tableau croisé dynamique dans Aspose.Cells for Java
+description: Découvrez comment ajouter des champs de base à la région de données d’un tableau croisé dynamique, modifier la fonction de synthèse avec PivotField.Function et tracer le champ de valeur sur l’axe des lignes ou des colonnes dans Aspose.Cells for Java.
+linktitle: Champs de valeur
+keywords: Aspose.Cells, Java, tableau croisé dynamique, champ de valeur, PivotField, PivotField.Function, champ de données, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /fr/java/manage-value-fields/
@@ -10,8 +10,8 @@ ai_search_scope: cells_java
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## Ajout d'un champ à la zone de données
-L'ajout d'un champ de base à la zone de données (valeur) constitue la première étape pour façonner la manière dont un tableau croisé dynamique agrège vos données sources. Aspose.Cells expose `PivotTable.addFieldToArea(PivotFieldType, String)`, une surcharge qui accepte la constante `PivotFieldType.DATA` et le nom de la colonne source. Une fois qu'un champ est ajouté à la zone de données, l'API l'expose via la collection `PivotTable.getDataFields()`, dans l'ordre dans lequel les champs ont été ajoutés. Par défaut, une colonne source numérique est agrégée avec `ConsolidationFunction.SUM`, tandis qu'une colonne non numérique utilise par défaut `COUNT`.
+## Ajout d’un champ à la région de données
+L’ajout d’un champ de base à la région de données (valeurs) constitue la première étape de la définition de la manière dont un tableau croisé dynamique agrège vos données source. Aspose.Cells expose `PivotTable.addFieldToArea(PivotFieldType, String)`, une surcharge qui accepte la constante `PivotFieldType.DATA` et le nom de la colonne source. Une fois qu’un champ est ajouté à la région de données, l’API l’expose via la collection `PivotTable.getDataFields()`, dans l’ordre d’ajout des champs. Par défaut, une colonne source numérique est résumée avec `ConsolidationFunction.SUM`, tandis qu’une colonne non numérique utilise `COUNT` par défaut.
 
 ```java
 import com.aspose.cells.*;
@@ -67,11 +67,10 @@ workbook.save("output_drag.xlsx");
 ```
 
 ## Modification de la fonction de synthèse
-Chaque champ placé dans la zone de données est encapsulé en interne en tant qu'instance de `PivotField`, et sa propriété `getFunction()` renvoie une valeur de l'énumération `ConsolidationFunction`. Le même setter `setFunction(...)` vous permet de basculer entre les agrégats disponibles, notamment `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` et `VARP`.
+Une fois qu’un champ figure dans la région de données, Aspose.Cells l’expose via l’objet `PivotField` de `PivotTable.getDataFields()`. Chaque `PivotField` possède un paramètre `Function` de type `ConsolidationFunction` — lu avec `getFunction()` et défini avec `setFunction(...)` — qui contrôle l’agrégat appliqué aux valeurs sous-jacentes de ce champ. `ConsolidationFunction` est une énumération dont les membres sont `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` et `VARP`. Les six premiers couvrent la grande majorité des cas d’utilisation réels, tandis que les quatre derniers sont des agrégats statistiques utiles pour l’analyse de la variance.
 
 {{% alert color="primary" %}}
-La modification de `Function` n'affecte que l'agrégat, la colonne source ne change pas.
-Vous pouvez donc conserver un champ de données avec la fonction `SUM` tout en ajoutant un second champ de données qui cible la même colonne source mais utilise `COUNT` ou `AVERAGE`, le tout dans un seul tableau croisé dynamique.
+La modification de `Function` affecte uniquement l’agrégat ; la colonne source et la structure des lignes et des colonnes du tableau croisé dynamique ne sont pas modifiées. Pour changer l’agrégat d’un champ de données existant, appelez `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)`, puis appelez `pivotTable.calculateData()` pour recalculer le tableau croisé dynamique.
 {{% /alert %}}
 
 ```java
@@ -110,12 +109,11 @@ pivotTable.calculateData();
 workbook.save("output_function.xlsx");
 ```
 
-## Tracé des champs de valeur sur l'axe Ligne ou Colonne
-Lorsqu'un tableau croisé dynamique contient deux champs de données ou plus, Aspose.Cells expose un champ virtuel supplémentaire appelé `PivotTable.getValuesField()`. Ce champ virtuel représente l'agrégat de chaque champ de données résidant dans la zone de données. Vous pouvez le faire glisser dans la zone Ligne ou Colonne en tant que champ de pivot de base, ce qui est utile pour disposer plusieurs mesures côte à côte.
+## Placement de champs de valeur sur l’axe des lignes ou des colonnes
+Lorsqu’un tableau croisé dynamique contient deux champs de données ou plus, Aspose.Cells expose un champ virtuel supplémentaire appelé `PivotTable.getValuesField()`. Ce champ virtuel représente l’agrégat de tous les champs de données présents dans la région de données. Vous pouvez le faire glisser dans la région des lignes ou des colonnes en tant que champ de base du tableau croisé dynamique, ce qui est utile pour disposer plusieurs mesures côte à côte.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()` ne fonctionne pas s'il n'y a aucun ou un seul champ de valeur.
-Les scénarios ci-dessous présentent trois exemples de bout en bout qui illustrent chaque capacité décrite ci-dessus sur la même structure de tableau croisé dynamique.
+`PivotTable.getValuesField()` ne fonctionne pas s’il n’existe aucun champ de valeur ou s’il n’en existe qu’un.
 {{% /alert %}}
 
 ```java

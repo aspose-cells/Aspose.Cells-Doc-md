@@ -86,7 +86,6 @@ Aspose.Cells 中的智能标记是一项基于模板的功能，可使用 `&=Dat
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.cells.get("A1").put_value("Tags")
@@ -111,7 +110,6 @@ C#,Aspose,SmartMarker,Excel
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 worksheet = workbook.worksheets[0]
 worksheet.cells.get("A1").put_value("Scores")
@@ -136,7 +134,6 @@ JSON 数字的连接方式与字符串相同——每个元素都保留其纯数
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook()
 cells = workbook.worksheets[0].cells
 # Column B: default marker — values spread vertically down the column

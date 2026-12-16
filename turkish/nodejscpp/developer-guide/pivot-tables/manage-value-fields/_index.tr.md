@@ -1,8 +1,8 @@
 ---
-title: Aspose.Cells for Node.js via C++'te PivotTable değer alanlarını yönetme
-description: Aspose.Cells for Node.js via C++ içinde temel alanları pivot tablonun veri bölgesine eklemeyi, PivotField.Function ile özetleme işlevini değiştirmeyi ve değer alanını Satır veya Sütun eksenine yerleştirmeyi öğrenin.
+title: Aspose.Cells for Node.js via C++ ile Özet Tablosu Değer Alanlarını Yönetme
+description: Aspose.Cells for Node.js via C++ kullanarak bir özet tablosunun veri bölgesine temel alanlar eklemeyi, özet işlevini PivotField.Function ile değiştirmeyi ve değer alanını Satır veya Sütun eksenine yerleştirmeyi öğrenin.
 linktitle: Değer Alanları
-keywords: Aspose.Cells, Node.js via C++, pivot tablo, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Sum, Average
+keywords: Aspose.Cells, Node.js via C++, özet tablo, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /tr/nodejs-cpp/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Veri Bölgesine Alan Ekleme
-Bir temel alanı veri (değer) bölgesine eklemek, pivot tablonun kaynak verilerinizi nasıl topladığını şekillendirmede ilk adımdır. Aspose.Cells, `PivotFieldType.Data` sabitini ve kaynak sütun adını kabul eden `PivotTable.addFieldToArea(PivotFieldType, string)` aşırı yüklemesini sunar. Bir alan veri bölgesine eklendiğinde, API bunu `PivotTable.getDataFields()` koleksiyonu aracılığıyla, alanların eklendiği sırayla sunar. Varsayılan olarak, sayısal bir kaynak sütun `ConsolidationFunction.Sum` ile özetlenirken, sayısal olmayan bir sütun `Count` varsayılan değerini alır.
+Bir temel alanı veri (değer) bölgesine eklemek, bir özet tablosunun kaynak verileri nasıl toplulaştıracağını belirlemenin ilk adımıdır. Aspose.Cells, `PivotFieldType.Data` sabitini ve kaynak sütun adını kabul eden `PivotTable.addFieldToArea(PivotFieldType, string)` aşırı yüklemesini sunar. Bir alan veri bölgesine eklendiğinde, API bu alanı `PivotTable.getDataFields()` koleksiyonunda, alanların eklenme sırasına göre sunar. Varsayılan olarak, sayısal bir kaynak sütun `ConsolidationFunction.Sum` ile özetlenirken sayısal olmayan bir sütunda `Count` kullanılır.
 
 ```javascript
 const AsposeCells = require("aspose.cells.node");
@@ -42,19 +42,15 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
-pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
-pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_plot.xlsx");
+workbook.save("output_drag.xlsx");
 ```
 
-## Özetleme İşlevini Değiştirme
-Veri bölgesine yerleştirilen her alan dahili olarak bir `PivotField` örneği olarak sarılır ve `getFunction()` özelliği `ConsolidationFunction` enum'undan bir değer döndürür. Aynı `setFunction()` ayarlayıcısı, `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` ve `Varp` dahil mevcut toplamlar arasında geçiş yapmanıza olanak tanır.
+## Özet İşlevini Değiştirme
+Bir alan veri bölgesinde bulunduğunda, Aspose.Cells bu alanı `PivotTable.getDataFields()` koleksiyonundaki `PivotField` nesnesi aracılığıyla sunar. Her `PivotField`, `ConsolidationFunction` türünde bir `Function` ayarına sahiptir. Bu ayar `getFunction()` ile okunur, `setFunction(...)` ile yazılır ve alanın dayandığı değerlere uygulanan toplulaştırmayı kontrol eder. `ConsolidationFunction`, `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` ve `Varp` üyelerinden oluşan bir sabit listesi türüdür; ilk altısı gerçek dünyadaki kullanım senaryolarının büyük çoğunluğunu karşılar, son dördü ise varyans analizi için yararlı istatistiksel toplulaştırmalardır.
 
 {{% alert color="primary" %}}
-Özetleme işlevini değiştirmek yalnızca toplamı etkiler, kaynak sütun değişmez.
-Bu nedenle bir veri alanını `Sum` olarak bırakırken, aynı kaynak sütunu hedefleyen ancak `Count` veya `Average` kullanan ikinci bir veri alanını tek bir pivot içinde ekleyebilirsiniz.
+`Function` değerini değiştirmek yalnızca toplulaştırmayı etkiler; kaynak sütun ve özet tablonun satır/sütun yapısı değiştirilmez. Var olan bir veri alanının toplulaştırmasını değiştirmek için `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` çağırın, ardından özet tabloyu yeniden hesaplamak üzere `pivotTable.calculateData()` çağırın.
 {{% /alert %}}
 
 ```javascript
@@ -93,11 +89,10 @@ workbook.save("output_function.xlsx");
 ```
 
 ## Değer Alanlarını Satır veya Sütun Eksenine Yerleştirme
-Bir pivot tablo iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.getValuesField` adlı ek bir sanal alan sunar. Bu sanal alan, veri bölgesinde bulunan her veri alanının toplamını temsil eder. Birden fazla ölçüyü yan yana düzenlemek için kullanışlı olan bu alanı, temel bir pivot alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz.
+Bir özet tablosu iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.getValuesField()` adlı ek bir sanal alan sunar. Bu sanal alan, veri bölgesinde bulunan tüm veri alanlarının toplulaştırmasını temsil eder. Bu sanal alanı, temel bir özet tablosu alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz; bu, birden fazla ölçütü yan yana yerleştirmek için yararlıdır.
 
 {{% alert color="primary" %}}
-`PivotTable.getValuesField()`, hiç değer alanı yoksa veya yalnızca bir değer alanı varsa çalışmaz.
-Aşağıdaki senaryolar, yukarıda açıklanan her yeteneği aynı pivot yapısına karşı gösteren üç uçtan uca örnek üzerinden ilerler.
+`PivotTable.getValuesField()`, hiçbir değer alanı yoksa veya yalnızca bir değer alanı varsa çalışmaz.
 {{% /alert %}}
 
 ```javascript
@@ -129,8 +124,11 @@ pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Category");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Row, "Item");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, "Year");
 pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Data, "Amount");
+pivotTable.getDataFields().get(1).setFunction(AsposeCells.ConsolidationFunction.Count);
+pivotTable.addFieldToArea(AsposeCells.PivotFieldType.Column, pivotTable.getValuesField());
 pivotTable.calculateData();
-workbook.save("output_drag.xlsx");
+workbook.save("output_plot.xlsx");
 ```
 
 {{< app/cells/assistant language="nodejs-cpp" >}}

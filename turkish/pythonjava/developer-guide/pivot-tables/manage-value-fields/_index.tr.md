@@ -1,8 +1,8 @@
 ---
-title: Aspose.Cells for Python via Java'da Değer Alanları
-description: Aspose.Cells for Python via Java'da bir pivot tablonun veri bölgesine temel alanların nasıl ekleneceğini, PivotField.Function ile özet fonksiyonunun nasıl değiştirileceğini ve değer alanının Satır veya Sütun eksenine nasıl yerleştirileceğini öğrenin.
+title: Aspose.Cells for Python via Java ile Özet Tablosu Değer Alanlarını Yönetme
+description: Aspose.Cells for Python via Java ile bir özet tablosunun veri bölgesine temel alanları nasıl ekleyeceğinizi, özet işlevini PivotField.Function ile nasıl değiştireceğinizi ve değer alanını Satır veya Sütun eksenine nasıl yerleştireceğinizi öğrenin.
 linktitle: Değer Alanları
-keywords: Aspose.Cells, Python via Java, pivot tablosu, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Toplam, Ortalama
+keywords: Aspose.Cells, Python via Java, özet tablosu, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Toplam, Ortalama
 type: docs
 weight: 230
 url: /tr/python-java/manage-value-fields/
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Veri Bölgesine Alan Ekleme
-Bir temel alanı veri (değer) bölgesine eklemek, pivot tablonun kaynak verilerinizi nasıl topladığını şekillendirmedeki ilk adımdır. Aspose.Cells, `PivotFieldType.DATA` sabitini ve kaynak sütun adını kabul eden `PivotTable.addFieldToArea(PivotFieldType, string)` aşırı yüklemesini kullanıma sunar. Bir alan veri bölgesine eklendikten sonra, API bu alanı, alanların eklenme sırasına göre `PivotTable.DataFields` koleksiyonu aracılığıyla kullanıma sunar. Varsayılan olarak, sayısal bir kaynak sütun `ConsolidationFunction.SUM` ile özetlenirken, sayısal olmayan bir sütun için varsayılan değer `COUNT`'tur.
+Kaynak verilerin bir özet tablosunda hangi toplulaştırma işlemlerine tabi tutulacağını belirleyen ilk adım, veri (değer) bölgesine temel bir alan eklemektir. Aspose.Cells, `PivotTable.addFieldToArea(PivotFieldType, str)` yöntemini sunar. Bu yöntemin, `PivotFieldType.DATA` sabitini ve kaynak sütun adını kabul eden bir aşırı yüklemesi vardır. Alan veri bölgesine eklendiğinde, API bu alanı `PivotTable.getDataFields()` koleksiyonunda, alanların eklenme sırasına göre sunar. Varsayılan olarak, sayısal kaynak sütunlar `ConsolidationFunction.SUM` ile özetlenir; sayısal olmayan sütunlarda ise `COUNT` kullanılır.
 
 ```python
 import jpype
@@ -47,12 +47,11 @@ workbook.save("output_drag.xlsx")
 jpype.shutdownJVM()
 ```
 
-## Özet Fonksiyonunu Değiştirme
-Veri bölgesine yerleştirilen her alan dahili olarak bir `PivotField` örneği olarak sarmalanır ve `Function` özelliği `ConsolidationFunction` enum'undan bir değer döndürür. Aynı `Function` ayarlayıcısı, `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STDDEV`, `STDDEVP`, `VAR` ve `VARP` dahil olmak üzere kullanılabilir toplamalar arasında geçiş yapmanıza olanak tanır.
+## Özet İşlevini Değiştirme
+Alan veri bölgesine eklendikten sonra, Aspose.Cells bu alanı `PivotTable.getDataFields()` içindeki `PivotField` nesnesi aracılığıyla sunar. Her `PivotField`, alanın temel değerlerine uygulanan özetleme işlemini kontrol eden `ConsolidationFunction` türünde bir `Function` ayarına sahiptir. Bu ayar `getFunction()` ile okunur ve `setFunction(...)` ile yazılır. `ConsolidationFunction`, `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` ve `VARP` üyelerinden oluşan bir enum türüdür; ilk altı üye gerçek dünyadaki kullanım durumlarının büyük çoğunluğunu karşılar, son dört üye ise varyans analizinde yararlı olan istatistiksel toplamları sunar.
 
 {{% alert color="primary" %}}
-`Function`'ı değiştirmek yalnızca toplamayı etkiler, kaynak sütun değişmez.
-Bu nedenle, aynı kaynak sütunu hedefleyen ancak `COUNT` veya `AVERAGE` kullanan ikinci bir veri alanı eklerken tek bir veri alanını `SUM` olarak bırakabilirsiniz; tümü tek bir pivot içinde gerçekleşir.
+`Function` değerini değiştirmek yalnızca özetleme işlemini etkiler; kaynak sütun ve özet tablosunun satır/sütun yapısı değiştirilmez. Mevcut bir veri alanının özetleme işlemini değiştirmek için `pivot_table.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` çağrısı yapın ve ardından özet tablosunu yeniden oluşturmak için `pivot_table.calculateData()` çağrısı yapın.
 {{% /alert %}}
 
 ```python
@@ -92,11 +91,10 @@ jpype.shutdownJVM()
 ```
 
 ## Değer Alanlarını Satır veya Sütun Eksenine Yerleştirme
-Bir pivot tablo iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.ValuesField` adında ek bir sanal alan sunar. Bu sanal alan, veri bölgesinde bulunan her veri alanının toplamını temsil eder. Onu, birden çok ölçüyü yan yana düzenlemek için kullanışlı bir temel pivot alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz.
+Bir özet tablosu iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.getValuesField()` adlı ek bir sanal alan sunar. Bu sanal alan, veri bölgesinde bulunan her veri alanının özet değerini temsil eder. Bunu temel bir özet tablosu alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz. Bu yaklaşım, birden fazla ölçünü yan yana yerleştirmek için yararlıdır.
 
 {{% alert color="primary" %}}
-`PivotTable.ValuesField`, değer alanı yoksa veya yalnızca bir tane varsa çalışmaz.
-Aşağıdaki senaryolar, yukarıda açıklanan her bir yeteneği aynı pivot yapısına karşı gösteren üç uçtan uca örnek üzerinden ilerler.
+`PivotTable.getValuesField()`, değer alanı yoksa veya yalnızca bir değer alanı varsa çalışmaz.
 {{% /alert %}}
 
 ```python

@@ -1,7 +1,7 @@
 ---
-title: Sparklines in Aspose.Cells for .NET
+title: Sparkline in Aspose.Cells for .NET
 description: Aspose.Cells è una libreria .NET per lavorare con file di fogli di calcolo che supporta la creazione di sparkline — grafici in miniatura inseriti nelle celle del foglio di lavoro. Questo articolo spiega come aggiungere e personalizzare sparkline a linea, a colonna e win/loss utilizzando la libreria Aspose.Cells.
-linktitle: Sparklines
+linktitle: Sparkline
 keywords: Aspose.Cells, libreria .NET, foglio di calcolo, sparkline, sparkline a linea, sparkline a colonna, sparkline win/loss, SparklineGroup, SparklineType
 type: docs
 weight: 195
@@ -16,16 +16,16 @@ Aspose.Cells supporta la creazione di sparkline all'interno delle celle del fogl
 
 ## **Introduzione**
 Le sparkline sono minuscoli grafici all'interno delle celle, utili quando si desidera visualizzare rapidamente un andamento accanto a una riga o colonna di dati senza occupare lo spazio di un grafico completo. Excel supporta tre tipi di sparkline: **linea**, **colonna** e **win/loss**. Aspose.Cells rispecchia questa funzionalità tramite le API `SparklineGroup` e `SparklineGroupCollection` presenti nel namespace `Aspose.Cells.Charts`.
-In Aspose.Cells, ogni sparkline aggiunta viene creata tramite `worksheet.SparklineGroups.Add(...)`, che restituisce un oggetto `SparklineGroup`. È quindi possibile utilizzare tale oggetto per impostare il tipo di sparkline, l'intervallo di dati, la cella di destinazione e le proprietà visive come colore della linea, spessore della linea, marcatori e indicatori dei punti massimi/minimi.
+In Aspose.Cells, ogni sparkline aggiunta viene creata tramite `worksheet.SparklineGroups.Add(...)`, che restituisce l'indice del gruppo appena aggiunto. Il gruppo si recupera con `worksheet.SparklineGroups[index]`. È quindi possibile utilizzare tale oggetto per impostare il tipo di sparkline, l'intervallo di dati, la cella di destinazione e le proprietà visive come colore della linea, spessore della linea, marcatori e indicatori dei punti massimi/minimi.
 Questo articolo illustra ciascuno dei tre tipi di sparkline supportati da Aspose.Cells — **Linea**, **Colonna** e **Win/Loss** — e mostra come aggiungerli, personalizzarne i colori e salvare la cartella di lavoro risultante.
 
-## **Sparkline a Linea**
+## **Sparkline a linea**
 Una sparkline a linea disegna una linea continua attraverso i punti dati di una serie, rendendola la scelta più naturale per mostrare andamenti nel tempo. In Aspose.Cells, una sparkline a linea viene creata passando `SparklineType.Line` al metodo `SparklineGroups.Add`.
 1. Creare un nuovo `Workbook` e accedere al primo foglio di lavoro.
 2. Popolare una riga di dati di origine (ad esempio, riga 1, colonne da A a E) con i valori che si desidera visualizzare.
 3. Creare un `CellArea` che descriva la cella di destinazione in cui verrà disegnata la sparkline.
 4. Chiamare `worksheet.SparklineGroups.Add(SparklineType.Line, "A1:E1", false, dest)`. Il terzo argomento — `false` — indica ad Aspose.Cells che l'intervallo di dati è orizzontale (una riga), non verticale (una colonna).
-5. Facoltativamente, personalizzare il `SparklineGroup` restituito. Per una sparkline a linea, è possibile impostare il colore della linea utilizzando `group.Line.Color` (che richiede un `CellsColor` da `Aspose.Cells.Drawing`), regolare lo spessore della linea e attivare/disattivare i marcatori dei punti massimi/minimi.
+5. Facoltativamente, personalizzare il `SparklineGroup` restituito. Per una sparkline a linea, è possibile impostare il colore della linea utilizzando `group.SeriesColor` (che richiede un `CellsColor` creato tramite `workbook.CreateCellsColor()`), regolare lo spessore della linea con `group.LineWeight` e attivare/disattivare i marcatori dei punti massimi/minimi.
 6. Salvare la cartella di lavoro.
 L'esempio seguente crea una cartella di lavoro, scrive i valori 5, -3, 8, -2, 6 nelle celle da A1 a E1 e aggiunge una sparkline a linea nella cella F1 che traccia tali valori. Personalizza inoltre il colore della linea in rosso e abilita i marcatori per i punti massimi e minimi.
 
@@ -74,7 +74,7 @@ namespace SparklineDemo
 }
 ```
 
-## **Sparkline a Colonna**
+## **Sparkline a colonna**
 Una sparkline a colonna rappresenta ciascun punto dati come una barra verticale. Questo la rende particolarmente adatta a dati la cui magnitudine è significativa — ad esempio, cifre di vendite mensili o conteggi. In Aspose.Cells, si crea una sparkline a colonna passando `SparklineType.Column` al metodo `SparklineGroups.Add`.
 La procedura rispecchia l'esempio della sparkline a linea:
 1. Creare un nuovo `Workbook` e accedere al primo foglio di lavoro.
@@ -198,7 +198,7 @@ namespace SparklineDemo
 }
 ```
 
-## **Combinazione dei Tre Tipi di Sparkline**
+## **Combinazione di tutti e tre i tipi di sparkline**
 L'esempio combinato di seguito crea una singola cartella di lavoro, popola la riga 1 con i valori 5, -3, 8, -2, 6, quindi aggiunge tre gruppi di sparkline nelle celle F1, F2 e F3 — uno per ciascun tipo — in modo che il file risultante dimostri tutti e tre gli stili di sparkline contemporaneamente.
 
 ```csharp
@@ -254,16 +254,16 @@ stackedGroup.SeriesColor = stackedColor;
 workbook.Save("output_all.xlsx");
 ```
 
-## **Personalizzazione dell'Aspetto delle Sparkline**
+## **Personalizzazione dell'aspetto delle sparkline**
 Una volta che un `SparklineGroup` è stato creato e aggiunto a `worksheet.SparklineGroups`, è possibile leggere o modificare diverse proprietà visive prima di salvare la cartella di lavoro. Le proprietà più comunemente personalizzate sono:
 - **`group.Type`** — il `SparklineType` (Line, Column o Stacked). Viene impostato quando il gruppo viene aggiunto, ma è possibile rileggerlo per conferma.
-- **`group.Line.Color`** — il colore della linea, espresso come `CellsColor` creato tramite `workbook.CreateCellsColor()`. Questa è la proprietà da utilizzare per il colore del tratto della sparkline a linea.
-- **`group.Line.Weight`** — lo spessore della linea in punti. Valori più alti producono linee più spesse.
+- **`group.SeriesColor`** — il colore della serie, espresso come `CellsColor` creato tramite `workbook.CreateCellsColor()`. Questa è la proprietà da utilizzare per il colore del tratto della sparkline a linea.
+- **`group.LineWeight`** — lo spessore della linea in punti. Valori più alti producono linee più spesse.
 - **Marcatori dei punti massimi/minimi** — flag che attivano piccoli marcatori sui punti dati più alti e più bassi, utili per evidenziare gli estremi.
 - **Marcatori dei punti primo/ultimo/negativo** — flag che attivano/disattivano i marcatori sui punti dati primo, ultimo e negativo.
-Per modificare un colore, creare sempre un'istanza di `CellsColor` e assegnarla alla proprietà pertinente. Non assegnare un `System.Drawing.Color` direttamente alle proprietà del colore della sparkline — queste si aspettano il tipo `CellsColor` da `Aspose.Cells.Drawing`. Il metodo `SparklineGroups.Add` stesso restituisce un oggetto `SparklineGroup` completamente tipizzato, quindi è possibile concatenare le assegnazioni di proprietà sul valore restituito o memorizzarlo in una variabile locale e personalizzarlo prima di salvare.
+Per modificare un colore, creare sempre un'istanza di `CellsColor` e assegnarla alla proprietà pertinente. Non assegnare un `System.Drawing.Color` direttamente alle proprietà del colore della sparkline — queste si aspettano il tipo `CellsColor` da `Aspose.Cells`. Il metodo `SparklineGroups.Add` restituisce l'indice del gruppo appena aggiunto, quindi recuperare il gruppo con `worksheet.SparklineGroups[index]` prima di personalizzarlo.
 
-## Articoli Correlati
+## Articoli correlati
 - [Convertire Sparkline in Immagine e HTML in Aspose.Cells for .NET](/cells/it/net/convert-sparkline-to-image-and-html/)
 - [Aggiungere Campi Filtro a una Tabella Pivot in Aspose.Cells for .NET](/cells/it/net/add-page-field-in-pivot-table/)
 - [Applicare Stili alle Tabelle Pivot in Aspose.Cells for .NET](/cells/it/net/apply-style-to-pivot-table/)

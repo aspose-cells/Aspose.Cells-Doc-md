@@ -1,8 +1,8 @@
 ---
-title: Aspose.Cells for Java 中的值字段
-description: 学习如何在 Aspose.Cells for Java 中将基础字段添加到数据透视表的数据区域，使用 PivotField.Function 更改汇总函数，以及将值字段绘制到行轴或列轴上。
+title: 在 Aspose.Cells for Java 中管理数据透视表的值字段
+description: 了解如何将基础字段添加到数据透视表的数据区域，如何使用 PivotField.Function 更改汇总函数，以及如何在 Aspose.Cells for Java 中将值字段绘制到行轴或列轴上。
 linktitle: 值字段
-keywords: Aspose.Cells, Java, 数据透视表, 值字段, PivotField, PivotField.Function, 数据字段, PivotTable.ValuesField, Sum, Average
+keywords: Aspose.Cells, Java, 数据透视表, 值字段, PivotField, PivotField.Function, 数据字段, PivotTable.ValuesField, 求和, 平均值
 type: docs
 weight: 230
 url: /zh/java/manage-value-fields/
@@ -10,8 +10,8 @@ ai_search_scope: cells_java
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-## 将字段添加到数据区域
-将基础字段添加到数据（值）区域是塑造数据透视表如何汇总源数据的第一步。Aspose.Cells 公开了 `PivotTable.addFieldToArea(PivotFieldType, String)` 重载方法，该方法接受常量 `PivotFieldType.DATA` 和源列名称作为参数。字段被添加到数据区域后，API 会通过 `PivotTable.getDataFields()` 集合按字段添加的顺序将其公开。默认情况下，数值型源列使用 `ConsolidationFunction.SUM` 进行汇总，而非数值型列默认使用 `COUNT`。
+## 向数据区域添加字段
+将基础字段添加到数据（值）区域是配置数据透视表汇总源数据方式的第一步。Aspose.Cells 提供 `PivotTable.addFieldToArea(PivotFieldType, String)` 重载，该重载接受常量 `PivotFieldType.DATA` 和源列名称。字段添加到数据区域后，API 会通过 `PivotTable.getDataFields()` 集合公开该字段，集合中的字段按添加顺序排列。默认情况下，数值类型的源列使用 `ConsolidationFunction.SUM` 汇总，非数值类型的源列则默认使用 `COUNT`。
 
 ```java
 import com.aspose.cells.*;
@@ -67,11 +67,10 @@ workbook.save("output_drag.xlsx");
 ```
 
 ## 更改汇总函数
-数据区域中的每个字段在内部都被包装为 `PivotField` 实例，其 `getFunction()` 属性返回 `ConsolidationFunction` 枚举中的一个值。同一 `setFunction(...)` setter 允许您在可用的汇总函数之间切换，包括 `SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STD_DEV`、`STD_DEVP`、`VAR` 和 `VARP`。
+字段位于数据区域后，可以通过 `PivotTable.getDataFields()` 中的 `PivotField` 对象访问该字段。每个 `PivotField` 都有一个类型为 `ConsolidationFunction` 的 `Function` 设置，可通过 `getFunction()` 读取，并通过 `setFunction(...)` 写入，用于控制对该字段基础值执行的聚合运算。`ConsolidationFunction` 是一个枚举，包含 `SUM`、`COUNT`、`AVERAGE`、`MAX`、`MIN`、`PRODUCT`、`STD_DEV`、`STD_DEVP`、`VAR` 和 `VARP` 成员。前六个成员涵盖绝大多数实际使用场景，后四个成员则提供用于方差分析的统计聚合函数。
 
 {{% alert color="primary" %}}
-更改 `Function` 仅影响汇总方式，源列不会改变。
-因此，您可以在同一个数据透视表中保留一个 `SUM` 的数据字段，同时添加第二个针对同一源列但使用 `COUNT` 或 `AVERAGE` 的数据字段。
+更改 `Function` 仅影响聚合运算，不会修改源列或数据透视表的行/列结构。若要更改现有数据字段的聚合方式，请调用 `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)`，然后调用 `pivotTable.calculateData()`，以重新呈现数据透视表。
 {{% /alert %}}
 
 ```java
@@ -111,11 +110,10 @@ workbook.save("output_function.xlsx");
 ```
 
 ## 将值字段绘制到行轴或列轴
-当数据透视表包含两个或更多数据字段时，Aspose.Cells 会公开一个名为 `PivotTable.getValuesField()` 的额外虚拟字段。该虚拟字段表示数据区域中每个数据字段的汇总。您可以将其作为基础数据透视字段拖到行区域或列区域，这对于并排排列多个度量值非常有用。
+当数据透视表包含两个或更多数据字段时，Aspose.Cells 会公开一个附加的虚拟字段，可通过 `PivotTable.getValuesField()` 获取。该虚拟字段表示对数据区域中所有数据字段进行聚合后得到的值。可以将其作为基础数据透视字段拖入行区域或列区域，以便并排显示多个度量值。
 
 {{% alert color="primary" %}}
-如果没有值字段或仅有一个值字段，`PivotTable.getValuesField()` 不起作用。
-以下场景通过三个端到端示例演示了上述每个功能，这些示例都针对相同的数据透视结构。
+当不存在值字段或仅存在一个值字段时，`PivotTable.getValuesField()` 不起作用。
 {{% /alert %}}
 
 ```java

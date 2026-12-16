@@ -1,8 +1,8 @@
 ---
-title: Aspose.Cells for Node.js via Java'da Değer Alanları
-description: Aspose.Cells for Node.js via Java'da bir pivot tablosunun veri bölgesine temel alanların nasıl ekleneceğini, PivotField.Function ile özetleme işlevinin nasıl değiştirileceğini ve değer alanının Satır veya Sütun eksenine nasıl yerleştirileceğini öğrenin.
+title: Aspose.Cells for Node.js via Java ile Özet Tablosu Değer Alanlarını Yönetme
+description: Java üzerinden Aspose.Cells for Node.js ile bir özet tablosunun veri bölgesine temel alanlar eklemeyi, özet işlevini PivotField.Function ile değiştirmeyi ve değer alanını Satır veya Sütun eksenine yerleştirmeyi öğrenin.
 linktitle: Değer Alanları
-keywords: Aspose.Cells, Node.js via Java, pivot tablosu, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Toplam, Ortalama
+keywords: Aspose.Cells, Java üzerinden Node.js, özet tablosu, değer alanı, PivotField, PivotField.Function, veri alanı, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230
 url: /tr/nodejs-java/manage-value-fields/
@@ -10,10 +10,8 @@ ai_search_scope: cells_nodejsjava
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
-Değer alanları her pivot tablosunun kalbidir; kaynak verileri özetleyen sayısal toplamlardır. Aspose.Cells for Node.js via Java'da bir pivot tablosunun veri bölgesi, `PivotTable.addFieldToArea` aracılığıyla temel alanlar eklenerek doldurulur ve bu bölgeye yerleştirilen her alan kendi özetleme işlevine sahip olabilir. İki veya daha fazla veri alanı mevcut olduğunda, Aspose.Cells özel bir toplam alanı olan `PivotTable.getValuesField()`'ı sunar; bu alan bir temel alan gibi Satır veya Sütun eksenine yerleştirilebilir ve değer alanlarının düzende nasıl görüneceği üzerinde daha ayrıntılı kontrol sağlar.
-
-## Veri Bölgesine Alan Ekleme
-Veri (değer) bölgesine bir temel alan eklemek, pivot tablosunun kaynak verilerinizi nasıl toplayacağını şekillendirmede ilk adımdır. Aspose.Cells, `PivotFieldType.DATA` sabitini ve kaynak sütun adını kabul eden bir aşırı yükleme olan `PivotTable.addFieldToArea(PivotFieldType, string)`'ı sunar. Bir alan veri bölgesine eklendikten sonra, API onu alanların eklendiği sırayla `PivotTable.getDataFields()` koleksiyonu aracılığıyla sunar. Varsayılan olarak, sayısal bir kaynak sütun `ConsolidationFunction.SUM` ile özetlenirken, sayısal olmayan bir sütun varsayılan olarak `COUNT` olur.
+## Veri Bölgesine Bir Alan Ekleme
+Bir özet tablosunun veri (değer) bölgesine temel alan eklemek, özet tablosunun kaynak verileri nasıl toplulaştırdığını şekillendirmenin ilk adımıdır. Aspose.Cells, `PivotFieldType.DATA` sabitini ve kaynak sütunun adını kabul eden `PivotTable.addFieldToArea(PivotFieldType, string)` aşırı yüklemesini sunar. Bir alan veri bölgesine eklendiğinde, API bu alanı `PivotTable.getDataFields()` koleksiyonunda, alanların eklenme sırasına göre sunar. Varsayılan olarak sayısal bir kaynak sütun `ConsolidationFunction.SUM` ile özetlenir; sayısal olmayan sütunda ise `COUNT` işlevi kullanılır.
 
 ```javascript
 const AsposeCells = require("aspose.cells");
@@ -48,12 +46,11 @@ pivotTable.calculateData();
 workbook.save("output_drag.xlsx");
 ```
 
-## Özetleme İşlevini Değiştirme
-Veri bölgesine yerleştirilen her alan dahili olarak bir `PivotField` örneği olarak sarılır ve `getFunction()` özelliği `ConsolidationFunction` enum'undan bir değer döndürür. Aynı `setFunction()` ayarlayıcısı, `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` ve `VARP` dahil mevcut toplamlar arasında geçiş yapmanızı sağlar.
+## Özet İşlevini Değiştirme
+Bir alan veri bölgesinde bulunduğunda, Aspose.Cells bu alanı `PivotTable.getDataFields()` koleksiyonundaki ilgili `PivotField` nesnesi aracılığıyla sunar. Her `PivotField`, `ConsolidationFunction` türünde bir `Function` ayarına sahiptir — `getFunction()` ile okunur, `setFunction(...)` ile yazılır — ve bu ayar, alanın dayandığı değerler üzerinde uygulanan toplulaştırma işlevini denetler. `ConsolidationFunction`, `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR` ve `VARP` üyelerinden oluşan bir enum'dür. İlk altı üye gerçek dünyadaki kullanım senaryolarının büyük çoğunluğunu karşılarken son dördü, varyans analizi için yararlı istatistiksel toplulaştırma işlevleridir.
 
 {{% alert color="primary" %}}
-`Function`'ı değiştirmek yalnızca toplamı etkiler, kaynak sütun değişmez.
-Bu nedenle bir veri alanını `SUM` olarak bırakırken, aynı kaynak sütunu hedefleyen ancak `COUNT` veya `AVERAGE` kullanan ikinci bir veri alanını tek bir pivotta ekleyebilirsiniz.
+`Function` değerini değiştirmek yalnızca toplulaştırma işlevini etkiler; kaynak sütun ve özet tablosunun satır/sütun yapısı değiştirilmez. Mevcut bir veri alanının toplulaştırma işlevini değiştirmek için `pivotTable.getDataFields().get(i).setFunction(ConsolidationFunction.<X>)` çağrısını yapın, ardından `pivotTable.calculateData()` çağrısıyla özet tablosunu yeniden hesaplayın.
 {{% /alert %}}
 
 ```javascript
@@ -92,11 +89,10 @@ workbook.save("output_function.xlsx");
 ```
 
 ## Değer Alanlarını Satır veya Sütun Eksenine Yerleştirme
-Bir pivot tablosu iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.getValuesField()` adlı ek bir sanal alanı sunar. Bu sanal alan, veri bölgesinde bulunan her veri alanının toplamını temsil eder. Bunu bir temel pivot alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz; bu, birden çok ölçüyü yan yana düzenlemek için kullanışlıdır.
+Bir özet tablosu iki veya daha fazla veri alanı içerdiğinde, Aspose.Cells `PivotTable.getValuesField()` adlı ek bir sanal alan sunar. Bu sanal alan, veri bölgesinde bulunan tüm veri alanlarının toplulaştırmasını temsil eder. Bunu temel bir özet tablosu alanı olarak Satır veya Sütun bölgesine sürükleyebilirsiniz; bu, birden fazla ölçütü yan yana yerleştirmek için yararlıdır.
 
 {{% alert color="primary" %}}
-Hiç değer alanı yoksa veya yalnızca bir değer alanı varsa `PivotTable.getValuesField()` çalışmaz.
-Aşağıdaki senaryolar, yukarıda açıklanan her yeteneği aynı pivot yapısına karşı gösteren üç uçtan uca örnek boyunca ilerler.
+`PivotTable.getValuesField()`, hiçbir değer alanı olmadığında veya yalnızca bir değer alanı bulunduğunda çalışmaz.
 {{% /alert %}}
 
 ```javascript

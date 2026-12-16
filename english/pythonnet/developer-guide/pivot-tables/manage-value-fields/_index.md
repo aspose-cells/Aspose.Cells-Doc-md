@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Adding a Field to the Data Region
-Adding a base field to the data (value) region is the first step in shaping how a pivot table aggregates the source data. Aspose.Cells exposes `PivotTable.AddFieldToArea(PivotFieldType, string)`, an overload that accepts the constant `PivotFieldType.DATA` and the source-column name. Once a field is added to the data region, the API exposes it through the `PivotTable.DataFields` collection, in the order in which the fields were added. By default, a numeric source column is summarised with `Sum`, while a non-numeric column defaults to `Count`.
+Adding a base field to the data (value) region is the first step in shaping how a pivot table aggregates the source data. Aspose.Cells exposes `PivotTable.add_field_to_area(PivotFieldType, str)`, an overload that accepts the constant `PivotFieldType.DATA` and the source-column name. Once a field is added to the data region, the API exposes it through the `PivotTable.data_fields` collection, in the order in which the fields were added. By default, a numeric source column is summarised with `ConsolidationFunction.SUM`, while a non-numeric column defaults to `COUNT`.
 
 ```python
 import aspose.cells as ac
@@ -45,10 +45,10 @@ workbook.save("output_drag.xlsx")
 ```
 
 ## Changing the Summary Function
-Once a field lives in the data region, Aspose.Cells exposes it through the `PivotField` object on `PivotTable.DataFields`. Each `PivotField` has a writable `Function` property of type `ConsolidationFunction`, which controls the aggregate applied to that field's underlying values. `ConsolidationFunction` is an enum with members `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var`, and `Varp` — the first six cover the vast majority of real-world use cases, while the last four are statistical aggregates useful for variance analysis.
+Once a field lives in the data region, Aspose.Cells exposes it through the `PivotField` object on `PivotTable.data_fields`. Each `PivotField` has a writable `function` property of type `ConsolidationFunction`, which controls the aggregate applied to that field's underlying values. `ConsolidationFunction` is an enum with members `SUM`, `COUNT`, `AVERAGE`, `MAX`, `MIN`, `PRODUCT`, `STD_DEV`, `STD_DEVP`, `VAR`, and `VARP` — the first six cover the vast majority of real-world use cases, while the last four are statistical aggregates useful for variance analysis.
 
 {{% alert color="primary" %}}
-Changing `Function` only affects the aggregate; the source column and the pivot's row/column structure are not modified. To switch the aggregate for an existing data field, set `pivotTable.DataFields[i].Function = ConsolidationFunction.<X>;` and then call `pivotTable.calculate_data()` to re-render the pivot.
+Changing `function` only affects the aggregate; the source column and the pivot's row/column structure are not modified. To switch the aggregate for an existing data field, set `pivot_table.data_fields[i].function = ConsolidationFunction.<X>` and then call `pivot_table.calculate_data()` to re-render the pivot.
 {{% /alert %}}
 
 ```python
@@ -86,10 +86,10 @@ workbook.save("output_function.xlsx")
 ```
 
 ## Plotting Value Fields to Row or Column Axis
-When a pivot table contains two or more data fields, Aspose.Cells exposes an additional virtual field called `PivotTable.ValuesField`. This virtual field represents the aggregate of every data field that lives in the data region. You can drag it into the Row or Column region as a base pivot field, which is useful for laying out multiple measures side by side.
+When a pivot table contains two or more data fields, Aspose.Cells exposes an additional virtual field called `PivotTable.values_field`. This virtual field represents the aggregate of every data field that lives in the data region. You can drag it into the Row or Column region as a base pivot field, which is useful for laying out multiple measures side by side.
 
 {{% alert color="primary" %}}
-`PivotTable.ValuesField` does not work if there is no or only one value field.
+`PivotTable.values_field` does not work if there is no or only one value field.
 {{% /alert %}}
 
 ```python

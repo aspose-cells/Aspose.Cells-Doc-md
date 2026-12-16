@@ -35,7 +35,6 @@ Si vous avez uniquement besoin du code le plus court possible pour actualiser to
 ```cpp
 #include "Aspose.Cells.h"
 using namespace Aspose::Cells;
-
 int main()
 {
     Aspose::Cells::Startup();

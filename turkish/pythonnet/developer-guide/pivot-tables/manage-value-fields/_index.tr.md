@@ -1,5 +1,5 @@
 ---
-title: Aspose.Cells for Python via .NET ile Özet Tablo Değer Alanlarını Yönetme
+title: Aspose.Cells for Python via .NET ile Özet Tablosu Değer Alanlarını Yönetme
 linktitle: Değer Alanları
 description: Aspose.Cells for Python via .NET'de bir özet tablonun veri bölgesine temel alanlar eklemeyi, PivotField.function ile özet işlevini değiştirmeyi ve değer alanını Satır ya da Sütun eksenine çizdirmeyi öğrenin.
 keywords: Aspose.Cells, Python via .NET, özet tablo, değer alanı, PivotField, PivotField.function, veri alanı, PivotTable.values_field, Sum, Average

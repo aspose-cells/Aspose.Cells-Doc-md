@@ -139,7 +139,6 @@ import jpype
 import asposecells
 jpype.startJVM()
 from asposecells.api import Workbook, WorkbookDesigner
-
 workbook = Workbook()
 cells = workbook.getWorksheets().get(0).getCells()
 # Column B: default marker — values spread vertically down the column

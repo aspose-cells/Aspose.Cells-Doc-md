@@ -34,7 +34,6 @@ Aspose.Cells 提供了一套分层刷新 API，允许您在四个不同的范围
 
 ```python
 import aspose.cells as ac
-
 workbook = ac.Workbook("input.xlsx")
 workbook.refresh_all()
 workbook.save("output.xlsx")

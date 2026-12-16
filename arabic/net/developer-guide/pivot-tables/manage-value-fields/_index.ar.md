@@ -1,7 +1,7 @@
 ---
-title: إدارة حقول قيم الجداول المحورية في Aspose.Cells for .Net
-linktitle: إدارة حقول قيم الجداول المحورية في Aspose.Cells for .Net
-description: تعلم كيفية إضافة الحقول الأساسية إلى منطقة البيانات في جدول محوري، وتغيير دالة التلخيص باستخدام PivotField.Function، ورسم حقل القيم على محور الصف أو العمود في Aspose.Cells for .Net.
+title: إدارة حقول قيم الجدول المحوري في Aspose.Cells for .NET
+linktitle: حقول القيمة
+description: تعلم كيفية إضافة الحقول الأساسية إلى منطقة البيانات في جدول محوري، وتغيير دالة التلخيص باستخدام PivotField.Function، ورسم حقل القيم على محور الصف أو العمود في Aspose.Cells for .NET.
 keywords: Aspose.Cells, .NET, جدول محوري, حقل القيم, PivotField, PivotField.Function, حقل البيانات, PivotTable.ValuesField, Sum, Average
 type: docs
 weight: 230

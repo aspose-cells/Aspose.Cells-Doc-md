@@ -1,7 +1,7 @@
 ---
 title: ピボットフィールドの自動並べ替え
 linktitle: ピボットフィールドの自動並べ替え
-description: Excel のピボットテーブルで、ラベル、データフィールドの総合計、または選択した行または列の値に基づいてピボットフィールドを自動並べ替えする方法と、Aspose.Cells for .NET を使用して自動並べ替えの設定を読み取る方法 알아보세요。
+description: Excel のピボットテーブルで、ラベル、データフィールドの総合計、または選択した行または列の値に基づいてピボットフィールドを自動並べ替えする方法と、Aspose.Cells for .NET を使用して自動並べ替えの設定を読み取る方法を解説します。
 keywords: Aspose.Cells, .NET, ピボットテーブル, 自動並べ替え, PivotField, SortBy, SortOrder, SortSetting, 総合計, C#, Excel ピボットテーブル
 type: docs
 weight: 110

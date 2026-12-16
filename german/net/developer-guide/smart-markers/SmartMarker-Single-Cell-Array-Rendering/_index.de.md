@@ -88,14 +88,12 @@ Der folgende Workflow beschreibt, wie Sie mithilfe von Smart Markern ein Array i
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Product
     {
         public string[] Tags { get; set; }
     }
-
     static void Main()
     {
         Product product = new Product
@@ -128,14 +126,12 @@ C#,Aspose,SmartMarker,Excel
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Student
     {
         public int[] Scores { get; set; }
     }
-
     static void Main()
     {
         Student student = new Student
@@ -168,14 +164,12 @@ Numerische Arrays werden genauso zusammengeführt wie String-Arrays – jedes El
 using System;
 using System.Collections.Generic;
 using Aspose.Cells;
-
 class Program
 {
     class Order
     {
         public string[] Items { get; set; }
     }
-
     static void Main()
     {
         Order order = new Order

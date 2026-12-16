@@ -1,6 +1,6 @@
 ---
-title: Gestire i Campi Valore di una Tabella Pivot in Aspose.Cells for Java
-linktitle: Gestire i Campi Valore di una Tabella Pivot
+title: Gestire i campi valore di una tabella pivot in Aspose.Cells for Java
+linktitle: Campi valore
 description: Scopri come aggiungere campi base all'area dati di una tabella pivot, modificare la funzione di riepilogo con PivotField.Function e posizionare il campo valore sull'asse Riga o Colonna in Aspose.Cells for Java.
 keywords: Aspose.Cells, Java, tabella pivot, campo valore, PivotField, PivotField.Function, campo dati, PivotTable.ValuesField, Sum, Average
 type: docs

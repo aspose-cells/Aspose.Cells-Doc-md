@@ -1,6 +1,6 @@
 ---
-title: Wertfelder in Aspose.Cells for C++
-description: Erfahren Sie, wie Sie Basisfelder zum Datenbereich einer PivotTable hinzufügen, die Zusammenfassungsfunktion mit PivotField.Function ändern und das Wertfeld auf die Zeilen- oder Spaltenachse in Aspose.Cells for C++ setzen.
+title: Wertfelder in Pivot-Tabellen mit Aspose.Cells for C++ verwalten
+description: Erfahren Sie, wie Sie Basisfelder zum Datenbereich einer PivotTable hinzufügen, die Zusammenfassungsfunktion mit PivotField.Function ändern und in Aspose.Cells for C++ das Wertfeld auf die Zeilen- oder Spaltenachse abbilden.
 linktitle: Wertfelder
 keywords: Aspose.Cells, C++, PivotTable, Wertfeld, PivotField, PivotField.Function, Datenfeld, PivotTable.ValuesField, Sum, Average
 type: docs
@@ -11,7 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 ## Hinzufügen eines Felds zum Datenbereich
-Das Hinzufügen eines Basisfelds zum Daten- (Wert-) Bereich ist der erste Schritt bei der Gestaltung der Aggregation Ihrer Quelldaten durch eine PivotTable. Aspose.Cells stellt `PivotTable.AddFieldToArea(PivotFieldType, string)` bereit, eine Überladung, die die Konstante `PivotFieldType.Data` und den Namen der Quellspalte akzeptiert. Sobald ein Feld zum Datenbereich hinzugefügt wurde, wird es über die Sammlung `PivotTable.DataFields` in der Reihenfolge bereitgestellt, in der die Felder hinzugefügt wurden. Standardmäßig wird eine numerische Quellspalte mit `ConsolidationFunction.Sum` zusammengefasst, während eine nicht-numerische Spalte standardmäßig `Count` verwendet.
+Das Hinzufügen eines Basisfelds zum Datenbereich (Wertbereich) ist der erste Schritt, um festzulegen, wie die PivotTable die Quelldaten aggregiert. Aspose.Cells stellt `PivotTable.AddFieldToArea(PivotFieldType, const U16String&)` bereit – eine Überladung, die die Konstante `PivotFieldType::Data` und den Namen der Quellspalte akzeptiert. Nach dem Hinzufügen ist das Feld über die Sammlung `PivotTable.GetDataFields()` in der Reihenfolge verfügbar, in der die Felder hinzugefügt wurden. Standardmäßig wird eine numerische Quellspalte mit `ConsolidationFunction.Sum` zusammengefasst, während eine nicht numerische Quellspalte standardmäßig mit `Count` zusammengefasst wird.
 
 ```cpp
 #include "Aspose.Cells.h"
@@ -75,34 +75,27 @@ int main() {
 ```
 
 ## Ändern der Zusammenfassungsfunktion
-Jedes im Datenbereich platzierte Feld wird intern als `PivotField`-Instanz gekapselt, und seine `Function`-Eigenschaft gibt einen Wert aus der Enumeration `ConsolidationFunction` zurück. Über denselben `Function`-Setter können Sie zwischen den verfügbaren Aggregaten wechseln, einschließlich `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` und `Varp`.
+Nachdem ein Feld zum Datenbereich hinzugefügt wurde, ist es über das `PivotField`-Objekt in `PivotTable.GetDataFields()` verfügbar. Jedes `PivotField` besitzt eine `Function`-Einstellung vom Typ `ConsolidationFunction`. Sie kann mit `GetFunction()` gelesen und mit `SetFunction(...)` geschrieben werden und steuert die Aggregatfunktion, die auf die zugrunde liegenden Werte des Felds angewendet wird. `ConsolidationFunction` ist eine Enumeration mit den Membern `Sum`, `Count`, `Average`, `Max`, `Min`, `Product`, `StdDev`, `StdDevp`, `Var` und `Varp` – die ersten sechs decken die überwiegende Mehrheit der Anwendungsfälle in der Praxis ab, während die letzten vier statistische Aggregatfunktionen sind, die für die Varianzanalyse nützlich sind.
 
 {{% alert color="primary" %}}
-Das Ändern von `Function` wirkt sich nur auf das Aggregat aus, die Quellspalte ändert sich nicht.
-Sie können daher ein Datenfeld als `Sum` belassen, während Sie ein zweites Datenfeld hinzufügen, das auf dieselbe Quellspalte verweist, aber `Count` oder `Average` verwendet, alles in einer einzigen PivotTable.
+Das Ändern von `Function` wirkt sich nur auf die Aggregatfunktion aus; die Quellspalte und die Zeilen-/Spaltenstruktur der PivotTable werden nicht verändert. Um die Aggregatfunktion für ein vorhandenes Datenfeld zu ändern, rufen Sie `pivotTable.GetDataFields().Get(i).SetFunction(ConsolidationFunction::<X>)` und anschließend `pivotTable.CalculateData()` auf, um die PivotTable neu zu berechnen.
 {{% /alert %}}
 
 ```cpp
 #include "Aspose.Cells.h"
-
 using namespace Aspose::Cells;
-
 int main() {
     Aspose::Cells::Startup();
-
     Workbook wb;
     Worksheet worksheet = wb.GetWorksheets().Get(0);
     worksheet.SetName(u"Data");
-
     worksheet.GetCells().Get(0, 0).PutValue(u"Category");
     worksheet.GetCells().Get(0, 1).PutValue(u"Item");
     worksheet.GetCells().Get(0, 2).PutValue(u"Year");
     worksheet.GetCells().Get(0, 3).PutValue(u"Amount");
-
     U16String items[] = { u"Apple", u"Apple", u"Banana", u"Banana", u"Carrot", u"Carrot", u"Daikon", u"Daikon" };
     int years[] = { 2020, 2021, 2020, 2021, 2020, 2021, 2020, 2021 };
     int amounts[] = { 100, 150, 80, 90, 50, 60, 40, 45 };
-
     for (int i = 1; i <= 8; i++) {
         for (int j = 0; j <= 3; j++) {
             if (j == 0) {
@@ -116,55 +109,42 @@ int main() {
             }
         }
     }
-
     PivotTable pivotTable = worksheet.GetPivotTables().Add(u"A1:D9", 2, 5);
-
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Category");
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Item");
     pivotTable.AddFieldToArea(PivotFieldType::Column, u"Year");
-
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
-
     PivotField countField = pivotTable.GetDataFields().Get(1);
     countField.SetFunction(ConsolidationFunction::Count);
-
     pivotTable.CalculateData();
-
     wb.Save(u"output_function.xlsx");
-
     Aspose::Cells::Cleanup();
     return 0;
 }
 ```
 
-## Wertfelder auf die Zeilen- oder Spaltenachse setzen
-Wenn eine PivotTable zwei oder mehr Datenfelder enthält, stellt Aspose.Cells ein zusätzliches virtuelles Feld namens `PivotTable.ValuesField` bereit. Dieses virtuelle Feld stellt das Aggregat jedes Datenfelds dar, das sich im Datenbereich befindet. Sie können es als Basisfeld in den Zeilen- oder Spaltenbereich ziehen, was nützlich ist, um mehrere Kennzahlen nebeneinander anzuordnen.
+## Abbilden von Wertfeldern auf die Zeilen- oder Spaltenachse
+Wenn eine PivotTable zwei oder mehr Datenfelder enthält, stellt Aspose.Cells ein zusätzliches virtuelles Feld mit dem Namen `PivotTable.GetValuesField()` bereit. Dieses virtuelle Feld repräsentiert die Aggregation aller Datenfelder, die sich im Datenbereich befinden. Sie können es als Basisfeld einer PivotTable in den Zeilen- oder Spaltenbereich ziehen. Dadurch lassen sich mehrere Kennzahlen nebeneinander anordnen.
 
 {{% alert color="primary" %}}
-`PivotTable.ValuesField` funktioniert nicht, wenn kein oder nur ein Wertfeld vorhanden ist.
-Die folgenden Szenarien durchlaufen drei durchgängige Beispiele, die jede der oben beschriebenen Funktionen anhand derselben PivotTable-Struktur demonstrieren.
+`PivotTable.GetValuesField()` kann nicht verwendet werden, wenn die PivotTable kein oder nur ein Wertfeld enthält.
 {{% /alert %}}
 
 ```cpp
 #include "Aspose.Cells.h"
 #include <vector>
-
 using namespace Aspose::Cells;
-
 int main() {
     Aspose::Cells::Startup();
-
     Workbook workbook;
     Worksheet worksheet = workbook.GetWorksheets().Get(0);
     worksheet.SetName(u"Data");
-
     Cells cells = worksheet.GetCells();
     cells.Get(0, 0).PutValue(U16String("Category"));
     cells.Get(0, 1).PutValue(U16String("Item"));
     cells.Get(0, 2).PutValue(U16String("Year"));
     cells.Get(0, 3).PutValue(U16String("Amount"));
-
     std::vector<U16String> categories = {
         U16String("Fruit"), U16String("Fruit"), U16String("Fruit"), U16String("Fruit"),
         U16String("Vegetable"), U16String("Vegetable"), U16String("Vegetable"), U16String("Vegetable")
@@ -175,7 +155,6 @@ int main() {
     };
     int years[8] = { 2020, 2021, 2020, 2021, 2020, 2021, 2020, 2021 };
     int amounts[8] = { 100, 150, 80, 90, 50, 60, 40, 45 };
-
     for (int i = 1; i <= 8; i++) {
         for (int j = 0; j <= 3; j++) {
             if (j == 0) cells.Get(i, j).PutValue(categories[i - 1]);
@@ -184,22 +163,16 @@ int main() {
             else cells.Get(i, j).PutValue(amounts[i - 1]);
         }
     }
-
     PivotTable pivotTable = worksheet.GetPivotTables().Add(u"A1:D9", 2, 5);
-
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Category");
     pivotTable.AddFieldToArea(PivotFieldType::Row, u"Item");
     pivotTable.AddFieldToArea(PivotFieldType::Column, u"Year");
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
     pivotTable.AddFieldToArea(PivotFieldType::Data, u"Amount");
-
     pivotTable.GetDataFields().Get(1).SetFunction(ConsolidationFunction::Count);
-
     pivotTable.AddFieldToArea(PivotFieldType::Column, pivotTable.GetValuesField().GetName());
-
     pivotTable.CalculateData();
     workbook.Save(u"output_plot.xlsx");
-
     Aspose::Cells::Cleanup();
     return 0;
 }

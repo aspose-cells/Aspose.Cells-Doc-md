@@ -1,8 +1,8 @@
 ---
-title: Aspose.Cells for Java'da Mini Grafikler (Sparklines)
-linktitle: Mini Grafikler
-description: Aspose.Cells, çalışma sayfası hücrelerinin içine yerleştirilen küçük grafikler olan mini grafikler oluşturmayı destekleyen, elektronik tablo dosyalarıyla çalışmak için bir Java kütüphanesidir. Bu makale, Aspose.Cells kütüphanesini kullanarak çizgi, sütun ve kazanma/kayıp mini grafiklerinin nasıl ekleneceğini ve özelleştirileceğini açıklamaktadır.
-keywords: Aspose.Cells, Java kütüphanesi, elektronik tablo, mini grafikler, çizgi mini grafiği, sütun mini grafiği, kazanma/kayıp mini grafiği, SparklineGroup, SparklineType
+title: Aspose.Cells for Java'da Sparkline'lar
+linktitle: Sparkline'lar
+description: Aspose.Cells, çalışma sayfası hücrelerinin içine yerleştirilen küçük grafikler olan sparkline'lar oluşturmayı destekleyen, elektronik tablo dosyalarıyla çalışmak için bir Java kütüphanesidir. Bu makale, Aspose.Cells kütüphanesini kullanarak çizgi, sütun ve kazanma/kaybetme sparkline'larının nasıl ekleneceğini ve özelleştirileceğini açıklamaktadır.
+keywords: Aspose.Cells, Java kütüphanesi, elektronik tablo, sparkline'lar, çizgi sparkline, sütun sparkline, kazanma/kaybetme sparkline, SparklineGroup, SparklineType
 type: docs
 weight: 195
 url: /tr/java/creating-sparklines/
@@ -11,23 +11,23 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 {{% alert color="primary" %}}
-Aspose.Cells, çalışma sayfası hücrelerinin içine mini grafikler oluşturmayı destekler. Mini grafikler, tek bir hücreye sığan ve veri eğilimlerinin hızlı bir görsel temsilini sağlayan küçük grafiklerdir. Aspose.Cells; çizgi, sütun ve kazanma/kayıp mini grafiklerini destekler ve her biri renk, çizgi kalınlığı, en yüksek/düşük noktalar ve işaretleyiciler açısından özelleştirilebilir.
+Aspose.Cells, çalışma sayfası hücrelerinin içine sparkline'lar oluşturmayı destekler. Sparkline'lar, tek bir hücreye sığan ve veri eğilimlerinin hızlı bir görsel temsilini sağlayan küçük grafiklerdir. Aspose.Cells; çizgi, sütun ve kazanma/kaybetme sparkline'larını destekler ve her biri renk, çizgi kalınlığı, en yüksek/düşük noktalar ve işaretleyiciler açısından özelleştirilebilir.
 {{% /alert %}}
 
 ## **Giriş**
-Mini grafikler, bir satır veya sütun dolusu verinin yanında tam bir grafiğin kapladığı alanı kaplamadan hızlı bir eğilim göstermek istediğinizde kullanışlı olan, hücre içi küçük grafiklerdir. Excel üç tür mini grafiği destekler: **çizgi**, **sütun** ve **kazanma/kayıp**. Aspose.Cells, `Aspose.Cells.Charts` ad alanında bulunan `SparklineGroup` ve `SparklineGroupCollection` API'leri aracılığıyla bu yeteneği birebir yansıtır.
-Aspose.Cells'de eklediğiniz her mini grafik, bir `SparklineGroup` nesnesi döndüren `worksheet.getSparklineGroups().add(...)` çağrısıyla oluşturulur. Daha sonra bu nesneyi kullanarak mini grafiğin türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretleyiciler ve en yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlayabilirsiniz.
-Bu makale, Aspose.Cells tarafından desteklenen üç mini grafik türünün — **Çizgi**, **Sütun** ve **Kazanma/Kayıp** — her birini adım adım ele alır ve bunların nasıl ekleneceğini, renklerinin nasıl özelleştirileceğini ve ortaya çıkan çalışma kitabının nasıl kaydedileceğini gösterir.
+Sparkline'lar, bir satır veya sütun dolusu verinin yanında tam bir grafiğin kapladığı alanı kaplamadan hızlı bir eğilim göstermek istediğinizde kullanışlı olan, hücre içi küçük grafiklerdir. Excel üç tür sparkline'ı destekler: **çizgi**, **sütun** ve **kazanma/kaybetme**. Aspose.Cells, `Aspose.Cells.Charts` ad alanında bulunan `SparklineGroup` ve `SparklineGroupCollection` API'leri aracılığıyla bu yeteneği birebir yansıtır.
+Aspose.Cells'de eklediğiniz her sparkline, yeni eklenen grubun dizinini döndüren `worksheet.getSparklineGroups().add(...)` çağrısıyla oluşturulur; grup, `worksheet.getSparklineGroups().get(index)` ile alınır. Daha sonra bu nesneyi kullanarak sparkline'ın türünü, veri aralığını, hedef hücreyi ve çizgi rengi, çizgi kalınlığı, işaretleyiciler ve en yüksek/düşük nokta göstergeleri gibi görsel özellikleri ayarlayabilirsiniz.
+Bu makale, Aspose.Cells tarafından desteklenen üç sparkline türünün — **Çizgi**, **Sütun** ve **Kazanma/Kaybetme** — her birini adım adım ele alır ve bunların nasıl ekleneceğini, renklerinin nasıl özelleştirileceğini ve ortaya çıkan çalışma kitabının nasıl kaydedileceğini gösterir.
 
-## **Çizgi Mini Grafikleri**
-Çizgi mini grafiği, bir serideki veri noktaları arasında sürekli bir çizgi çizer ve bu da onu zaman içindeki eğilimleri göstermek için en doğal seçim hâline getirir. Aspose.Cells'de bir çizgi mini grafiği, `SparklineType.LINE` değerinin `add` yöntemine geçirilmesiyle oluşturulur.
+## **Çizgi Sparkline'ları**
+Çizgi sparkline'ı, bir serideki veri noktaları arasında sürekli bir çizgi çizer ve bu da onu zaman içindeki eğilimleri göstermek için en doğal seçim hâline getirir. Aspose.Cells'de bir çizgi sparkline'ı, `SparklineType.LINE` değerinin `add` yöntemine geçirilmesiyle oluşturulur.
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
 2. Görselleştirmek istediğiniz değerlerle bir kaynak veri satırını (örneğin, A'dan E'ye sütunlar, 1. satır) doldurun.
-3. Mini grafiğin çizileceği hedef hücreyi tanımlayan bir `CellArea` oluşturun.
+3. Sparkline'ın çizileceği hedef hücreyi tanımlayan bir `CellArea` oluşturun.
 4. `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)` çağrısını yapın. Üçüncü argüman olan `false`, Aspose.Cells'e veri aralığının dikey (bir sütun) değil yatay (bir satır) olduğunu bildirir.
-5. İsteğe bağlı olarak, döndürülen `SparklineGroup` nesnesini özelleştirin. Bir çizgi mini grafiği için `group.getLine().setColor(...)` (bu yöntem `Aspose.Cells.Drawing` ad alanından bir `CellsColor` bekler) ile çizgi rengini ayarlayabilir, çizgi kalınlığını düzenleyebilir ve en yüksek/düşük nokta işaretleyicilerini açıp kapatabilirsiniz.
+5. İsteğe bağlı olarak, döndürülen `SparklineGroup` nesnesini özelleştirin. Bir çizgi sparkline için `group.setSeriesColor(...)` (bu, `workbook.createCellsColor()` ile oluşturulan bir `CellsColor` bekler) ile çizgi rengini ayarlayabilir, çizgi kalınlığını değiştirmek için `group.setLineWeight(...)` kullanabilir ve yüksek/düşük nokta işaretçilerini açıp kapatabilirsiniz.
 6. Çalışma kitabını kaydedin.
-Aşağıdaki örnek bir çalışma kitabı oluşturur, A1'den E1'e kadar olan hücrelere 5, -3, 8, -2, 6 değerlerini yazar ve bu değerleri izleyen bir çizgi mini grafiğini F1 hücresine ekler. Ayrıca çizgi rengini kırmızı olarak özelleştirir ve en yüksek ve en düşük noktalar için işaretleyicileri etkinleştirir.
+Aşağıdaki örnek bir çalışma kitabı oluşturur, A1'den E1'e kadar olan hücrelere 5, -3, 8, -2, 6 değerlerini yazar ve bu değerleri izleyen bir çizgi sparkline'ını F1 hücresine ekler. Ayrıca çizgi rengini kırmızı olarak özelleştirir ve en yüksek ve en düşük noktalar için işaretleyicileri etkinleştirir.
 
 ```java
 import com.aspose.cells.*;
@@ -48,7 +48,7 @@ dest.EndColumn = 5;
 dest.StartRow = 0;      // row 1 (0-indexed)
 dest.EndRow = 0;
 // Step 4: Add a Line sparkline from A1:E1 into F1
-// SparklineGroups.add returns the index of the newly added group
+// getSparklineGroups().add returns the index of the newly added group
 int index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(index);
 // Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -62,15 +62,16 @@ group.setShowLowPoint(true);
 workbook.save("output_line.xlsx");
 ```
 
-## **Sütun Mini Grafikleri**
-Sütun mini grafiği, her veri noktasını dikey bir çubuk olarak işler. Bu, onu büyüklüğün anlamlı olduğu veriler için — örneğin aylık satış rakamları veya sayımlar — oldukça uygun hâle getirir. Aspose.Cells'de bir sütun mini grafiği, `SparklineType.COLUMN` değerinin `add` yöntemine geçirilmesiyle oluşturulur.
-İşlem, çizgi mini grafiği örneğiyle aynıdır:
+## **Sütun Sparkline'ları**
+Sütun sparkline'ı, her veri noktasını dikey bir çubuk olarak işler. Bu, onu büyüklüğün anlamlı olduğu veriler için — örneğin aylık satış rakamları veya sayımlar — oldukça uygun hâle getirir. Aspose.Cells'de bir sütun sparkline'ı, `SparklineType.COLUMN` değerinin `add` yöntemine geçirilmesiyle oluşturulur.
+İşlem, çizgi sparkline'ı örneğiyle aynıdır:
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
+2. Görselleştirmek istediğiniz değerlerle bir kaynak veri satırını (örneğin, A'dan E'ye sütunlar, 1. satır) doldurun.
 3. Hedef hücreyi tanımlayan bir `CellArea` oluşturun.
 4. `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)` çağrısını yapın.
 5. İsteğe bağlı olarak, ortaya çıkan `SparklineGroup` nesnesini özelleştirin — örneğin, türü doğrulamak için `group.getType()` ayarlayabilir veya çubuk rengini ince ayar yapabilirsiniz.
-6. Çizgi mini grafiği örneğinin üzerine yazmaması için çalışma kitabını ayrı bir çıktı dosyasına kaydedin.
-Aşağıdaki örnek, A1:E1 aralığına 5, -3, 8, -2, 6 değerlerini yazar ve F1 hücresinde bir sütun mini grafiği oluşturur. Negatif değerler aşağı yönde, pozitif değerler ise yukarı yönde çubuklar olarak çizilir; bu da pozitif ve negatif katkıların tek bir bakışla kolayca fark edilmesini sağlar.
+6. Çizgi sparkline'ı örneğinin üzerine yazmaması için çalışma kitabını ayrı bir çıktı dosyasına kaydedin.
+Aşağıdaki örnek, A1:E1 aralığına 5, -3, 8, -2, 6 değerlerini yazar ve F1 hücresinde bir sütun sparkline'ı oluşturur. Negatif değerler aşağı yönde, pozitif değerler ise yukarı yönde çubuklar olarak çizilir; bu da pozitif ve negatif katkıların tek bir bakışla kolayca fark edilmesini sağlar.
 
 ```java
 import com.aspose.cells.*;
@@ -90,21 +91,21 @@ dest.EndRow = 0;
 // Add a Column sparkline to the destination cell
 int idx = worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(idx);
-// Confirm the sparkline type by reading group.Type
+// Confirm the sparkline type by reading group.getType()
 System.out.println("Sparkline Type added: " + group.getType());
 // Save the workbook
 workbook.save("output_column.xlsx");
 System.out.println("Workbook saved as output_column.xlsx");
 ```
 
-## **Kazanma/Kayıp Mini Grafikleri**
-Kazanma/kayıp mini grafiği, yalnızca iki sonucu göstermek için tasarlanmış sütun mini grafiğinin özel bir çeşididir: pozitif bir değer "yukarı" çubuğu (kazanma) olarak, sıfır veya negatif bir değer ise "aşağı" çubuğu (kayıp) olarak çizilir. Kazanma/kayıp mini grafikleri yaygın olarak zaman içindeki kazanma ve kayıp dizilerini, geçer/kalır sonuçlarını veya herhangi bir ikili sonucu görselleştirmek için kullanılır.
-Aspose.Cells'de bir kazanma/kayıp mini grafiği, `SparklineType.STACKED` değerinin `add` yöntemine geçirilmesiyle oluşturulur. (Adından bağımsız olarak, `SparklineType.STACKED` kazanma/kayıp görünümünü istemek için kullanılan enum değeridir.)
+## **Kazanma/Kaybetme Sparkline'ları**
+Kazanma/kaybetme sparkline'ı, yalnızca iki sonucu göstermek için tasarlanmış sütun sparkline'ının özel bir çeşididir: pozitif bir değer "yukarı" çubuğu (kazanma) olarak, sıfır veya negatif bir değer ise "aşağı" çubuğu (kaybetme) olarak çizilir. Kazanma/kaybetme sparkline'ları yaygın olarak zaman içindeki kazanma ve kaybetme dizilerini, geçer/kalır sonuçlarını veya herhangi bir ikili sonucu görselleştirmek için kullanılır.
+Aspose.Cells'de bir kazanma/kaybetme sparkline'ı, `SparklineType.STACKED` değerinin `add` yöntemine geçirilmesiyle oluşturulur. (Adından bağımsız olarak, `SparklineType.STACKED` kazanma/kaybetme görünümünü istemek için kullanılan enum değeridir.)
 1. Yeni bir `Workbook` oluşturun ve ilk çalışma sayfasına erişin.
-2. Kaynak aralığı doldurun. Kazanma/kayıp mini grafikleri her değeri ya kazanma ya da kayıp olarak ele aldığından, değerin büyüklüğü önemli değildir — yalnızca işareti önemlidir. Pozitif değerler yukarı çubukları, pozitif olmayan değerler ise aşağı çubukları hâline gelir.
+2. Kaynak aralığı doldurun. Kazanma/kaybetme sparkline'ları her değeri ya kazanma ya da kaybetme olarak ele aldığından, değerin büyüklüğü önemli değildir — yalnızca işareti önemlidir. Pozitif değerler yukarı çubukları, pozitif olmayan değerler ise aşağı çubukları hâline gelir.
 3. Hedef hücreyi tanımlayan bir `CellArea` oluşturun.
 4. `worksheet.getSparklineGroups().add(SparklineType.STACKED, "A1:E1", false, dest)` çağrısını yapın.
-5. İsteğe bağlı olarak, döndürülen `SparklineGroup` nesnesini özelleştirin, örneğin kazanma ve kayıp çubukları için vurgu renklerini ayarlayın.
+5. İsteğe bağlı olarak, döndürülen `SparklineGroup` nesnesini özelleştirin, örneğin kazanma ve kaybetme çubukları için vurgu renklerini ayarlayın.
 6. Üç örneğin disk üzerinde birlikte bulunabilmesi için çalışma kitabını farklı bir dosya adıyla kaydedin.
 
 ```java
@@ -152,8 +153,8 @@ workbook.save("output_winloss.xlsx");
 System.out.println("Workbook saved successfully: output_winloss.xlsx");
 ```
 
-## **Üç Mini Grafik Türünün Birleştirilmesi**
-Aşağıdaki birleşik örnek, tek bir çalışma kitabı oluşturur, 1. satıra 5, -3, 8, -2, 6 değerlerini yerleştirir ve ardından F1, F2 ve F3 hücrelerine her türden birer tane olmak üzere üç mini grafik grubu ekler; böylece ortaya çıkan dosya üç mini grafik stilini de birden gösterir.
+## **Üç Sparkline Türünü Birleştirme**
+Aşağıdaki birleşik örnek, tek bir çalışma kitabı oluşturur, 1. satıra 5, -3, 8, -2, 6 değerlerini yerleştirir ve ardından F1, F2 ve F3 hücrelerine her türden birer tane olmak üzere üç sparkline grubu ekler; böylece ortaya çıkan dosya üç sparkline stilini de birden gösterir.
 
 ```java
 import com.aspose.cells.*;
@@ -194,13 +195,13 @@ stackedGroup.setSeriesColor(stackedColor);
 workbook.save("output_all.xlsx");
 ```
 
-## **Mini Grafik Görünümünün Özelleştirilmesi**
+## **Sparkline Görünümünü Özelleştirme**
 Bir `SparklineGroup` oluşturulup `worksheet.getSparklineGroups()` koleksiyonuna eklendikten sonra, çalışma kitabını kaydetmeden önce çeşitli görsel özelliklerini okuyabilir veya değiştirebilirsiniz. En sık özelleştirilen özellikler şunlardır:
 - **`group.getType()`** — `SparklineType` değeri (LINE, COLUMN veya STACKED). Grup eklendiğinde ayarlanır, ancak onaylamak için geri okuyabilirsiniz.
-- **`group.getLine().setColor(...)`** — `workbook.createCellsColor()` ile oluşturulan bir `CellsColor` olarak ifade edilen çizgi rengi. Bu özellik, çizgi mini grafiği kontur rengi için kullanılacak özelliktir.
-- **`group.getLine().setWeight(...)`** — çizgi kalınlığı (puan cinsinden). Daha yüksek değerler daha kalın çizgiler üretir.
+- **`group.setSeriesColor(...)`** — `workbook.createCellsColor()` ile oluşturulan bir `CellsColor` olarak ifade edilen seri rengi. Bu özellik, çizgi sparkline'ı kontur rengi için kullanılacak özelliktir.
+- **`group.setLineWeight(...)`** — çizgi kalınlığı (puan cinsinden). Daha yüksek değerler daha kalın çizgiler üretir.
 - **En Yüksek/Düşük nokta işaretleyicileri** — en yüksek ve en düşük veri noktalarında küçük işaretleyicileri açan, uç değerleri vurgulamak için kullanışlı bayraklar.
 - **İlk/Son/Negatif nokta işaretleyicileri** — ilk, son ve negatif veri noktalarındaki işaretleyicileri açıp kapatan bayraklar.
-Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve bunu ilgili özelliğe atayın. Mini grafik renk özelliklerine doğrudan bir `java.awt.Color` atamayın — bu özellikler `Aspose.Cells.Drawing` ad alanındaki `CellsColor` türünü bekler. `add` yönteminin kendisi tam tür belirtilmiş bir `SparklineGroup` nesnesi döndürür; böylece özellik atamalarını dönüş değeri üzerinde zincirleyebilir ya da döndürülen nesneyi yerel bir değişkende saklayıp kaydetmeden önce özelleştirebilirsiniz.
+Bir rengi değiştirmek için her zaman bir `CellsColor` örneği oluşturun ve bunu ilgili özelliğe atayın. Sparkline renk özelliklerine doğrudan bir `java.awt.Color` atamayın — bu özellikler `com.aspose.cells` ad alanındaki `CellsColor` türünü bekler. `add` yöntemi yeni eklenen grubun dizinini döndürür; bu nedenle özelleştirmeden önce grubu `worksheet.getSparklineGroups().get(index)` ile alın.
 
 {{< app/cells/assistant language="java" >}}

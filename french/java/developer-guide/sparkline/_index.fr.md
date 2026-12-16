@@ -1,8 +1,8 @@
 ---
 title: Sparklines dans Aspose.Cells for Java
-linktitle: Sparklines dans Aspose.Cells for Java
-description: Aspose.Cells est une bibliothèque Java permettant de travailler avec des fichiers de feuille de calcul et prenant en charge la création de sparklines — des mini-graphiques placés à l'intérieur des cellules de la feuille de calcul. Cet article explique comment ajouter et personnaliser des sparklines linéaires, en colonnes et win/loss à l'aide de la bibliothèque Aspose.Cells.
-keywords: Aspose.Cells, bibliothèque Java, feuille de calcul, sparklines, sparkline linéaire, sparkline en colonnes, sparkline win/loss, SparklineGroup, SparklineType
+linktitle: Sparklines
+description: Aspose.Cells est une bibliothèque Java permettant de travailler avec des fichiers de feuille de calcul et prenant en charge la création de sparklines — des mini-graphiques placés à l'intérieur des cellules de la feuille de calcul. Cet article explique comment ajouter et personnaliser des sparklines linéaires, en colonnes et gain/perte à l'aide de la bibliothèque Aspose.Cells.
+keywords: Aspose.Cells, bibliothèque Java, feuille de calcul, sparklines, sparkline linéaire, sparkline en colonnes, sparkline gain/perte, SparklineGroup, SparklineType
 type: docs
 weight: 195
 url: /fr/java/creating-sparklines/
@@ -11,13 +11,13 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 ---
 
 {{% alert color="primary" %}}
-Aspose.Cells prend en charge la création de sparklines à l'intérieur des cellules de la feuille de calcul. Les sparklines sont des mini-graphiques qui tiennent dans une seule cellule, offrant une représentation visuelle rapide des tendances des données. Aspose.Cells prend en charge les sparklines linéaires, en colonnes et win/loss, et chacune peut être personnalisée en termes de couleur, d'épaisseur de ligne, de points haut/bas et de marqueurs.
+Aspose.Cells prend en charge la création de sparklines à l'intérieur des cellules de la feuille de calcul. Les sparklines sont des mini-graphiques qui tiennent dans une seule cellule, offrant une représentation visuelle rapide des tendances des données. Aspose.Cells prend en charge les sparklines linéaires, en colonnes et gain/perte, et chacune peut être personnalisée en termes de couleur, d'épaisseur de ligne, de points hauts/bas et de marqueurs.
 {{% /alert %}}
 
 ## **Introduction**
-Les sparklines sont de petits graphiques in-cell qui sont utiles lorsque vous souhaitez afficher une tendance rapide à côté d'une ligne ou d'une colonne de données sans occuper l'espace d'un graphique complet. Excel prend en charge trois types de sparklines : **linéaire**, **en colonnes** et **win/loss**. Aspose.Cells reproduit cette fonctionnalité via les API `SparklineGroup` et `SparklineGroupCollection` que l'on trouve dans l'espace de noms `Aspose.Cells.Charts`.
-Dans Aspose.Cells, chaque sparkline que vous ajoutez est créée via `worksheet.getSparklineGroups().add(...)`, qui renvoie un objet `SparklineGroup`. Vous pouvez ensuite utiliser cet objet pour définir le type de sparkline, la plage de données, la cellule de destination et les propriétés visuelles telles que la couleur de la ligne, l'épaisseur de la ligne, les marqueurs et les indicateurs des points haut/bas.
-Cet article passe en revue les trois types de sparklines pris en charge par Aspose.Cells — **Linéaire**, **En colonnes** et **Win/Loss** — et montre comment les ajouter, personnaliser leurs couleurs et enregistrer le classeur résultant.
+Les sparklines sont de petits graphiques in-cell qui sont utiles lorsque vous souhaitez afficher une tendance rapide à côté d'une ligne ou d'une colonne de données sans occuper l'espace d'un graphique complet. Excel prend en charge trois types de sparklines : **ligne**, **colonne** et **gain/perte**. Aspose.Cells reproduit cette fonctionnalité via les API `SparklineGroup` et `SparklineGroupCollection` que l'on trouve dans l'espace de noms `Aspose.Cells.Charts`.
+Dans Aspose.Cells, chaque sparkline que vous ajoutez est créée via `worksheet.getSparklineGroups().add(...)`, ce qui renvoie l’index du groupe nouvellement ajouté. Le groupe se récupère avec `worksheet.getSparklineGroups().get(index)`. Vous pouvez ensuite utiliser cet objet pour définir le type de sparkline, la plage de données, la cellule de destination et les propriétés visuelles telles que la couleur de la ligne, l'épaisseur de la ligne, les marqueurs et les indicateurs des points hauts/bas.
+Cet article passe en revue les trois types de sparklines pris en charge par Aspose.Cells — **Ligne**, **Colonne** et **Gain/Perte** — et montre comment les ajouter, personnaliser leurs couleurs et enregistrer le classeur résultant.
 
 ## **Sparklines linéaires**
 Une sparkline linéaire trace une ligne continue à travers les points de données d'une série, ce qui en fait le choix le plus naturel pour montrer des tendances au fil du temps. Dans Aspose.Cells, une sparkline linéaire est créée en passant `SparklineType.LINE` à la méthode `add`.
@@ -25,7 +25,7 @@ Une sparkline linéaire trace une ligne continue à travers les points de donné
 2. Remplissez une ligne de données sources (par exemple, ligne 1, colonnes A à E) avec les valeurs que vous souhaitez visualiser.
 3. Construisez un `CellArea` décrivant la cellule de destination où la sparkline sera dessinée.
 4. Appelez `worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest)`. Le troisième argument — `false` — indique à Aspose.Cells que la plage de données est horizontale (une ligne), et non verticale (une colonne).
-5. Personnalisez éventuellement le `SparklineGroup` renvoyé. Pour une sparkline linéaire, vous pouvez définir la couleur de la ligne à l'aide de `group.getLine().setColor(...)` (qui attend un `CellsColor` de `Aspose.Cells.Drawing`), ajuster l'épaisseur de la ligne et activer les marqueurs des points haut/bas.
+5. Personnalisez éventuellement le `SparklineGroup` renvoyé. Pour une sparkline linéaire, vous pouvez définir la couleur de la ligne à l'aide de `group.setSeriesColor(...)` (qui attend un `CellsColor` créé via `workbook.createCellsColor()`), ajuster l'épaisseur de la ligne avec `group.setLineWeight(...)` et activer les marqueurs des points hauts/bas.
 6. Enregistrez le classeur.
 L'exemple suivant crée un classeur, écrit les valeurs 5, -3, 8, -2, 6 dans les cellules A1 à E1, et ajoute une sparkline linéaire dans la cellule F1 qui trace ces valeurs. Il personnalise également la couleur de la ligne en rouge et active les marqueurs pour les points haut et bas.
 
@@ -48,7 +48,7 @@ dest.EndColumn = 5;
 dest.StartRow = 0;      // row 1 (0-indexed)
 dest.EndRow = 0;
 // Step 4: Add a Line sparkline from A1:E1 into F1
-// SparklineGroups.add returns the index of the newly added group
+// getSparklineGroups().add returns the index of the newly added group
 int index = worksheet.getSparklineGroups().add(SparklineType.LINE, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(index);
 // Step 5: Create a red CellsColor and assign it to the sparkline line color
@@ -66,6 +66,7 @@ workbook.save("output_line.xlsx");
 Une sparkline en colonnes restitue chaque point de données sous forme de barre verticale. Cela la rend particulièrement adaptée aux données dont l'amplitude est significative — par exemple, les chiffres de ventes mensuels ou les comptages. Dans Aspose.Cells, vous créez une sparkline en colonnes en passant `SparklineType.COLUMN` à la méthode `add`.
 La procédure est identique à celle de l'exemple de sparkline linéaire :
 1. Créez un nouveau `Workbook` et accédez à la première feuille de calcul.
+2. Remplissez une ligne de données sources (par exemple, ligne 1, colonnes A à E) avec les valeurs que vous souhaitez visualiser.
 3. Construisez un `CellArea` décrivant la cellule de destination.
 4. Appelez `worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest)`.
 5. Personnalisez éventuellement le `SparklineGroup` résultant — par exemple, en définissant `group.getType()` pour confirmer le type, ou en ajustant la couleur des barres.
@@ -90,18 +91,18 @@ dest.EndRow = 0;
 // Add a Column sparkline to the destination cell
 int idx = worksheet.getSparklineGroups().add(SparklineType.COLUMN, "A1:E1", false, dest);
 SparklineGroup group = worksheet.getSparklineGroups().get(idx);
-// Confirm the sparkline type by reading group.Type
+// Confirm the sparkline type by reading group.getType()
 System.out.println("Sparkline Type added: " + group.getType());
 // Save the workbook
 workbook.save("output_column.xlsx");
 System.out.println("Workbook saved as output_column.xlsx");
 ```
 
-## **Sparklines Win/Loss**
-Une sparkline win/loss est une variante spéciale de la sparkline en colonnes conçue pour ne montrer que deux résultats : une valeur positive est dessinée comme une barre « vers le haut » (une victoire) et une valeur nulle ou négative est dessinée comme une barre « vers le bas » (une défaite). Les sparklines win/loss sont couramment utilisées pour visualiser des séquences de victoires et de défaites, des résultats réussite/échec, ou tout résultat binaire au fil du temps.
-Dans Aspose.Cells, une sparkline win/loss est créée en passant `SparklineType.STACKED` à la méthode `add`. (Malgré son nom, `SparklineType.STACKED` est la valeur d'énumération utilisée pour demander le rendu win/loss.)
+## **Sparklines de type gain/perte**
+Une sparkline gain/perte est une variante spéciale de la sparkline en colonnes conçue pour ne montrer que deux résultats : une valeur positive est dessinée comme une barre « vers le haut » (une victoire) et une valeur nulle ou négative est dessinée comme une barre « vers le bas » (une défaite). Les sparklines gain/perte sont couramment utilisées pour visualiser des séquences de victoires et de défaites, des résultats réussite/échec, ou tout résultat binaire au fil du temps.
+Dans Aspose.Cells, une sparkline gain/perte est créée en passant `SparklineType.STACKED` à la méthode `add`. (Malgré son nom, `SparklineType.STACKED` est la valeur d'énumération utilisée pour demander le rendu gain/perte.)
 1. Créez un nouveau `Workbook` et accédez à la première feuille de calcul.
-2. Remplissez la plage source. Comme les sparklines win/loss traitent chaque valeur comme une victoire ou une défaite, l'amplitude de la valeur n'a pas d'importance — seul son signe compte. Les valeurs positives deviennent des barres vers le haut et les valeurs non positives deviennent des barres vers le bas.
+2. Remplissez la plage source. Comme les sparklines gain/perte traitent chaque valeur comme une victoire ou une défaite, l'amplitude de la valeur n'a pas d'importance — seul son signe compte. Les valeurs positives deviennent des barres vers le haut et les valeurs non positives deviennent des barres vers le bas.
 3. Construisez un `CellArea` décrivant la cellule de destination.
 4. Appelez `worksheet.getSparklineGroups().add(SparklineType.STACKED, "A1:E1", false, dest)`.
 5. Personnalisez éventuellement le `SparklineGroup` renvoyé, par exemple en définissant des couleurs d'accentuation pour les barres de victoire et de défaite.
@@ -197,10 +198,10 @@ workbook.save("output_all.xlsx");
 ## **Personnalisation de l'apparence des sparklines**
 Une fois qu'un `SparklineGroup` a été créé et ajouté à `worksheet.getSparklineGroups()`, vous pouvez lire ou modifier plusieurs de ses propriétés visuelles avant d'enregistrer le classeur. Les propriétés les plus couramment personnalisées sont :
 - **`group.getType()`** — le `SparklineType` (LINE, COLUMN ou STACKED). Il est défini lors de l'ajout du groupe, mais vous pouvez le relire pour confirmer.
-- **`group.getLine().setColor(...)`** — la couleur de la ligne, exprimée sous forme de `CellsColor` créé via `workbook.createCellsColor()`. C'est la propriété à utiliser pour la couleur du trait de la sparkline linéaire.
-- **`group.getLine().setWeight(...)`** — l'épaisseur de la ligne en points. Des valeurs plus élevées produisent des lignes plus épaisses.
-- **Marqueurs des points haut/bas** — indicateurs qui activent de petits marqueurs sur les points de données les plus élevés et les plus bas, utiles pour mettre en évidence les extrêmes.
+- **`group.setSeriesColor(...)`** — la couleur de la série, exprimée sous forme de `CellsColor` créé via `workbook.createCellsColor()`. C'est la propriété à utiliser pour la couleur du trait de la sparkline linéaire.
+- **`group.setLineWeight(...)`** — l'épaisseur de la ligne en points. Des valeurs plus élevées produisent des lignes plus épaisses.
+- **Marqueurs des points hauts/bas** — indicateurs qui activent de petits marqueurs sur les points de données les plus élevés et les plus bas, utiles pour mettre en évidence les extrêmes.
 - **Marqueurs des points premier/dernier/négatif** — indicateurs qui activent ou désactivent les marqueurs sur les points de données premier, dernier et négatif.
-Pour modifier une couleur, créez toujours une instance `CellsColor` et affectez-la à la propriété correspondante. N'affectez pas un `java.awt.Color` directement aux propriétés de couleur de la sparkline — elles attendent le type `CellsColor` de `Aspose.Cells.Drawing`. La méthode `add` elle-même renvoie un objet `SparklineGroup` entièrement typé ; vous pouvez donc enchaîner les affectations de propriétés sur la valeur de retour, ou le stocker dans une variable locale et le personnaliser avant d'enregistrer.
+Pour modifier une couleur, créez toujours une instance `CellsColor` et affectez-la à la propriété correspondante. N'affectez pas un `java.awt.Color` directement aux propriétés de couleur de la sparkline — elles attendent le type `CellsColor` de `com.aspose.cells`. La méthode `add` renvoie l’index du groupe nouvellement ajouté ; récupérez donc le groupe avec `worksheet.getSparklineGroups().get(index)` avant de le personnaliser.
 
 {{< app/cells/assistant language="java" >}}
