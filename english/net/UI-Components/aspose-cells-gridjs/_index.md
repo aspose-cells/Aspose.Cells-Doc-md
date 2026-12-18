@@ -11,6 +11,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 
 - [User Guide](/cells/net/aspose-cells-gridjs/user-guide/)
 - [Basics of GridJs](/cells/net/aspose-cells-gridjs/basics/)
+- [Using SSRM (Server-Side Row Model)](/cells/net/aspose-cells-gridjs/ssrm/)
 - [Custom Context Menu](/cells/net/aspose-cells-gridjs/how-to-custom-context-menu/)
 - [Customize Menus & Toolbars](/cells/net/aspose-cells-gridjs/how-to-customize-menus/)
 - [Custom Modal Window](/cells/net/aspose-cells-gridjs/how-to-customize-modal-window/)
