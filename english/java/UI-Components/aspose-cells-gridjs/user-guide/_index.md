@@ -80,5 +80,6 @@ This section provides practical guides for common GridJs operations such as form
 - [How to track semantic operations and retry safely](/cells/java/aspose-cells-gridjs/user-guide/how-to-track-semantic-operations-and-retry-safely/)
 - [How to monitor semantic changes and manage workbook sessions](/cells/java/aspose-cells-gridjs/user-guide/how-to-monitor-semantic-changes-and-manage-workbook-sessions/)
 - [How to configure and use AI Chat in GridJS](/cells/java/aspose-cells-gridjs/user-guide/how-to-configure-and-use-ai-chat-in-gridjs/)
+- [How to connect GridJS AI Chat to a model in Java](/cells/java/aspose-cells-gridjs/user-guide/how-to-connect-gridjs-ai-chat-to-a-model-in-java/)
 - [How to discover and read the data region around a cell](/cells/java/aspose-cells-gridjs/user-guide/how-to-discover-and-read-the-data-region-around-a-cell/)
 - [How to trace a formula error across worksheets](/cells/java/aspose-cells-gridjs/user-guide/how-to-trace-a-formula-error-across-worksheets/)
